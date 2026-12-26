@@ -182,7 +182,7 @@
   /* ---------- 連線 ---------- */
   $('set').onclick = () => {
     const h = location.hostname.match(/^([^.]+)\.github\.io$/), p = location.pathname.split('/')[1];
-    $('s-owner').value = conn.owner || (h ? h[1] : ''); $('s-repo').value = conn.repo || (h ? (p && !p.includes('.') ? p : h[0]) : '');
+    $('s-owner').value = conn.owner || (h ? h[1] : 'bboa0308-coder'); $('s-repo').value = conn.repo || (h ? (p && !p.includes('.') ? p : h[0]) : 'soul-reader');
     $('s-token').value = conn.token || ''; try { $('s-keep').checked = !!localStorage.getItem(CK); } catch (e) { /* */ } $('s-msg').textContent = ''; $('d-set').showModal();
   };
   $('s-ok').onclick = async () => {
