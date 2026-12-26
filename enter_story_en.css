@@ -1,0 +1,878 @@
+/* =========================================================
+   SOUL READER — ENGLISH PROLOGUE
+   enter_story_en.css
+
+   Layout / typography / video / particles / controls.
+   Taiji animation is intentionally isolated in:
+   enter_story_en_taiji.css
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+html {
+    background: #02070c;
+}
+
+body.prologue-body {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(15, 56, 76, 0.22),
+            transparent 42%
+        ),
+        #02070c;
+
+    color: rgba(239, 249, 255, 0.96);
+
+    font-family:
+        "Montserrat",
+        Arial,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+    overscroll-behavior: none;
+}
+
+
+/* =========================================================
+   CONTENT PROTECTION
+========================================================= */
+
+.content-protected,
+.content-protected * {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+
+    -webkit-touch-callout: none;
+}
+
+.content-protected img,
+.content-protected video,
+.content-protected a {
+    -webkit-user-drag: none;
+}
+
+
+/* =========================================================
+   BACKGROUND VIDEO
+========================================================= */
+
+.bg-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #0a1d29 0%,
+            #02070c 68%,
+            #000 100%
+        );
+}
+
+.bg-video {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 100%;
+    min-height: 100%;
+
+    transform: translate(-50%, -50%);
+
+    object-fit: cover;
+    object-position: center center;
+
+    opacity: 0.96;
+
+    filter:
+        saturate(0.88)
+        contrast(1.06)
+        brightness(0.82);
+}
+
+.prologue-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 48%,
+            rgba(0, 0, 0, 0.04) 0%,
+            rgba(0, 0, 0, 0.18) 48%,
+            rgba(0, 0, 0, 0.58) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(0, 8, 14, 0.24) 0%,
+            rgba(0, 6, 11, 0.05) 43%,
+            rgba(0, 4, 8, 0.42) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   PARTICLE CANVAS
+========================================================= */
+
+#particleCanvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    opacity: 0.76;
+}
+
+
+/* =========================================================
+   TOP-LEFT BRAND
+========================================================= */
+
+.top-left-logo {
+    position: fixed;
+
+    top: 24px;
+    left: 30px;
+
+    z-index: 30;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 13px;
+
+    color: rgba(225, 247, 255, 0.93);
+
+    text-decoration: none;
+
+    transition:
+        opacity 0.28s ease,
+        filter 0.28s ease;
+}
+
+.top-left-logo:hover,
+.top-left-logo:focus-visible {
+    opacity: 1;
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(94, 215, 255, 0.27)
+        );
+
+    outline: none;
+}
+
+.logo-icon {
+    display: block;
+    flex: 0 0 auto;
+}
+
+.logo-name {
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size: clamp(18px, 1.45vw, 25px);
+
+    font-weight: 500;
+
+    letter-spacing: 0.19em;
+
+    line-height: 1;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 14px
+        rgba(90, 209, 255, 0.14);
+}
+
+
+/* =========================================================
+   LANGUAGE SWITCH
+========================================================= */
+
+.prologue-header {
+    position: fixed;
+
+    top: 31px;
+    right: 34px;
+
+    z-index: 30;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-family:
+        "Montserrat",
+        Arial,
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 400;
+
+    letter-spacing: 0.16em;
+}
+
+.lang-btn {
+    position: relative;
+
+    color: rgba(198, 222, 235, 0.55);
+
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+.lang-btn:hover,
+.lang-btn:focus-visible {
+    color: rgba(232, 248, 255, 0.95);
+
+    text-shadow:
+        0 0 9px
+        rgba(100, 220, 255, 0.30);
+
+    outline: none;
+}
+
+.lang-btn.active {
+    color: rgba(226, 247, 255, 0.95);
+
+    text-shadow:
+        0 0 9px
+        rgba(97, 219, 255, 0.28);
+}
+
+.lang-divider {
+    color: rgba(154, 192, 211, 0.34);
+}
+
+
+/* =========================================================
+   MAIN PROLOGUE CONTENT
+========================================================= */
+
+.prologue-content {
+    position: relative;
+    z-index: 10;
+
+    width: min(900px, calc(100vw - 72px));
+
+    min-height: 100vh;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding:
+        130px
+        0
+        96px;
+
+    text-align: center;
+}
+
+
+/* Observer / author code */
+
+.observer-code {
+    margin-bottom: 31px;
+
+    color: rgba(151, 217, 240, 0.62);
+
+    font-family:
+        "Montserrat",
+        Arial,
+        sans-serif;
+
+    font-size: clamp(12px, 0.7vw, 12px);
+
+    font-weight: 400;
+
+    letter-spacing: 0.22em;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 0 10px
+        rgba(89, 210, 255, 0.18);
+}
+
+
+/* Main story copy */
+
+.prologue-text-group {
+    width: min(820px, 100%);
+
+    display: grid;
+
+    gap: 17px;
+}
+
+.cinematic-text {
+    color: rgba(239, 244, 247, 0.91);
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size: clamp(22px, 2vw, 34px);
+
+    font-weight: 400;
+
+    line-height: 1.45;
+
+    letter-spacing: 0.025em;
+
+    text-wrap: balance;
+
+    text-shadow:
+        0 2px 18px
+        rgba(0, 0, 0, 0.48),
+        0 0 18px
+        rgba(75, 190, 225, 0.06);
+
+    opacity: 0;
+
+    transform: translateY(14px);
+
+    animation:
+        prologueTextReveal
+        1.15s
+        cubic-bezier(0.21, 0.65, 0.34, 1)
+        forwards;
+}
+
+
+/* =========================================================
+   REVEAL TIMING
+========================================================= */
+
+.delay-1 {
+    animation-delay: 0.35s;
+}
+
+.delay-2 {
+    animation-delay: 1.18s;
+}
+
+.delay-3 {
+    animation-delay: 2.02s;
+}
+
+.delay-4 {
+    animation-delay: 2.85s;
+}
+
+@keyframes prologueTextReveal {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(14px);
+
+        filter:
+            blur(3px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+/* =========================================================
+   ENTER BUTTON
+========================================================= */
+
+.prologue-btn-stage {
+    margin-top: 39px;
+
+    opacity: 0;
+
+    transform:
+        translateY(10px);
+
+    animation:
+        buttonReveal
+        0.95s
+        ease
+        forwards;
+}
+
+@keyframes buttonReveal {
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+.prologue-btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 286px;
+
+    min-height: 48px;
+
+    padding:
+        13px
+        26px;
+
+    overflow: hidden;
+
+    border:
+        1px solid
+        rgba(126, 220, 250, 0.32);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(30, 115, 145, 0.045),
+            rgba(85, 195, 226, 0.105),
+            rgba(30, 115, 145, 0.045)
+        );
+
+    color: rgba(224, 246, 255, 0.93);
+
+    font-family:
+        "Montserrat",
+        Arial,
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    letter-spacing: 0.19em;
+
+    line-height: 1.25;
+
+    text-decoration: none;
+
+    text-transform: uppercase;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    box-shadow:
+        inset 0 0 18px
+        rgba(80, 205, 245, 0.025);
+
+    transition:
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.prologue-btn::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -55%;
+
+    width: 38%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(185, 240, 255, 0.10),
+            transparent
+        );
+
+    transform:
+        skewX(-17deg);
+
+    transition:
+        left 0.62s ease;
+}
+
+.prologue-btn:hover,
+.prologue-btn:focus-visible {
+    transform:
+        translateY(-1px);
+
+    color: #effcff;
+
+    border-color:
+        rgba(143, 229, 255, 0.60);
+
+    background:
+        rgba(55, 167, 202, 0.10);
+
+    box-shadow:
+        0 0 22px
+        rgba(68, 193, 235, 0.10),
+        inset 0 0 18px
+        rgba(80, 205, 245, 0.05);
+
+    outline: none;
+}
+
+.prologue-btn:hover::before,
+.prologue-btn:focus-visible::before {
+    left: 120%;
+}
+
+
+/* =========================================================
+   SOUND BUTTON
+========================================================= */
+
+.mute-btn {
+    position: fixed;
+
+    right: 31px;
+    bottom: 27px;
+
+    z-index: 30;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+
+    border:
+        1px solid
+        rgba(138, 215, 240, 0.22);
+
+    border-radius: 50%;
+
+    background:
+        rgba(2, 13, 20, 0.48);
+
+    color: rgba(226, 248, 255, 0.88);
+
+    cursor: pointer;
+
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    box-shadow:
+        0 0 16px
+        rgba(74, 197, 234, 0.06);
+
+    transition:
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.mute-btn:hover,
+.mute-btn:focus-visible {
+    transform: scale(1.04);
+
+    border-color:
+        rgba(145, 229, 255, 0.48);
+
+    background:
+        rgba(6, 30, 42, 0.66);
+
+    box-shadow:
+        0 0 18px
+        rgba(79, 210, 247, 0.12);
+
+    outline: none;
+}
+
+.mute-btn .icon {
+    display: block;
+
+    font-size: 17px;
+
+    line-height: 1;
+
+    filter:
+        grayscale(1)
+        brightness(1.8)
+        sepia(0.14)
+        hue-rotate(150deg)
+        saturate(1.3);
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .top-left-logo {
+        top: 20px;
+        left: 20px;
+
+        gap: 10px;
+    }
+
+    .logo-name {
+        font-size: 18px;
+
+        letter-spacing: 0.15em;
+    }
+
+    .prologue-header {
+        top: 24px;
+        right: 20px;
+    }
+
+    .prologue-content {
+        width:
+            min(
+                760px,
+                calc(100vw - 48px)
+            );
+
+        padding:
+            120px
+            0
+            82px;
+    }
+
+    .cinematic-text {
+        font-size:
+            clamp(
+                21px,
+                3.4vw,
+                29px
+            );
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    body.prologue-body {
+        min-height: 100svh;
+    }
+
+    .top-left-logo {
+        top: 14px;
+        left: 14px;
+    }
+
+    .logo-name {
+        font-size: 14px;
+
+        letter-spacing: 0.12em;
+    }
+
+    .prologue-header {
+        top: 18px;
+        right: 14px;
+    }
+
+    .lang-switch {
+        gap: 7px;
+
+        font-size: 12px;
+    }
+
+    .prologue-content {
+        width:
+            calc(100vw - 34px);
+
+        min-height:
+            100svh;
+
+        padding:
+            105px
+            0
+            75px;
+    }
+
+    .observer-code {
+        margin-bottom: 23px;
+
+        font-size: 12px;
+
+        letter-spacing: 0.15em;
+    }
+
+    .prologue-text-group {
+        gap: 14px;
+    }
+
+    .cinematic-text {
+        font-size:
+            clamp(
+                20px,
+                6vw,
+                25px
+            );
+
+        line-height: 1.37;
+    }
+
+    .prologue-btn-stage {
+        margin-top: 31px;
+    }
+
+    .prologue-btn {
+        width: min(100%, 300px);
+
+        min-width: 0;
+
+        min-height: 45px;
+
+        padding:
+            12px
+            19px;
+
+        font-size: 12px;
+
+        letter-spacing: 0.145em;
+    }
+
+    .mute-btn {
+        right: 16px;
+        bottom:
+            max(
+                16px,
+                env(safe-area-inset-bottom)
+            );
+
+        width: 39px;
+        height: 39px;
+    }
+
+}
+
+
+/* =========================================================
+   SHORT SCREENS
+========================================================= */
+
+@media (max-height: 690px) and (min-width: 601px) {
+
+    .top-left-logo {
+        top: 15px;
+    }
+
+    .prologue-header {
+        top: 21px;
+    }
+
+    .prologue-content {
+        padding:
+            96px
+            0
+            62px;
+    }
+
+    .observer-code {
+        margin-bottom: 19px;
+    }
+
+    .prologue-text-group {
+        gap: 10px;
+    }
+
+    .cinematic-text {
+        font-size:
+            clamp(
+                19px,
+                1.65vw,
+                27px
+            );
+
+        line-height: 1.32;
+    }
+
+    .prologue-btn-stage {
+        margin-top: 26px;
+    }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   Text reveal can be reduced, but Taiji rotation lives in
+   its own stylesheet and intentionally remains active.
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .cinematic-text,
+    .prologue-btn-stage {
+        animation-duration: 0.01ms;
+        animation-delay: 0ms;
+    }
+
+}

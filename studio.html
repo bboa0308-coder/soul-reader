@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="讀靈工作室｜黎一然讀靈錄、杏月穿搭美妝誌、黎氏中藥房、玄衣集新中式、古藝軒、陸珩珠寶、藏然塔羅。"
+  />
+
+  <title>讀靈工作室｜Soul Reading Studio</title>
+
+  <style>
+    :root {
+      --bg: #0d0d12;
+      --bg2: #15131a;
+      --card: rgba(255, 255, 255, 0.045);
+      --line: rgba(255, 255, 255, 0.10);
+      --text: #f2eee7;
+      --muted: #aaa3ad;
+      --gold: #c9ae7d;
+      --violet: #7c6f90;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 15% 20%,
+          rgba(124, 111, 144, 0.15),
+          transparent 28%
+        ),
+        radial-gradient(
+          circle at 85% 12%,
+          rgba(201, 174, 125, 0.08),
+          transparent 22%
+        ),
+        linear-gradient(
+          180deg,
+          #0b0b0f 0%,
+          #111016 48%,
+          #0b0b0f 100%
+        );
+
+      font-family:
+        "Noto Serif TC",
+        "PingFang TC",
+        "Microsoft JhengHei",
+        serif;
+
+      line-height: 1.8;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header.studio-hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .halo {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+
+      border-radius: 50%;
+      border: 1px solid rgba(201, 174, 125, 0.11);
+
+      top: 50%;
+      left: 50%;
+
+      transform: translate(-50%, -50%);
+
+      box-shadow:
+        0 0 0 70px rgba(124, 111, 144, 0.025),
+        0 0 0 140px rgba(201, 174, 125, 0.018);
+
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 0.28em;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+
+      font-size: clamp(44px, 7vw, 82px);
+      font-weight: 500;
+
+      letter-spacing: 0.08em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      max-width: 670px;
+
+      color: #cfc8cf;
+      font-size: 18px;
+
+      margin: 0 0 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      padding: 12px 22px;
+
+      border: 1px solid rgba(201, 174, 125, 0.5);
+
+      color: #efe8dc;
+      background: rgba(201, 174, 125, 0.05);
+
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+
+      background: rgba(201, 174, 125, 0.12);
+      border-color: var(--gold);
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+
+      font-size: 32px;
+      font-weight: 500;
+
+      letter-spacing: 0.08em;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+
+      display: block;
+
+      padding: 28px;
+      min-height: 220px;
+
+      border: 1px solid var(--line);
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.055),
+          rgba(255, 255, 255, 0.025)
+        );
+
+      box-shadow: var(--shadow);
+
+      transition: 0.28s ease;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: "";
+
+      position: absolute;
+
+      width: 140px;
+      height: 140px;
+
+      right: -60px;
+      bottom: -60px;
+
+      border-radius: 50%;
+      border: 1px solid rgba(201, 174, 125, 0.10);
+
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+
+      border-color: rgba(201, 174, 125, 0.35);
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.07),
+          rgba(255, 255, 255, 0.03)
+        );
+    }
+
+    .num {
+      color: var(--gold);
+
+      font-size: 12px;
+      letter-spacing: 0.2em;
+
+      margin-bottom: 28px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+
+      font-size: 24px;
+      font-weight: 500;
+
+      letter-spacing: 0.05em;
+    }
+
+    .card p {
+      color: #bdb5be;
+
+      margin: 0 0 26px;
+
+      font-size: 15px;
+    }
+
+    .link {
+      display: inline-flex;
+      align-items: center;
+
+      gap: 8px;
+
+      color: #e4d5ba;
+
+      font-size: 14px;
+    }
+
+    .link span {
+      transition: 0.2s ease;
+    }
+
+    .card:hover .link span {
+      transform: translateX(4px);
+    }
+
+    .featured {
+      grid-column: 1 / -1;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(124, 111, 144, 0.14),
+          rgba(201, 174, 125, 0.05)
+        ),
+        rgba(255, 255, 255, 0.035);
+    }
+
+    .featured:hover {
+      border-color: rgba(201, 174, 125, 0.55);
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(124, 111, 144, 0.22),
+          rgba(201, 174, 125, 0.08)
+        ),
+        rgba(255, 255, 255, 0.04);
+    }
+
+    .studio-note {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+
+      text-align: center;
+    }
+
+    .studio-note blockquote {
+      max-width: 780px;
+      margin: 0 auto;
+
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.7;
+      font-weight: 400;
+
+      color: #eae3da;
+    }
+
+    .studio-note small {
+      display: block;
+
+      margin-top: 22px;
+
+      color: var(--gold);
+      letter-spacing: 0.18em;
+    }
+
+    footer {
+      padding: 38px 0 54px;
+
+      color: #77717b;
+      font-size: 13px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+
+      gap: 20px;
+      flex-wrap: wrap;
+
+      border-top: 1px solid var(--line);
+
+      padding-top: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured {
+        grid-column: auto;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 10px;
+      }
+
+      header {
+        min-height: 78vh;
+      }
+
+      .hero {
+        padding: 82px 0;
+      }
+
+      h1 {
+        letter-spacing: 0.04em;
+      }
+
+      .card {
+        min-height: unset;
+      }
+    }
+  </style>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="讀靈工作室｜讀靈師"><meta property="og:description" content="黎一然讀靈錄、杏月穿搭美妝誌、黎氏中藥房、玄衣集、古藝軒、陸珩珠寶、紫微道音、紫微蓮音、藏然說易、藏然塔羅。"><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+.topbar{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 4vw}.logo{display:flex;gap:12px;align-items:center;white-space:nowrap}.logo-icon{font-size:1.7rem;color:var(--gold);line-height:1}.logo strong{display:block;font-weight:500;letter-spacing:.22em;line-height:1.3}.logo small{font-size:.75rem;letter-spacing:.3em;color:var(--gold)}
+#nav-menu{display:flex;gap:clamp(12px,1.7vw,28px);font-size:.92rem;letter-spacing:.08em}#nav-menu a:hover,#nav-menu .active{color:#f2d588}#mobile-menu-btn{display:none;width:44px;height:44px;background:none;border:0;color:var(--gold);font-size:1.4rem;cursor:pointer}
+.studio-hero{background:linear-gradient(90deg,rgba(11,11,15,.94) 25%,rgba(11,11,15,.35)),url("assets/worldview-hero-bg.webp") center/cover}
+.feeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}.feed-item{padding:18px 2px;border-top:1px solid var(--line)}.feed-item small{display:block;color:var(--gold)}.feed-item b{font-weight:500}.feed-item:hover b{color:#f2d588}
+@media(max-width:1180px){#mobile-menu-btn{display:block;position:relative;z-index:30}#nav-menu{position:fixed;inset:0 0 0 auto;width:min(300px,82vw);flex-direction:column;justify-content:center;gap:6px;padding:30px;background:#0d0d12;visibility:hidden;transform:translateX(100%);transition:.3s}#nav-menu.active{visibility:visible;transform:none}#nav-menu a{padding:10px}}
+@media(max-width:760px){.feeds{grid-template-columns:1fr}}
+.kind{float:right;letter-spacing:.06em;font-size:13px;color:#cfc8cf;border:1px solid #5a5560;padding:1px 10px}.kind.real{color:#14110a;background:#d9bd87;border-color:#d9bd87}.legend{margin:0 0 26px;color:#cfc8cf}</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/studio.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/studio.html">
+</head>
+
+<body>
+
+  <div class="topbar"><a href="index.html" class="logo"><span class="logo-icon">☯</span><span><strong>讀靈師</strong><small>SOUL READER</small></span></a>
+    <nav id="nav-menu" aria-label="主要導覽"><a href="enter_story.html">序章</a><a href="chapter1.html">首頁</a><a href="about.html">關於</a><a href="worldview.html">世界觀</a><a href="characters.html">人物</a><a href="paralleluniverse.html">平行時空</a><a href="chapters.html">章節</a><a href="cinematics.html">影像</a><a href="studio.html" class="active" aria-current="page">工作室</a><a href="contact.html">聯絡</a></nav>
+    <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單">☰</button></div>
+  <header class="studio-hero">
+
+    <div class="halo"></div>
+
+    <div class="wrap hero">
+
+      <div class="eyebrow">
+        Soul Reading Studio
+      </div>
+
+      <h1>
+        讀靈工作室
+      </h1>
+
+      <p>
+        在現實與故事之間，閱讀人的心、物的記憶，
+        也收藏那些未被說完的片段。
+        這裡匯集讀靈、塔羅、東方美學、古藝、珠寶與生活風格，
+        每一個入口，都是同一個世界觀延伸出的不同篇章。
+      </p>
+
+      <div class="hero-actions">
+
+        <a
+          class="btn"
+          href="#world"
+        >
+          進入工作室世界
+        </a>
+
+        <a
+          class="btn"
+          href="zangran_website/zangran.html"
+        >
+          藏然塔羅
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <section id="world">
+
+      <div class="wrap">
+
+        <div class="section-head">
+
+          <div>
+
+            <div class="eyebrow">
+              The Studio Universe
+            </div>
+
+            <h2>
+              工作室世界
+            </h2>
+
+          </div>
+
+          <p>
+            從靈性書寫、東方生活美學到古物與珠寶，
+            不同分支彼此獨立，
+            卻共同構成讀靈工作室的完整宇宙。
+          </p>
+
+        </div>
+
+
+        <p class="legend">標示「虛構品牌」的據點是《讀靈師》的小說設定，不提供實際販售、診療或交易。玄衣集是籌備中的真實品牌，目前尚未開賣。藏然塔羅是真實的預約服務。</p>
+        <div class="grid">
+
+
+          <!-- 黎一然讀靈錄 -->
+
+          <a
+            class="card"
+            href="https://liyiranarchive.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="num">
+              <span class="kind">角色部落格</span>01 / ARCHIVE
+            </div>
+
+            <h3>
+              黎一然讀靈錄
+            </h3>
+
+            <p>
+              讀靈師黎一然的個人部落格，記錄他的靈性觀察、
+              人物故事與世界觀片段。
+              有些是現實，有些像故事，
+              而有些介於兩者之間。
+            </p>
+
+            <div class="link">
+              進入讀靈錄
+              <span>→</span>
+            </div>
+
+          </a>
+
+
+          <!-- 杏月穿搭美妝誌 -->
+
+          <a
+            class="card"
+            href="https://xingyueedit.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="num">
+              <span class="kind">角色部落格</span>02 / STYLE
+            </div>
+
+            <h3>
+              杏月穿搭美妝誌
+            </h3>
+
+            <p>
+              以穿搭、美感與生活風格為主題，
+              紀錄杏月對衣著、
+              妝容與日常審美的編輯觀點。
+            </p>
+
+            <div class="link">
+              查看杏月編輯誌
+              <span>→</span>
+            </div>
+
+          </a>
+
+
+          <!-- 黎氏中藥房 -->
+
+          <a
+            class="card"
+            href="https://lishiherbal.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="num">
+              <span class="kind">虛構品牌</span>03 / HERBAL
+            </div>
+
+            <h3>
+              黎氏中藥房
+            </h3>
+
+            <p>
+              從草木、藥香與東方日常出發，
+              保存傳統中藥文化、
+              古老知識與屬於黎氏世界的生活記憶。
+            </p>
+
+            <div class="link">
+              走進黎氏中藥房
+              <span>→</span>
+            </div>
+
+          </a>
+
+
+          <!-- 玄衣集 -->
+
+          <a
+            class="card"
+            href="https://xuanyi-studio.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="num">
+              <span class="kind real">真實品牌・籌備中</span>04 / ORIENTAL WEAR
+            </div>
+
+            <h3>
+              玄衣集・新中式
+            </h3>
+
+            <p>
+              將東方線條、
+              現代剪裁與沉靜氣質重新組合，
+              收錄屬於當代的新中式穿著想像。
+            </p>
+
+            <div class="link">
+              進入玄衣集
+              <span>→</span>
+            </div>
+
+          </a>
+
+
+          <!-- 古藝軒 -->
+
+          <a
+            class="card"
+            href="https://guyixuan.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="num">
+              <span class="kind">虛構品牌</span>05 / ANTIQUES
+            </div>
+
+            <h3>
+              古藝軒
+            </h3>
+
+            <p>
+              古物不是舊，
+              而是時間留下的證詞。
+              這裡收藏器物、工藝，
+              以及那些被歲月悄悄保留下來的故事。
+            </p>
+
+            <div class="link">
+              進入古藝軒
+              <span>→</span>
+            </div>
+
+          </a>
+
+
+          <!-- 陸珩珠寶 -->
+
+          <a
+            class="card"
+            href="https://luhenghighjewelry.blogspot.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="num">
+              <span class="kind">虛構品牌</span>06 / HIGH JEWELRY
+            </div>
+
+            <h3>
+              陸珩珠寶
+            </h3>
+
+            <p>
+              以珠寶作為情感與記憶的載體，
+              讓金屬、寶石與故事共同構成
+              可以被佩戴的作品。
+            </p>
+
+            <div class="link">
+              欣賞陸珩珠寶
+              <span>→</span>
+            </div>
+
+          </a>
+
+          <!-- 紫微道音 -->
+
+          <a class="card featured" href="https://www.youtube.com/@ZiweiTaoSound" target="_blank" rel="noopener noreferrer">
+            <div class="num"><span class="kind real">音樂頻道</span>07 / TAO SOUND</div>
+            <h3>紫微道音</h3>
+            <p>道教咒語唱誦、八音廟會與神明頌讚，陪伴持誦、靜坐與修心。</p>
+            <div class="link">前往 YouTube 聆聽 <span>→</span></div>
+          </a>
+
+          <!-- 紫微蓮音 -->
+
+          <a class="card featured" href="https://www.youtube.com/@ziweilotusmusic" target="_blank" rel="noopener noreferrer">
+            <div class="num"><span class="kind real">音樂頻道</span>08 / LOTUS MUSIC</div>
+            <h3>紫微蓮音</h3>
+            <p>佛菩薩音樂與祝福短片，在蓮花與梵音裡，把溫柔的祝福送給每一天。</p>
+            <div class="link">前往 YouTube 聆聽 <span>→</span></div>
+          </a>
+
+          <!-- 藏然說易 -->
+
+          <a class="card featured" href="https://www.youtube.com/@ichingwealthymelodies" target="_blank" rel="noopener noreferrer">
+            <div class="num"><span class="kind real">影音頻道</span>09 / I CHING</div>
+            <h3>藏然說易</h3>
+            <p>易經八字與五行推演，由黎一然解說人人關心的疑問、玄學與靈學知識，偶爾分享易經招財音樂。</p>
+            <div class="link">前往 YouTube 觀看 <span>→</span></div>
+          </a>
+
+
+
+
+          <!-- 藏然塔羅 -->
+
+          <a
+            class="card featured"
+            href="zangran_website/zangran.html"
+          >
+
+            <div class="num">
+              <span class="kind real">真實服務</span>10 / TAROT & SOUL READING
+            </div>
+
+            <h3>
+              藏然塔羅
+            </h3>
+
+            <p>
+              讀靈工作室旗下的塔羅與占卜空間。
+              從一個問題、一組數字、一副牌開始，
+              看見當下的狀態、
+              關係中的線索，
+              以及尚未被自己察覺的方向。
+              占卜不是替人生下決定，
+              而是提供另一個觀看自己的角度。
+            </p>
+
+            <div class="link">
+              進入藏然塔羅
+              <span>→</span>
+            </div>
+
+          </a>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section data-feed-wrap hidden>
+      <div class="wrap">
+        <div class="section-head"><h2>人間近訊</h2><p>六個據點最新發布的文章，自動更新。</p></div>
+        <div class="feeds" data-max="2" data-total="6" data-feeds="黎一然讀靈錄|liyiranarchive.blogspot.com,杏月穿搭美妝誌|xingyueedit.blogspot.com,黎氏中藥房|lishiherbal.blogspot.com,玄衣集|xuanyi-studio.blogspot.com,古藝軒|guyixuan.blogspot.com,陸珩珠寶|luhenghighjewelry.blogspot.com"></div>
+      </div>
+    </section>
+
+    <section class="studio-note">
+
+      <div class="wrap">
+
+        <blockquote>
+          「把現實寫進故事，
+          <br>
+          再把故事帶回現實。」
+        </blockquote>
+
+        <small>
+          讀靈工作室
+        </small>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <div class="wrap foot">
+
+      <div>
+        © 2026 讀靈工作室 · Soul Reading Studio
+      </div>
+
+      <div>
+        靈性・故事・東方美學・生活風格
+      </div>
+
+    </div>
+
+  </footer>
+
+
+<script>(function(){const b=document.getElementById('mobile-menu-btn'),n=document.getElementById('nav-menu');b.onclick=()=>{b.textContent=n.classList.toggle('active')?'✕':'☰'}})()</script>
+<script src="js/feeds.js"></script>
+</body>
+</html>

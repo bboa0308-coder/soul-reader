@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Soul Reader — Beyond the Third Dimension" />
+  <meta name="theme-color" content="#05070b" />
+
+  <title>Soul Reader | The Coded Dimension</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="index_en.css" />
+
+  <!-- Shared ice-blue digital Taiji styles -->
+  <link rel="stylesheet" href="enter_story_en_taiji.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="Soul Reader"><meta property="og:description" content="Write reality into fiction. We are all characters in the story."><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css">
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/index_en.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/index_en.html">
+</head>
+
+<body class="content-protected">
+
+  <main class="hero" id="top">
+
+    <!-- Background looping video -->
+    <div class="hero-bg" aria-hidden="true">
+      <video
+        id="heroBgVideo"
+        class="hero-bg-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        poster="soul-reader-bg.jpg"
+        disablepictureinpicture
+        controlslist="nodownload nofullscreen noremoteplayback"
+        draggable="false"
+      >
+        <source src="soul-reader-bg.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <!-- Atmospheric layers -->
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-noise" aria-hidden="true"></div>
+
+    <!-- Top-left brand: ice-blue rotating digital Taiji -->
+    <a
+      class="brand digital-brand"
+      href="index_en.html"
+      aria-label="Soul Reader home"
+    >
+      <span
+        class="brand-mark digital-taiji-shell"
+        aria-hidden="true"
+      >
+        <svg
+          class="digital-taiji"
+          viewBox="0 0 120 120"
+          xmlns="http://www.w3.org/2000/svg"
+          focusable="false"
+        >
+          <defs>
+            <linearGradient
+              id="homeTaijiIceFill"
+              x1="18"
+              y1="14"
+              x2="102"
+              y2="108"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stop-color="#e7fdff" />
+              <stop offset="0.38" stop-color="#8fefff" />
+              <stop offset="0.72" stop-color="#35bde4" />
+              <stop offset="1" stop-color="#14769f" />
+            </linearGradient>
+
+            <radialGradient
+              id="homeTaijiDarkFill"
+              cx="0"
+              cy="0"
+              r="1"
+              gradientTransform="translate(47 40) rotate(51) scale(75)"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0" stop-color="#14384a" />
+              <stop offset="0.52" stop-color="#071923" />
+              <stop offset="1" stop-color="#02080d" />
+            </radialGradient>
+
+            <filter
+              id="homeTaijiIceGlow"
+              x="-45%"
+              y="-45%"
+              width="190%"
+              height="190%"
+            >
+              <feGaussianBlur stdDeviation="2.2" result="blur" />
+              <feColorMatrix
+                in="blur"
+                type="matrix"
+                values="
+                  0 0 0 0 0.22
+                  0 0 0 0 0.84
+                  0 0 0 0 1
+                  0 0 0 0.85 0
+                "
+                result="blueGlow"
+              />
+              <feMerge>
+                <feMergeNode in="blueGlow" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Counter-rotating segmented data rings -->
+          <g
+            class="taiji-data-ring"
+            fill="none"
+            stroke="#8fefff"
+            stroke-linecap="round"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="56"
+              stroke-width="1.2"
+              stroke-dasharray="16 6 2 8"
+            />
+            <circle
+              cx="60"
+              cy="60"
+              r="51"
+              stroke-width="0.7"
+              stroke-dasharray="2 7"
+              opacity="0.72"
+            />
+          </g>
+
+          <!-- Main rotating Taiji -->
+          <g
+            class="taiji-core"
+            filter="url(#homeTaijiIceGlow)"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="43"
+              fill="url(#homeTaijiDarkFill)"
+              stroke="#9cf4ff"
+              stroke-width="1.25"
+            />
+
+            <path
+              d="M60 17A43 43 0 0 1 60 103A21.5 21.5 0 0 1 60 60A21.5 21.5 0 0 0 60 17Z"
+              fill="url(#homeTaijiIceFill)"
+            />
+
+            <circle
+              cx="60"
+              cy="38.5"
+              r="7.2"
+              fill="url(#homeTaijiDarkFill)"
+              stroke="#80eaff"
+              stroke-width="0.85"
+            />
+
+            <circle
+              cx="60"
+              cy="81.5"
+              r="7.2"
+              fill="url(#homeTaijiIceFill)"
+              stroke="#d9fbff"
+              stroke-width="0.85"
+            />
+
+            <circle
+              cx="60"
+              cy="60"
+              r="43"
+              fill="none"
+              stroke="#d8fbff"
+              stroke-width="0.6"
+              stroke-dasharray="1.5 4.5"
+              opacity="0.68"
+            />
+          </g>
+
+          <!-- Digital locator marks -->
+          <g
+            class="taiji-locator"
+            fill="none"
+            stroke="#bff9ff"
+            stroke-width="1"
+            stroke-linecap="square"
+          >
+            <path d="M60 0V8M60 112V120M0 60H8M112 60H120" />
+            <path d="M17 27V17H27M93 17H103V27M103 93V103H93M27 103H17V93" />
+          </g>
+
+          <g class="taiji-scan-code" fill="#baf8ff">
+            <rect x="15" y="45" width="10" height="1" rx="0.5" />
+            <rect x="18" y="49" width="5" height="1" rx="0.5" />
+            <rect x="95" y="70" width="10" height="1" rx="0.5" />
+            <rect x="97" y="74" width="5" height="1" rx="0.5" />
+          </g>
+        </svg>
+      </span>
+
+      <span class="brand-copy">
+        <span class="brand-title">SOUL READER</span>
+        <span class="brand-subtitle">— BEYOND THE THIRD DIMENSION —</span>
+      </span>
+    </a>
+
+    <!-- Top-right language switch -->
+    <nav class="language-switch" aria-label="Language">
+      <a href="index.html" id="switch-zh" lang="zh-Hant">繁中</a>
+      <span class="lang-divider" aria-hidden="true">|</span>
+      <a href="index_en.html" class="active" aria-current="page">EN</a>
+    </nav>
+
+    <!-- Left coded note -->
+    <aside class="coded-note" aria-label="Introductory quote">
+      <p>
+        When<br />
+        reality<br />
+        fragments<br />
+        into worlds,<br />
+        identity<br />
+        becomes<br />
+        a code.
+      </p>
+
+      <span class="coded-note-symbol" aria-hidden="true">◉</span>
+
+      <div class="coded-signature" aria-label="Code JCT">
+        <span class="coded-signature-label">CODE</span>
+        <span class="coded-signature-name">JCT</span>
+      </div>
+    </aside>
+
+    <!-- Center hero content -->
+    <section class="hero-content" aria-labelledby="hero-title">
+      <div class="eyebrow-line">
+        <span aria-hidden="true">✦</span>
+        <p>THE CODED DIMENSION</p>
+        <span aria-hidden="true">✦</span>
+      </div>
+
+      <h1 id="hero-title">SOUL READER</h1>
+
+      <div class="title-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="hero-copy">
+        Where names become signals,<br />
+        and stories drift across dimensions.
+      </p>
+
+      <a class="enter-button" href="enter_story_en.html">
+        <span>ENTER THE CODED DIMENSION</span>
+      </a>
+    </section>
+
+    <!-- Speaker / sound toggle -->
+    <button
+      id="soundToggle"
+      class="sound-toggle"
+      type="button"
+      aria-label="Turn sound on"
+      title="Turn sound on"
+      aria-pressed="false"
+    >
+      <span class="sound-icon" aria-hidden="true">🔇</span>
+    </button>
+
+    <div id="gateway" class="gateway-anchor" aria-hidden="true"></div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const bgVideo = document.getElementById("heroBgVideo");
+      const soundToggle = document.getElementById("soundToggle");
+      const soundIcon = soundToggle?.querySelector(".sound-icon");
+      const zhButton = document.getElementById("switch-zh");
+
+      /* Language preference */
+      try {
+        localStorage.setItem("soulReaderLang", "en");
+      } catch (error) {
+        console.warn("Language preference could not be saved.", error);
+      }
+
+      zhButton?.addEventListener("click", () => {
+        try {
+          localStorage.setItem("soulReaderLang", "zh");
+        } catch (error) {
+          console.warn("Language preference could not be saved.", error);
+        }
+      });
+
+      /* Background-video playback */
+      const tryPlay = async () => {
+        if (!bgVideo) return;
+
+        try {
+          await bgVideo.play();
+        } catch (error) {
+          /* Autoplay may be blocked by the browser. */
+        }
+      };
+
+      if (bgVideo) {
+        bgVideo.muted = true;
+        bgVideo.volume = 0.75;
+        tryPlay();
+
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && bgVideo.paused) {
+            tryPlay();
+          }
+        });
+      }
+
+      /* Sound toggle */
+      soundToggle?.addEventListener("click", async () => {
+        if (!bgVideo || !soundIcon) return;
+
+        if (bgVideo.paused) {
+          await tryPlay();
+        }
+
+        bgVideo.muted = !bgVideo.muted;
+
+        const soundIsOn = !bgVideo.muted;
+
+        soundIcon.textContent = soundIsOn ? "🔊" : "🔇";
+        soundToggle.setAttribute(
+          "aria-label",
+          soundIsOn ? "Mute sound" : "Turn sound on"
+        );
+        soundToggle.setAttribute(
+          "title",
+          soundIsOn ? "Mute sound" : "Turn sound on"
+        );
+        soundToggle.setAttribute(
+          "aria-pressed",
+          soundIsOn ? "true" : "false"
+        );
+        soundToggle.classList.toggle("sound-on", soundIsOn);
+      });
+
+      /* Basic content protection */
+      const isEditable = (target) => {
+        if (!(target instanceof Element)) return false;
+
+        return Boolean(
+          target.closest(
+            'input, textarea, select, [contenteditable="true"], [contenteditable=""]'
+          )
+        );
+      };
+
+      const blockIfProtected = (event) => {
+        if (!isEditable(event.target)) {
+          event.preventDefault();
+        }
+      };
+
+      document.addEventListener("contextmenu", blockIfProtected, true);
+      document.addEventListener("selectstart", blockIfProtected, true);
+      document.addEventListener("copy", blockIfProtected, true);
+      document.addEventListener("cut", blockIfProtected, true);
+      document.addEventListener("dragstart", blockIfProtected, true);
+
+      document.addEventListener(
+        "keydown",
+        (event) => {
+          if (isEditable(event.target)) return;
+
+          const key = event.key.toLowerCase();
+          const ctrlOrMeta = event.ctrlKey || event.metaKey;
+
+          const normalBlocked =
+            ctrlOrMeta && ["a", "c", "s", "u", "p"].includes(key);
+
+          const devToolsBlocked =
+            event.ctrlKey &&
+            event.shiftKey &&
+            ["i", "j", "c"].includes(key);
+
+          if (
+            normalBlocked ||
+            devToolsBlocked ||
+            event.key === "F12"
+          ) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        },
+        true
+      );
+    });
+  </script>
+
+</body>
+</html>

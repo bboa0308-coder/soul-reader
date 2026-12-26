@@ -1,0 +1,2397 @@
+/* =========================================================
+   SOUL READER — JCT DIMENSION
+   Optimized / editable / protected version
+========================================================= */
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #03070f;
+
+  --line:
+    rgba(196, 218, 255, 0.18);
+
+  --line-soft:
+    rgba(196, 218, 255, 0.08);
+
+  --text:
+    rgba(240, 246, 255, 0.95);
+
+  --muted:
+    rgba(210, 222, 240, 0.68);
+
+  --soft:
+    rgba(210, 222, 240, 0.46);
+
+  --gold:
+    rgba(237, 191, 94, 0.97);
+
+  --gold-line:
+    rgba(237, 191, 94, 0.42);
+
+  --violet:
+    rgba(194, 176, 255, 0.97);
+
+  --violet-line:
+    rgba(167, 138, 255, 0.38);
+
+  --danger:
+    rgba(255, 101, 75, 0.96);
+}
+
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg);
+}
+
+
+body {
+  color: var(--text);
+
+  font-family:
+    "Inter",
+    Arial,
+    sans-serif;
+
+  overflow-x: hidden;
+
+  overscroll-behavior: none;
+}
+
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+button {
+  font: inherit;
+}
+
+
+/* =========================================================
+   CONTENT PROTECTION
+========================================================= */
+
+.content-protected,
+.content-protected * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+
+  user-select: none;
+
+  -webkit-touch-callout: none;
+}
+
+
+.content-protected img,
+.content-protected video,
+.content-protected a {
+  -webkit-user-drag: none;
+}
+
+
+/* =========================================================
+   MAIN BACKGROUND
+   The image is PURE VISUAL BACKGROUND.
+   No navigation / Taiji / live text is baked into it.
+========================================================= */
+
+.dimension-page {
+  position: relative;
+
+  min-height: 100vh;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      rgba(3, 7, 15, 0.15),
+      rgba(3, 7, 15, 0.30)
+    ),
+    url("jct_dimension_bg.webp")
+      center center /
+      cover
+      no-repeat;
+}
+
+
+.page-overlay {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(103, 165, 232, 0.04),
+      transparent 37%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.10),
+      rgba(0, 0, 0, 0.03) 48%,
+      rgba(0, 0, 0, 0.23)
+    );
+}
+
+
+.scanline {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.08;
+
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.03) 0,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+
+/* =========================================================
+   TOP NAVIGATION
+========================================================= */
+
+.topbar {
+  position: absolute;
+
+  top: 12px;
+  left: 26px;
+  right: 26px;
+
+  z-index: 30;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+
+  min-height: 70px;
+
+  padding-bottom: 12px;
+
+  border-bottom:
+    1px solid var(--line);
+}
+
+
+/* =========================================================
+   BRAND + TAIJI
+========================================================= */
+
+.brand {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  min-width: max-content;
+}
+
+
+.brand-copy {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  white-space: nowrap;
+}
+
+
+.brand-copy strong,
+.brand-copy small,
+.topnav a,
+.mobile-navigation a,
+.hero-block h1,
+.hero-block p,
+#metricsHeading,
+.observer-row,
+.archive-content small,
+.archive-content h2,
+.archive-content p,
+.archive-meta,
+.warning-text,
+.footer-note,
+#systemCodeText,
+.metric-label,
+.metric-value,
+#diagnosticText {
+  font-family:
+    "Orbitron",
+    Arial,
+    sans-serif;
+}
+
+
+.brand-copy strong {
+  font-size: 20px;
+
+  letter-spacing: 0.16em;
+
+  font-weight: 500;
+}
+
+
+.brand-copy small {
+  font-size: 20px;
+
+  letter-spacing: 0.16em;
+
+  color: var(--muted);
+
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   ROTATING TAIJI
+========================================================= */
+
+.taiji-rotor {
+  position: relative;
+
+  width: 64px;
+  height: 64px;
+
+  flex: 0 0 auto;
+
+  animation:
+    taijiRotate
+    20s
+    linear
+    infinite;
+}
+
+
+.ring {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(226, 237, 255, 0.55);
+}
+
+
+.ring-1::before,
+.ring-1::after,
+.ring-2::before,
+.ring-2::after {
+  content: "";
+
+  position: absolute;
+
+  background:
+    rgba(232, 240, 255, 0.75);
+
+  box-shadow:
+    0 0 8px
+    rgba(190, 218, 255, 0.65);
+}
+
+
+.ring-1::before {
+  width: 2px;
+  height: 8px;
+
+  top: -4px;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+}
+
+
+.ring-1::after {
+  width: 8px;
+  height: 2px;
+
+  left: -4px;
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+}
+
+
+.ring-2 {
+  inset: 9px;
+
+  border-color:
+    rgba(226, 237, 255, 0.22);
+}
+
+
+.ring-2::before {
+  width: 2px;
+  height: 8px;
+
+  bottom: -4px;
+  left: 50%;
+
+  transform:
+    translateX(-50%);
+}
+
+
+.ring-2::after {
+  width: 8px;
+  height: 2px;
+
+  right: -4px;
+  top: 50%;
+
+  transform:
+    translateY(-50%);
+}
+
+
+.taiji-core {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 32px;
+  height: 32px;
+
+  transform:
+    translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(234, 241, 255, 0.84);
+
+  box-shadow:
+    0 0 12px
+    rgba(176, 205, 255, 0.45);
+
+  background:
+    linear-gradient(
+      90deg,
+      #f5f7ff 0 50%,
+      #10131b 50% 100%
+    );
+}
+
+
+.half {
+  position: absolute;
+
+  left: 50%;
+
+  width: 16px;
+  height: 16px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+}
+
+
+.half-white {
+  top: 0;
+
+  background:
+    #f5f7ff;
+}
+
+
+.half-black {
+  bottom: 0;
+
+  background:
+    #10131b;
+}
+
+
+.dot {
+  position: absolute;
+
+  left: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  transform:
+    translateX(-50%);
+
+  border-radius: 50%;
+}
+
+
+.dot-white {
+  top: 7px;
+
+  background:
+    #10131b;
+}
+
+
+.dot-black {
+  bottom: 7px;
+
+  background:
+    #f5f7ff;
+}
+
+
+@keyframes taijiRotate {
+
+  from {
+    transform:
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      rotate(360deg);
+  }
+
+}
+
+
+/* =========================================================
+   DESKTOP NAVIGATION
+   Enlarged for readability.
+========================================================= */
+
+.topnav {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.topnav #navigationList {
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap:
+    14px
+    clamp(18px, 1.55vw, 34px);
+}
+
+
+.topnav a {
+  position: relative;
+
+  padding:
+    7px 0;
+
+  font-size:
+    clamp(15px, 1.02vw, 20px);
+
+  letter-spacing:
+    0.11em;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.25;
+
+  white-space:
+    nowrap;
+
+  color:
+    rgba(244, 247, 255, 0.94);
+
+  transition:
+    color 0.25s ease,
+    text-shadow 0.25s ease,
+    opacity 0.25s ease;
+}
+
+
+.topnav a:hover,
+.topnav a:focus-visible,
+.topnav a.is-current {
+  color:
+    #ffffff;
+
+  text-shadow:
+    0 0 11px
+    rgba(174, 204, 255, 0.72);
+
+  outline:
+    none;
+}
+
+
+.topnav a.is-current::after {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  right: 0;
+
+  bottom: -7px;
+
+  height: 1px;
+
+  background:
+    rgba(235, 243, 255, 0.75);
+}
+
+
+.topnav a.special-link {
+  color:
+    rgba(184, 224, 255, 0.99);
+}
+
+
+.topnav a.special-link::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+
+  margin-right: 10px;
+  margin-bottom: 3px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(149, 222, 255, 0.94);
+
+  box-shadow:
+    0 0 8px
+    rgba(149, 222, 255, 0.85);
+
+  animation:
+    linkPulse
+    2.4s
+    ease-in-out
+    infinite;
+}
+
+
+@keyframes linkPulse {
+
+  0%,
+  100% {
+    opacity:
+      0.35;
+  }
+
+  50% {
+    opacity:
+      1;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+.mobile-menu-button {
+  position: relative;
+
+  display: none;
+
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 auto;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  cursor: pointer;
+}
+
+
+.mobile-menu-button span {
+  position: absolute;
+
+  left: 9px;
+
+  width: 26px;
+  height: 1px;
+
+  background:
+    rgba(232, 242, 255, 0.92);
+
+  transition:
+    top 0.28s ease,
+    transform 0.28s ease;
+}
+
+
+.mobile-menu-button span:first-child {
+  top: 16px;
+}
+
+
+.mobile-menu-button span:last-child {
+  top: 27px;
+}
+
+
+body.nav-open
+.mobile-menu-button
+span:first-child {
+  top: 22px;
+
+  transform:
+    rotate(45deg);
+}
+
+
+body.nav-open
+.mobile-menu-button
+span:last-child {
+  top: 22px;
+
+  transform:
+    rotate(-45deg);
+}
+
+
+.mobile-navigation {
+  position: fixed;
+
+  top: 82px;
+  left: 0;
+
+  z-index: 25;
+
+  display: none;
+
+  width: 100%;
+  height:
+    calc(100dvh - 82px);
+
+  padding:
+    38px 24px;
+
+  overflow-y: auto;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transform:
+    translateY(-10px);
+
+  background:
+    rgba(2, 7, 15, 0.98);
+
+  backdrop-filter:
+    blur(18px);
+
+  -webkit-backdrop-filter:
+    blur(18px);
+
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+
+
+.mobile-navigation
+#mobileNavigationList {
+  display: grid;
+
+  gap: 0;
+
+  max-width: 720px;
+
+  margin:
+    0 auto;
+}
+
+
+.mobile-navigation a {
+  position: relative;
+
+  padding:
+    20px 4px;
+
+  border-bottom:
+    1px solid
+    rgba(196, 218, 255, 0.10);
+
+  font-size:
+    16px;
+
+  letter-spacing:
+    0.12em;
+
+  color:
+    rgba(235, 242, 255, 0.82);
+}
+
+
+.mobile-navigation
+a.is-current {
+  color:
+    #ffffff;
+
+  text-shadow:
+    0 0 10px
+    rgba(173, 209, 255, 0.65);
+}
+
+
+.mobile-navigation
+a.special-link {
+  color:
+    rgba(178, 225, 255, 0.96);
+}
+
+
+body.nav-open
+.mobile-navigation {
+  opacity:
+    1;
+
+  pointer-events:
+    auto;
+
+  transform:
+    translateY(0);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero-block {
+  position: absolute;
+
+  top: 96px;
+  left: 50%;
+
+  z-index: 8;
+
+  width:
+    min(980px, 60vw);
+
+  transform:
+    translateX(-50%);
+
+  text-align:
+    center;
+}
+
+
+.hero-block h1 {
+  font-size:
+    clamp(28px, 2.35vw, 48px);
+
+  letter-spacing:
+    0.18em;
+
+  font-weight:
+    500;
+
+  line-height:
+    1.25;
+
+  color:
+    rgba(244, 247, 255, 0.97);
+}
+
+
+.hero-divider {
+  position: relative;
+
+  width: 100%;
+  max-width: 436px;
+
+  height: 1px;
+
+  margin:
+    16px auto 0;
+
+  background:
+    rgba(225, 235, 255, 0.36);
+}
+
+
+.hero-divider::before,
+.hero-divider::after {
+  content: "";
+
+  position: absolute;
+
+  top: 50%;
+
+  width: 5px;
+  height: 5px;
+
+  transform:
+    translateY(-50%);
+
+  border-radius:
+    50%;
+
+  background:
+    rgba(235, 243, 255, 0.78);
+}
+
+
+.hero-divider::before {
+  left:
+    -9px;
+}
+
+
+.hero-divider::after {
+  right:
+    -9px;
+}
+
+
+.hero-block p {
+  margin-top:
+    9px;
+
+  font-size:
+    clamp(14px, 1vw, 18px);
+
+  letter-spacing:
+    0.18em;
+
+  color:
+    rgba(234, 240, 250, 0.94);
+}
+
+
+/* =========================================================
+   MAIN GRID
+========================================================= */
+
+.main-layout {
+  position: relative;
+
+  z-index: 5;
+
+  min-height:
+    100vh;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(308px, 23%)
+    1fr
+    minmax(420px, 28.5%);
+
+  gap:
+    28px;
+
+  padding:
+    174px 26px 72px;
+}
+
+
+.panel-shell {
+  display: flex;
+
+  flex-direction: column;
+
+  gap:
+    18px;
+}
+
+
+.panel {
+  border-top:
+    1px solid
+    var(--line-soft);
+
+  border-bottom:
+    1px solid
+    var(--line-soft);
+
+  background:
+    rgba(2, 7, 16, 0.055);
+}
+
+
+.left-column {
+  min-height:
+    680px;
+}
+
+
+/* =========================================================
+   LEFT PANEL
+========================================================= */
+
+.diagnostic-panel {
+  min-height:
+    170px;
+
+  padding:
+    12px 18px 14px;
+}
+
+
+#diagnosticText {
+  white-space:
+    pre-wrap;
+
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.10em;
+
+  line-height:
+    1.75;
+
+  color:
+    rgba(184, 201, 226, 0.62);
+}
+
+
+.observer-panel {
+  padding:
+    22px 18px;
+}
+
+
+#observerList {
+  display:
+    grid;
+
+  gap:
+    22px;
+}
+
+
+.observer-row {
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  gap:
+    18px;
+
+  font-size:
+    clamp(14px, 1vw, 18px);
+
+  letter-spacing:
+    0.08em;
+
+  color:
+    rgba(244, 247, 255, 0.92);
+}
+
+
+.observer-row
+.value.highlight-gold {
+  color:
+    var(--gold);
+}
+
+
+.observer-row
+.value.highlight-amber {
+  color:
+    rgba(247, 195, 88, 0.97);
+}
+
+
+.prose-panel {
+  min-height:
+    250px;
+
+  padding:
+    18px;
+}
+
+
+#leftParagraphs {
+  display:
+    grid;
+
+  gap:
+    16px;
+
+  font-size:
+    14px;
+
+  line-height:
+    1.85;
+
+  color:
+    rgba(223, 230, 241, 0.80);
+}
+
+
+.metrics-panel {
+  padding:
+    16px 18px 14px;
+}
+
+
+#metricsHeading {
+  margin-bottom:
+    18px;
+
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.16em;
+
+  font-weight:
+    400;
+
+  color:
+    rgba(224, 231, 243, 0.74);
+}
+
+
+#metricsList {
+  display:
+    grid;
+
+  gap:
+    16px;
+}
+
+
+.metric-block {
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr auto;
+
+  gap:
+    10px 16px;
+
+  align-items:
+    center;
+}
+
+
+.metric-label {
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.10em;
+
+  color:
+    rgba(228, 235, 247, 0.78);
+}
+
+
+.metric-value {
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.10em;
+
+  color:
+    rgba(241, 246, 255, 0.94);
+}
+
+
+.metric-track {
+  position:
+    relative;
+
+  grid-column:
+    1 / -1;
+
+  height:
+    2px;
+
+  overflow:
+    hidden;
+
+  background:
+    rgba(244, 247, 255, 0.16);
+}
+
+
+.metric-track span {
+  position:
+    absolute;
+
+  left:
+    0;
+
+  top:
+    0;
+
+  bottom:
+    0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(238, 243, 255, 0.95),
+      rgba(154, 201, 255, 0.46)
+    );
+}
+
+
+.system-code-panel {
+  padding:
+    14px 18px;
+}
+
+
+#systemCodeText {
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.18em;
+
+  color:
+    rgba(202, 214, 231, 0.62);
+}
+
+
+/* =========================================================
+   CENTER
+========================================================= */
+
+.center-column {
+  min-height:
+    100%;
+}
+
+
+/* =========================================================
+   RIGHT ARCHIVE CARDS
+========================================================= */
+
+.right-column {
+  display:
+    grid;
+
+  grid-template-rows:
+    1fr 1fr;
+
+  gap:
+    16px;
+
+  align-self:
+    center;
+}
+
+
+.archive-card {
+  position:
+    relative;
+
+  display:
+    block;
+
+  min-height:
+    318px;
+
+  overflow:
+    hidden;
+
+  border:
+    1px solid
+    transparent;
+
+  background:
+    rgba(3, 8, 16, 0.18);
+
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+
+.archive-card:hover {
+  transform:
+    translateY(-2px);
+}
+
+
+.archive-card-image,
+.archive-card-overlay {
+  position:
+    absolute;
+
+  inset:
+    0;
+}
+
+
+.archive-card-image {
+  background-position:
+    center center;
+
+  background-size:
+    cover;
+
+  background-repeat:
+    no-repeat;
+
+  transform:
+    scale(1.01);
+
+  transition:
+    transform 0.6s ease;
+}
+
+
+.archive-card:hover
+.archive-card-image {
+  transform:
+    scale(1.035);
+}
+
+
+.archive-card-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 8, 14, 0.70) 0%,
+      rgba(4, 8, 14, 0.38) 46%,
+      rgba(4, 8, 14, 0.42) 100%
+    );
+}
+
+
+.archive-card-gold {
+  border-color:
+    var(--gold-line);
+
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(237, 191, 94, 0.08);
+}
+
+
+.archive-card-violet {
+  border-color:
+    var(--violet-line);
+
+  box-shadow:
+    inset 0 0 0 1px
+    rgba(167, 138, 255, 0.08);
+}
+
+
+.archive-card-gold
+.archive-card-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 8, 14, 0.75),
+      rgba(4, 8, 14, 0.42)
+    );
+}
+
+
+.archive-card-violet
+.archive-card-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(6, 8, 18, 0.72),
+      rgba(6, 8, 18, 0.40)
+    );
+}
+
+
+.archive-sigil {
+  position:
+    absolute;
+
+  top:
+    18px;
+
+  right:
+    18px;
+
+  width:
+    48px;
+
+  height:
+    48px;
+
+  border-radius:
+    50%;
+
+  border:
+    1px solid
+    rgba(236, 242, 255, 0.35);
+}
+
+
+.archive-sigil::before,
+.archive-sigil::after {
+  content:
+    "";
+
+  position:
+    absolute;
+
+  border-radius:
+    50%;
+
+  inset:
+    9px;
+
+  border:
+    1px solid
+    rgba(236, 242, 255, 0.20);
+}
+
+
+.archive-sigil::after {
+  inset:
+    21px;
+}
+
+
+.archive-content {
+  position:
+    relative;
+
+  z-index:
+    2;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  height:
+    100%;
+
+  padding:
+    30px 26px 24px;
+}
+
+
+.archive-content small {
+  font-size:
+    14px;
+
+  letter-spacing:
+    0.16em;
+
+  color:
+    rgba(245, 248, 255, 0.95);
+}
+
+
+.mini-bar {
+  width:
+    20px;
+
+  height:
+    3px;
+
+  margin-top:
+    16px;
+
+  background:
+    currentColor;
+}
+
+
+.archive-card-gold
+.archive-content {
+  color:
+    var(--gold);
+}
+
+
+.archive-card-violet
+.archive-content {
+  color:
+    rgba(236, 240, 255, 0.96);
+}
+
+
+.archive-content h2 {
+  margin-top:
+    38px;
+
+  font-size:
+    clamp(15px, 1.1vw, 19px);
+
+  line-height:
+    1.46;
+
+  letter-spacing:
+    0.11em;
+
+  font-weight:
+    500;
+}
+
+
+.archive-content p {
+  margin-top:
+    18px;
+
+  font-size:
+    12px;
+
+  line-height:
+    1.6;
+
+  letter-spacing:
+    0.16em;
+}
+
+
+.archive-meta {
+  display:
+    grid;
+
+  gap:
+    6px;
+
+  margin-top:
+    auto;
+
+  padding-top:
+    24px;
+
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.10em;
+
+  line-height:
+    1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.page-footer {
+  position:
+    absolute;
+
+  left:
+    26px;
+
+  right:
+    26px;
+
+  bottom:
+    18px;
+
+  z-index:
+    9;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  min-height:
+    32px;
+}
+
+
+.warning-text {
+  font-size:
+    clamp(12px, 1vw, 18px);
+
+  letter-spacing:
+    0.15em;
+
+  color:
+    var(--danger);
+
+  text-shadow:
+    0 0 8px
+    rgba(255, 79, 57, 0.18);
+}
+
+
+.footer-note {
+  position:
+    absolute;
+
+  right:
+    0;
+
+  bottom:
+    0;
+
+  font-size:
+    12px;
+
+  letter-spacing:
+    0.16em;
+
+  color:
+    rgba(219, 227, 242, 0.50);
+}
+
+
+/* =========================================================
+   LARGE LAPTOP
+========================================================= */
+
+@media (max-width: 1600px) {
+
+  .brand-copy strong,
+  .brand-copy small {
+    font-size:
+      17px;
+  }
+
+
+  .topnav a {
+    font-size:
+      clamp(14px, 1vw, 18px);
+  }
+
+
+  .main-layout {
+    grid-template-columns:
+      minmax(280px, 23%)
+      1fr
+      minmax(380px, 29%);
+  }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1180px) {
+
+  .topnav {
+    display:
+      none;
+  }
+
+
+  .mobile-menu-button {
+    display:
+      block;
+  }
+
+
+  .mobile-navigation {
+    display:
+      block;
+  }
+
+
+  .topbar {
+    position:
+      fixed;
+
+    top:
+      0;
+
+    left:
+      0;
+
+    right:
+      0;
+
+    min-height:
+      82px;
+
+    padding:
+      10px 20px;
+
+    background:
+      linear-gradient(
+        180deg,
+        rgba(2, 7, 15, 0.97),
+        rgba(2, 7, 15, 0.78)
+      );
+
+    backdrop-filter:
+      blur(12px);
+
+    -webkit-backdrop-filter:
+      blur(12px);
+  }
+
+
+  .hero-block {
+    position:
+      relative;
+
+    top:
+      auto;
+
+    left:
+      auto;
+
+    width:
+      auto;
+
+    transform:
+      none;
+
+    padding:
+      118px 18px 0;
+  }
+
+
+  .hero-block h1 {
+    font-size:
+      28px;
+  }
+
+
+  .hero-divider {
+    max-width:
+      320px;
+  }
+
+
+  .main-layout {
+    min-height:
+      auto;
+
+    grid-template-columns:
+      1fr;
+
+    gap:
+      20px;
+
+    padding:
+      26px 18px 90px;
+  }
+
+
+  .center-column {
+    display:
+      none;
+  }
+
+
+  .left-column {
+    min-height:
+      auto;
+  }
+
+
+  .right-column {
+    align-self:
+      stretch;
+  }
+
+
+  .page-footer {
+    position:
+      relative;
+
+    left:
+      auto;
+
+    right:
+      auto;
+
+    bottom:
+      auto;
+
+    margin:
+      0 18px 18px;
+
+    justify-content:
+      flex-start;
+  }
+
+
+  .footer-note {
+    position:
+      static;
+
+    margin-left:
+      auto;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 680px) {
+
+  .topbar {
+    min-height:
+      74px;
+
+    padding:
+      8px 14px;
+  }
+
+
+  .mobile-navigation {
+    top:
+      74px;
+
+    height:
+      calc(100dvh - 74px);
+  }
+
+
+  .taiji-rotor {
+    width:
+      50px;
+
+    height:
+      50px;
+  }
+
+
+  .taiji-core {
+    width:
+      26px;
+
+    height:
+      26px;
+  }
+
+
+  .half {
+    width:
+      13px;
+
+    height:
+      13px;
+  }
+
+
+  .dot {
+    width:
+      4px;
+
+    height:
+      4px;
+  }
+
+
+  .brand-copy {
+    flex-direction:
+      column;
+
+    align-items:
+      flex-start;
+
+    gap:
+      4px;
+  }
+
+
+  .brand-copy strong {
+    font-size:
+      13px;
+  }
+
+
+  .brand-copy small {
+    font-size:
+      12px;
+  }
+
+
+  .hero-block {
+    padding-top:
+      100px;
+  }
+
+
+  .hero-block h1 {
+    font-size:
+      21px;
+
+    letter-spacing:
+      0.12em;
+  }
+
+
+  .hero-block p {
+    font-size:
+      12px;
+
+    letter-spacing:
+      0.14em;
+  }
+
+
+  .observer-row {
+    font-size:
+      14px;
+  }
+
+
+  .right-column {
+    grid-template-rows:
+      auto auto;
+  }
+
+
+  .archive-card {
+    min-height:
+      270px;
+  }
+
+
+  .archive-content h2 {
+    font-size:
+      15px;
+  }
+
+
+  .warning-text {
+    font-size:
+      12px;
+  }
+
+
+  .footer-note {
+    font-size:
+      12px;
+  }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:
+      0.001ms !important;
+
+    animation-iteration-count:
+      1 !important;
+
+    transition-duration:
+      0.001ms !important;
+  }
+
+}
+
+
+
+/* =========================================================
+   V2 VISUAL REFINEMENT
+   Typography balance + ice-blue rotating Taiji
+   ---------------------------------------------------------
+   This block intentionally OVERRIDES earlier values without
+   changing the established page layout.
+========================================================= */
+
+:root {
+  --ice-blue: rgba(151, 224, 255, 0.96);
+  --ice-blue-soft: rgba(151, 224, 255, 0.55);
+  --ice-blue-faint: rgba(151, 224, 255, 0.20);
+  --ice-blue-glow: rgba(105, 205, 255, 0.72);
+}
+
+
+/* ---------------------------------------------------------
+   GLOBAL TYPOGRAPHY RHYTHM
+--------------------------------------------------------- */
+
+body {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ---------------------------------------------------------
+   BRAND
+--------------------------------------------------------- */
+
+.brand {
+  gap: 14px;
+}
+
+.brand-copy {
+  gap: 10px;
+}
+
+.brand-copy strong {
+  font-size: clamp(16px, 1.05vw, 19px);
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+}
+
+.brand-copy small {
+  font-size: clamp(12px, 0.78vw, 13px);
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  color: rgba(206, 225, 240, 0.66);
+}
+
+
+/* ---------------------------------------------------------
+   ICE-BLUE DIGITAL TAIJI
+--------------------------------------------------------- */
+
+.taiji-rotor {
+  width: 60px;
+  height: 60px;
+
+  filter:
+    drop-shadow(0 0 5px rgba(108, 209, 255, 0.30))
+    drop-shadow(0 0 12px rgba(108, 209, 255, 0.13));
+
+  animation:
+    taijiRotate
+    22s
+    linear
+    infinite;
+}
+
+.ring {
+  border-color: rgba(151, 224, 255, 0.68);
+
+  box-shadow:
+    inset 0 0 10px rgba(115, 211, 255, 0.07),
+    0 0 8px rgba(115, 211, 255, 0.10);
+}
+
+.ring-1::before,
+.ring-1::after,
+.ring-2::before,
+.ring-2::after {
+  background: rgba(167, 231, 255, 0.88);
+
+  box-shadow:
+    0 0 8px rgba(115, 216, 255, 0.72);
+}
+
+.ring-2 {
+  inset: 8px;
+
+  border-color: rgba(151, 224, 255, 0.30);
+}
+
+
+/* Replace black/white solid core with ice-blue line/glass Taiji */
+.taiji-core {
+  width: 32px;
+  height: 32px;
+
+  border:
+    1px solid rgba(170, 232, 255, 0.88);
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(137, 219, 255, 0.30) 0%,
+      rgba(137, 219, 255, 0.30) 50%,
+      rgba(8, 20, 31, 0.55) 50%,
+      rgba(8, 20, 31, 0.55) 100%
+    );
+
+  box-shadow:
+    0 0 8px rgba(117, 214, 255, 0.40),
+    inset 0 0 8px rgba(137, 219, 255, 0.13);
+}
+
+.half {
+  width: 16px;
+  height: 16px;
+}
+
+.half-white {
+  top: 0;
+
+  background:
+    rgba(126, 218, 255, 0.62);
+
+  box-shadow:
+    inset 0 0 8px rgba(200, 244, 255, 0.22);
+}
+
+.half-black {
+  bottom: 0;
+
+  background:
+    rgba(5, 17, 27, 0.86);
+
+  box-shadow:
+    inset 0 0 7px rgba(103, 207, 255, 0.11);
+}
+
+.dot-white {
+  top: 6px;
+
+  background:
+    rgba(5, 18, 29, 0.95);
+
+  box-shadow:
+    0 0 4px rgba(151, 224, 255, 0.35);
+}
+
+.dot-black {
+  bottom: 6px;
+
+  background:
+    rgba(177, 235, 255, 0.96);
+
+  box-shadow:
+    0 0 7px rgba(111, 213, 255, 0.80);
+}
+
+
+/* ---------------------------------------------------------
+   DESKTOP NAVIGATION — LARGE ENOUGH, NOT OVERSIZED
+--------------------------------------------------------- */
+
+.topnav #navigationList {
+  gap:
+    12px
+    clamp(15px, 1.22vw, 26px);
+}
+
+.topnav a {
+  font-size: clamp(14px, 0.92vw, 17px);
+  letter-spacing: 0.10em;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: 7px 0;
+}
+
+.topnav a.special-link::before {
+  width: 5px;
+  height: 5px;
+  margin-right: 8px;
+
+  background: rgba(146, 226, 255, 0.96);
+
+  box-shadow:
+    0 0 8px rgba(108, 215, 255, 0.88);
+}
+
+
+/* ---------------------------------------------------------
+   MAIN HERO
+--------------------------------------------------------- */
+
+.hero-block {
+  top: 96px;
+  width: min(920px, 58vw);
+}
+
+.hero-block h1 {
+  font-size: clamp(27px, 2.05vw, 40px);
+  letter-spacing: 0.15em;
+  line-height: 1.22;
+  font-weight: 500;
+}
+
+.hero-block p {
+  margin-top: 8px;
+
+  font-size: clamp(13px, 0.9vw, 16px);
+  letter-spacing: 0.16em;
+  line-height: 1.3;
+}
+
+
+/* ---------------------------------------------------------
+   LEFT INFORMATION AREA
+--------------------------------------------------------- */
+
+#diagnosticText {
+  font-size: 12px;
+  letter-spacing: 0.075em;
+  line-height: 1.72;
+}
+
+.observer-row {
+  font-size: clamp(13px, 0.88vw, 16px);
+  letter-spacing: 0.065em;
+  line-height: 1.35;
+}
+
+#leftParagraphs {
+  gap: 14px;
+
+  font-size: clamp(12.5px, 0.80vw, 14px);
+  line-height: 1.78;
+  letter-spacing: 0.018em;
+}
+
+#metricsHeading {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+}
+
+.metric-label,
+.metric-value {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+#systemCodeText {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+
+/* ---------------------------------------------------------
+   ARCHIVE CARDS
+--------------------------------------------------------- */
+
+.archive-content {
+  padding: 27px 24px 22px;
+}
+
+.archive-content small {
+  font-size: 12.5px;
+  letter-spacing: 0.14em;
+}
+
+.archive-content h2 {
+  margin-top: 31px;
+
+  font-size: clamp(16px, 1.02vw, 19px);
+  line-height: 1.42;
+  letter-spacing: 0.105em;
+}
+
+.archive-content p {
+  margin-top: 14px;
+
+  font-size: 12px;
+  letter-spacing: 0.13em;
+  line-height: 1.55;
+}
+
+.archive-meta {
+  padding-top: 20px;
+
+  font-size: 12px;
+  letter-spacing: 0.075em;
+  line-height: 1.52;
+}
+
+
+/* ---------------------------------------------------------
+   FOOTER
+--------------------------------------------------------- */
+
+.warning-text {
+  font-size: clamp(12px, 0.82vw, 15px);
+  letter-spacing: 0.12em;
+}
+
+.footer-note {
+  font-size: 12px;
+  letter-spacing: 0.13em;
+}
+
+
+/* ---------------------------------------------------------
+   LAPTOP
+--------------------------------------------------------- */
+
+@media (max-width: 1600px) {
+
+  .brand-copy strong {
+    font-size: 16px;
+  }
+
+  .brand-copy small {
+    font-size: 12px;
+  }
+
+  .topnav a {
+    font-size: clamp(13px, 0.88vw, 15px);
+  }
+
+  .topnav #navigationList {
+    gap: 10px 17px;
+  }
+
+  .hero-block h1 {
+    font-size: clamp(25px, 1.95vw, 34px);
+  }
+
+  .archive-content h2 {
+    font-size: 16px;
+  }
+
+}
+
+
+/* ---------------------------------------------------------
+   TABLET
+--------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+
+  .taiji-rotor {
+    width: 54px;
+    height: 54px;
+  }
+
+  .brand-copy strong {
+    font-size: 15px;
+  }
+
+  .brand-copy small {
+    font-size: 12px;
+  }
+
+  .mobile-navigation a {
+    font-size: 15px;
+    letter-spacing: 0.10em;
+  }
+
+  .hero-block h1 {
+    font-size: 26px;
+  }
+
+  .hero-block p {
+    font-size: 13px;
+  }
+
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE
+--------------------------------------------------------- */
+
+@media (max-width: 680px) {
+
+  .taiji-rotor {
+    width: 47px;
+    height: 47px;
+  }
+
+  .taiji-core {
+    width: 25px;
+    height: 25px;
+  }
+
+  .half {
+    width: 12.5px;
+    height: 12.5px;
+  }
+
+  .brand-copy strong {
+    font-size: 12.5px;
+  }
+
+  .brand-copy small {
+    font-size: 12px;
+  }
+
+  .mobile-navigation a {
+    font-size: 14px;
+  }
+
+  .hero-block h1 {
+    font-size: 20px;
+    letter-spacing: 0.10em;
+  }
+
+  .hero-block p {
+    font-size: 12px;
+  }
+
+  .observer-row {
+    font-size: 13px;
+  }
+
+  #leftParagraphs {
+    font-size: 12.5px;
+  }
+
+  .archive-content h2 {
+    font-size: 15px;
+  }
+
+  .archive-content p {
+    font-size: 12px;
+  }
+
+  .warning-text {
+    font-size: 12px;
+  }
+
+  .footer-note {
+    font-size: 12px;
+  }
+
+}

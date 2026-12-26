@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Soul Reader — JCT Dimensional Access Terminal"
+  >
+
+  <meta name="theme-color" content="#03070f">
+
+  <title>JCT Dimensional Access Terminal</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="jct_dimension_en.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="JCT Dimension // Soul Reader"><meta property="og:description" content="Write reality into fiction. We are all characters in the story."><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><style>
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}.topnav #navigationList{display:flex;flex-wrap:nowrap}.topnav a{white-space:nowrap}
+.hero-kicker{display:none}.gate-marker{display:none}.right-column{grid-template-rows:auto auto auto;align-self:start}.archive-header{display:flex;justify-content:space-between;color:#aebfd8;font-size:12px;letter-spacing:.12em}
+.archive-card{min-height:280px}.archive-card-top{position:absolute;z-index:4;inset:18px 24px auto;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em}.archive-arrow{position:absolute;z-index:4;right:22px;bottom:18px}
+.section-label,.info-heading{color:#aebfd8;font-size:12px;letter-spacing:.12em;margin-bottom:12px}.diagnostic-panel{min-height:0}.archive-meta{white-space:pre-wrap}
+.mobile-navigation.is-open{opacity:1!important;pointer-events:auto!important;transform:none!important}
+.mobile-menu-button{min-width:44px;min-height:44px}
+@media(min-width:1181px){.main-layout{padding-top:190px}}
+@media(max-width:1180px){.hero-block{top:0!important;width:auto!important}.mobile-navigation:not(.is-open){visibility:hidden}}
+</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/chapter1_en.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/chapter1_en.html">
+</head>
+
+<body class="content-protected">
+
+  <main class="dimension-page">
+
+    <!-- Visual layers -->
+    <div class="page-overlay" aria-hidden="true"></div>
+    <div class="scanline" aria-hidden="true"></div>
+
+
+    <!-- =====================================================
+         TOP NAVIGATION
+    ====================================================== -->
+    <header class="topbar">
+
+      <div class="topbar-inner">
+
+        <a
+          class="brand"
+          id="brandLink"
+          href="index_en.html"
+          aria-label="Soul Reader"
+        >
+
+          <span class="taiji-rotor" aria-hidden="true">
+
+            <span class="ring ring-1"></span>
+            <span class="ring ring-2"></span>
+
+            <span class="taiji-core">
+              <span class="half half-white"></span>
+              <span class="half half-black"></span>
+              <span class="dot dot-white"></span>
+              <span class="dot dot-black"></span>
+            </span>
+
+          </span>
+
+
+          <span class="brand-copy">
+            <strong id="brandTitle">SOUL READER</strong>
+            <small id="brandSubtitle">JCT DIMENSION</small>
+          </span>
+
+        </a>
+
+
+        <!-- Desktop navigation -->
+        <nav
+          class="topnav"
+          aria-label="Main navigation"
+        >
+          <div id="navigationList"></div>
+        </nav>
+
+
+        <!-- Mobile menu -->
+        <button
+          class="mobile-menu-button"
+          id="mobileMenuButton"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mobileNavigation"
+        >
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- Mobile navigation -->
+    <nav
+      class="mobile-navigation"
+      id="mobileNavigation"
+      aria-label="Mobile navigation"
+    >
+      <div id="mobileNavigationList"></div>
+    </nav>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+    <section class="hero-block">
+
+      <div class="hero-kicker">
+        JCT / ACCESS PROTOCOL
+      </div>
+
+      <h1 id="heroTitle">
+        JCT // DIMENSIONAL ACCESS TERMINAL
+      </h1>
+
+      <div class="hero-divider" aria-hidden="true"></div>
+
+      <p id="heroSubtitle">
+        TWO ARCHIVES DETECTED
+      </p>
+
+    </section>
+
+
+    <!-- =====================================================
+         MAIN INTERFACE
+    ====================================================== -->
+    <section class="main-layout">
+
+
+      <!-- ===================================================
+           LEFT — SYSTEM INFORMATION
+      ==================================================== -->
+      <aside class="left-column">
+
+        <div class="information-shell">
+
+          <div class="section-label">
+            SYSTEM / OBSERVER
+          </div>
+
+
+          <section class="info-section diagnostic-panel">
+
+            <div class="info-heading">
+              <span>DIAGNOSTIC</span>
+              <span class="status-dot" aria-hidden="true"></span>
+            </div>
+
+            <pre id="diagnosticText"></pre>
+
+          </section>
+
+
+          <section class="info-section observer-panel">
+
+            <div class="info-heading">
+              <span>OBSERVER DATA</span>
+            </div>
+
+            <div id="observerList"></div>
+
+          </section>
+
+
+          <section class="info-section prose-panel">
+
+            <div id="leftParagraphs"></div>
+
+          </section>
+
+
+          <section class="info-section metrics-panel">
+
+            <div class="info-heading">
+
+              <span id="metricsHeading">
+                SYSTEM READINGS
+              </span>
+
+            </div>
+
+            <div id="metricsList"></div>
+
+          </section>
+
+
+          <section class="system-code-panel">
+
+            <p id="systemCodeText">
+              :: ∞ // 00011101 110000 1101 // JCT
+            </p>
+
+          </section>
+
+        </div>
+
+      </aside>
+
+
+      <!-- ===================================================
+           CENTER — RESERVED FOR DIMENSIONAL GATE
+      ==================================================== -->
+      <div
+        class="center-column"
+        aria-hidden="true"
+      >
+
+        <div class="gate-marker">
+
+          <span></span>
+
+          <small>
+            DIMENSIONAL FIELD
+          </small>
+
+          <span></span>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===================================================
+           RIGHT — ARCHIVES
+      ==================================================== -->
+      <aside class="right-column">
+
+        <div class="archive-header">
+
+          <span class="archive-header-label">
+            ACCESSIBLE ARCHIVES
+          </span>
+
+          <span class="archive-count">
+            02
+          </span>
+
+        </div>
+
+
+        <!-- NODE 01 -->
+        <a
+          class="archive-card archive-card-gold"
+          id="archiveOneLink"
+          href="shan_hai_anomalies.html"
+        >
+
+          <div
+            class="archive-card-image"
+            style="background-image:url('archive_node_01_bg.webp');"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="archive-card-overlay"
+            aria-hidden="true"
+          ></div>
+
+
+          <div class="archive-card-top">
+
+            <small id="archiveOneNode">
+              NODE 01
+            </small>
+
+            <span class="archive-status">
+              ONLINE
+            </span>
+
+          </div>
+
+
+          <div class="archive-content">
+
+            <span
+              class="mini-bar"
+              aria-hidden="true"
+            ></span>
+
+            <h2 id="archiveOneTitle">
+              SHAN HAI ANOMALIES
+            </h2>
+
+            <p id="archiveOneSubtitle">
+              INTERDIMENSIONAL BESTIARY
+            </p>
+
+            <div
+              id="archiveOneMeta"
+              class="archive-meta"
+            ></div>
+
+          </div>
+
+
+          <div
+            class="archive-arrow"
+            aria-hidden="true"
+          >
+            ↗
+          </div>
+
+        </a>
+
+
+        <!-- NODE 02 -->
+        <a
+          class="archive-card archive-card-violet"
+          id="archiveTwoLink"
+          href="jct_anomaly_archive.html"
+        >
+
+          <div
+            class="archive-card-image"
+            style="background-image:url('archive_node_02_bg.webp');"
+            aria-hidden="true"
+          ></div>
+
+          <div
+            class="archive-card-overlay"
+            aria-hidden="true"
+          ></div>
+
+
+          <div class="archive-card-top">
+
+            <small id="archiveTwoNode">
+              NODE 02
+            </small>
+
+            <span class="archive-status">
+              ONLINE
+            </span>
+
+          </div>
+
+
+          <div class="archive-content">
+
+            <span
+              class="mini-bar"
+              aria-hidden="true"
+            ></span>
+
+            <h2 id="archiveTwoTitle">
+              JCT ANOMALY ARCHIVE
+            </h2>
+
+            <p id="archiveTwoSubtitle">
+              UNEXPLAINED INCIDENT FILES
+            </p>
+
+            <div
+              id="archiveTwoMeta"
+              class="archive-meta"
+            ></div>
+
+          </div>
+
+
+          <div
+            class="archive-arrow"
+            aria-hidden="true"
+          >
+            ↗
+          </div>
+
+        </a>
+
+      </aside>
+
+    </section>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+    <footer class="page-footer">
+
+      <div class="footer-line" aria-hidden="true"></div>
+
+      <div class="footer-content">
+
+        <p
+          id="warningText"
+          class="warning-text"
+        >
+          △ OBSERVATION MAY ALTER THE RECORDED REALITY.
+        </p>
+
+        <p
+          id="footerNote"
+          class="footer-note"
+        >
+          // ALL POSSIBILITIES ARE REAL.
+        </p>
+
+      </div>
+
+    </footer>
+
+  </main>
+
+
+  <!-- Content -->
+
+  <!-- Page behavior -->
+  <script src="jct_dimension_en.js" defer></script>
+
+</body>
+</html>

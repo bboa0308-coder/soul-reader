@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUL ARCHIVES // CODE MATRIX｜SOUL READER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Serif+TC:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --code-green: #00ff66;
+            --code-dim-green: rgba(0, 255, 102, 0.4);
+            --gold-primary: #caa66b;
+            --gold-light: #f2d588;
+            --cyber-cyan: #00e5ff;
+            --bg-void: #020506;
+            --panel-bg: rgba(4, 11, 14, 0.85);
+            --border-line: rgba(0, 229, 255, 0.2);
+            --border-gold: rgba(202, 166, 107, 0.28);
+            --font-code: 'JetBrains Mono', monospace;
+            --font-serif: 'Cinzel', serif;
+            --header-h: 75px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%; min-height: 100vh;
+            background-color: var(--bg-void);
+            color: #d1e4e8;
+            font-family: var(--font-code);
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* 賽博網格與暗區背景 */
+        .cyber-grid {
+            position: fixed; inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0; pointer-events: none;
+        }
+        .glow-overlay {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at 75% 45%, rgba(0, 229, 255, 0.06) 0%, transparent 60%),
+                        radial-gradient(circle at 25% 65%, rgba(202, 166, 107, 0.05) 0%, transparent 50%);
+            z-index: 1; pointer-events: none;
+        }
+        #particle-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 2; pointer-events: none;
+        }
+
+        /* 頂部全站統一導航列 */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 4vw; height: var(--header-h); z-index: 1000; position: fixed; top: 0; left: 0; width: 100%;
+            border-bottom: 1px solid var(--border-line);
+            background: rgba(2, 5, 6, 0.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; position: relative; z-index: 101;}
+        .logo-symbol {
+            position: relative; width: 34px; height: 34px;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .orbit {
+            position: absolute; width: 100%; height: 100%;
+            border: 1px solid var(--cyber-cyan); border-radius: 50%; opacity: 0.5;
+        }
+        .orbit-a { transform: rotateX(60deg) rotateY(45deg); }
+        .orbit-b { transform: rotateX(60deg) rotateY(-45deg); }
+        .orbit-c { transform: rotateX(75deg); }
+        .logo-star { font-size: 1rem; color: var(--cyber-cyan); text-shadow: 0 0 10px var(--cyber-cyan); }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text h1 { margin: 0; font-size: 1.15rem; color: #fff; letter-spacing: 3px; font-family: var(--font-serif); font-weight: normal; }
+        .logo-text p { margin: 0; font-size: .75rem; letter-spacing: 5px; opacity: 0.8; color: var(--cyber-cyan); font-family: var(--font-code); }
+
+        nav { display: flex; gap: 2vw; align-items: center; } 
+        nav a { 
+            color: #8da4a8; text-decoration: none; font-size: 0.85rem; 
+            transition: all 0.3s; letter-spacing: 2px;
+        }
+        nav a.active, nav a:hover { color: var(--cyber-cyan); text-shadow: 0 0 12px var(--cyber-cyan); }
+        .divider { color: var(--cyber-cyan); opacity: 0.3; font-size: 0.8rem; }
+
+        .header-controls { display: flex; align-items: center; gap: 20px; position: relative; z-index: 101;}
+        .lang-switch { display: flex; gap: 6px; font-size: 0.85rem; letter-spacing: 2px; }
+        .lang-current { color: var(--cyber-cyan); font-weight: bold; }
+        .lang-link { color: #52676b; text-decoration: none; transition: color 0.3s; }
+        .lang-link:hover { color: #fff; }
+        .mobile-menu-btn { display: none; font-size: 1.4rem; color: var(--cyber-cyan); cursor: pointer; }
+
+        /* 主舞台 (左右分欄) */
+        main.code-viewport {
+            position: relative; z-index: 10;
+            width: 100vw; min-height: 100vh;
+            padding-top: var(--header-h);
+            display: grid; grid-template-columns: 46% 54%;
+            padding-inline: 5vw 4vw;
+            box-sizing: border-box;
+            align-items: center;
+        }
+
+        /* 頂部系統狀態列 */
+        .system-status-bar {
+            position: absolute; top: calc(var(--header-h) + 16px); left: 5vw;
+            display: flex; align-items: center; gap: 15px; font-size: 0.75rem; letter-spacing: 2px; color: var(--cyber-cyan);
+            border: 1px solid var(--border-line); background: rgba(0, 229, 255, 0.05); padding: 5px 14px;
+        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--code-green); box-shadow: 0 0 8px var(--code-green); }
+
+        /* 左側：終端控制台 (Terminal Console) */
+        .terminal-panel {
+            max-width: 520px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border-line);
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 35px rgba(0,0,0,0.8), inset 0 0 20px rgba(0, 229, 255, 0.04);
+            margin-top: 30px;
+        }
+        .terminal-panel::before {
+            content: "[ SYS_KERNEL: SOUL_READER_EN ]";
+            position: absolute; top: -10px; left: 16px;
+            background: var(--bg-void); color: var(--cyber-cyan);
+            font-size: .75rem; padding: 0 8px; letter-spacing: 2px;
+        }
+        .term-meta {
+            display: flex; justify-content: space-between; font-size: .75rem; color: #5d777b; margin-bottom: 20px;
+            border-bottom: 1px dashed var(--border-line); padding-bottom: 8px;
+        }
+        .term-chapter-idx {
+            font-size: 3rem; color: var(--cyber-cyan); font-weight: 700;
+            line-height: 1; margin-bottom: 8px; text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+        .term-title {
+            font-family: var(--font-serif); font-size: 2.2rem; color: #fff;
+            letter-spacing: 4px; margin-bottom: 16px; line-height: 1.2;
+        }
+        .term-code-block {
+            background: rgba(0, 0, 0, 0.6);
+            border-left: 2px solid var(--code-green);
+            padding: 14px; margin-bottom: 22px;
+            font-size: 0.85rem; line-height: 1.8; color: #a9c6cb;
+            min-height: 80px;
+        }
+        .term-code-block span.keyword { color: var(--code-green); }
+        .term-code-block span.comment { color: #52676b; }
+
+        .term-action {
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .exec-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(0, 229, 255, 0.1); border: 1px solid var(--cyber-cyan);
+            color: var(--cyber-cyan); padding: 12px 28px; text-decoration: none;
+            font-size: 0.85rem; letter-spacing: 3px; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .exec-btn:hover {
+            background: var(--cyber-cyan); color: #020506;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.6);
+        }
+        .seal-code {
+            color: #ff3366; border: 1px solid #ff3366; padding: 2px 8px;
+            font-size: .75rem; letter-spacing: 2px;
+        }
+
+        /* 右側：記憶體代碼卡片矩陣 (Sector Archives) */
+        .sectors-container {
+            display: flex; flex-direction: column; gap: 14px;
+            max-height: 70vh; overflow-y: auto; padding-right: 15px;
+            padding-left: 20px;
+        }
+        .sectors-container::-webkit-scrollbar { width: 4px; }
+        .sectors-container::-webkit-scrollbar-thumb { background: var(--cyber-cyan); }
+        .sectors-container::-webkit-scrollbar-track { background: rgba(0, 229, 255, 0.05); }
+
+        .sector-card {
+            background: rgba(5, 14, 18, 0.6);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            padding: 16px 20px; cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex; align-items: center; justify-content: space-between;
+            position: relative;
+        }
+        .sector-card:hover {
+            border-color: var(--cyber-cyan);
+            background: rgba(0, 229, 255, 0.08);
+            transform: translateX(8px);
+        }
+        .sector-card.active {
+            border-color: var(--cyber-cyan);
+            background: rgba(0, 229, 255, 0.14);
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.2);
+            border-left: 4px solid var(--cyber-cyan);
+        }
+
+        .sector-left { display: flex; align-items: center; gap: 16px; }
+        .sector-hex { font-size: 0.75rem; color: #5d777b; }
+        .sector-name {
+            font-family: var(--font-serif); font-size: 1.15rem; color: #d1e4e8;
+            letter-spacing: 2px; transition: color 0.3s;
+        }
+        .sector-card.active .sector-name, .sector-card:hover .sector-name { color: #fff; }
+        .sector-status {
+            font-size: .75rem; color: var(--code-green); border: 1px solid var(--code-dim-green);
+            padding: 2px 6px; letter-spacing: 1px;
+        }
+
+        /* 頁尾與音效 */
+        footer {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 4vw; border-top: 1px solid var(--border-line);
+            background: rgba(2, 5, 6, 0.95); z-index: 100;
+        }
+        .footer-terminal { font-size: 0.75rem; color: #52676b; letter-spacing: 2px; }
+        .footer-terminal span { color: var(--cyber-cyan); }
+
+        .mute-btn {
+            position: fixed; bottom: 20px; right: 25px;
+            background: rgba(2, 5, 6, 0.8); color: var(--cyber-cyan);
+            border: 1px solid var(--border-line);
+            width: 40px; height: 40px; border-radius: 50%;
+            cursor: pointer; z-index: 1000; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .mute-btn:hover { border-color: var(--cyber-cyan); box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); }
+
+        @media (max-width:1340px) {
+            .mobile-menu-btn { display: block; }
+            nav {
+                position: fixed; top: 0; right: -100%; width: 260px; height: 100vh;
+                background: rgba(2,5,6,0.98); border-left: 1px solid var(--cyber-cyan);
+                flex-direction: column; justify-content: center; gap: 30px;
+                transition: right 0.4s ease; z-index: 100;
+            }
+            nav.active { right: 0; }
+            nav .divider { display: none; }
+            main.code-viewport {
+                grid-template-columns: 1fr; padding: calc(var(--header-h) + 30px) 5vw 80px; gap: 30px;
+            }
+            .terminal-panel { max-width: 100%; margin-top: 20px; }
+            .sectors-container { max-height: 40vh; }
+        }
+    </style>
+    <meta name="description" content="The English storyline of Soul Reader.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="Soul Archives // Soul Reader"><meta property="og:description" content="The English storyline of Soul Reader."><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><style>header nav{gap:clamp(7px,.95vw,17px)!important}</style><style>.code-viewport>*{min-width:0}.exec-btn{white-space:nowrap}@media(max-width:1340px){header nav{visibility:hidden}header nav.active{visibility:visible}}@media(max-width:600px){main.code-viewport{grid-template-columns:minmax(0,1fr)!important}.terminal-panel{padding:22px!important}.sector-status{white-space:nowrap}.sector-hex{display:none}}</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/chapters_en.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/chapters_en.html">
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+    <div class="glow-overlay"></div>
+    <canvas id="particle-canvas"></canvas>
+    <div id="yt-player" style="position: absolute; top: -9999px; left: -9999px;"></div>
+
+    <header id="header">
+        <a href="chapter1_en.html" class="logo">
+            <span class="logo-symbol">
+                <span class="orbit orbit-a"></span>
+                <span class="orbit orbit-b"></span>
+                <span class="orbit orbit-c"></span>
+                <span class="logo-star">✦</span>
+            </span>
+            <div class="logo-text">
+                <h1>SOUL READER</h1>
+                <p>QUANTUM PROTOCOL</p>
+            </div>
+        </a>
+
+        <!-- 頂部選單：CINEMATICS 直接連結至杏月的 YouTube 頻道 -->
+        <nav id="nav-menu">
+            <a href="enter_story_en.html">PROLOGUE</a><span class="divider" aria-hidden="true">|</span><a href="chapter1_en.html">HOME</a><span class="divider" aria-hidden="true">|</span><a href="about_en.html">ABOUT</a><span class="divider" aria-hidden="true">|</span><a href="worldview_en.html">WORLDVIEW</a><span class="divider" aria-hidden="true">|</span><a href="paralleluniverse_en.html">PARALLEL</a><span class="divider" aria-hidden="true">|</span><a href="chapters_en.html" class="active" aria-current="page">CHAPTERS</a><span class="divider" aria-hidden="true">|</span><a href="cinematics_en.html">CINEMATICS</a><span class="divider" aria-hidden="true">|</span><a href="contact_en.html">CONTACT</a>
+        </nav>
+
+        <!-- 語系開關：點選「繁中」回到中文版獨立故事線網頁 -->
+        <div class="header-controls">
+            <div class="lang-switch">
+                <span class="lang-current">EN</span> / <a href="chapters.html" class="lang-link" title="Return to Chinese Canon">繁中</a>
+            </div>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+        </div>
+    </header>
+
+    <main class="code-viewport">
+        <div class="system-status-bar"><span class="worlds jct" role="group" aria-label="Switch world"><a href="chapters.html">黎一然讀靈世界</a><b>JCT 數碼世界</b></span>
+            <span class="status-dot"></span>
+            <span>MEMORY_SECTOR // TIMELINE_ALPHA</span>
+        </div>
+
+        <!-- 左側：終端控制台 (選中章節解碼預覽) -->
+        <section class="terminal-panel" id="terminal-panel">
+            <div class="term-meta">
+                <span id="term-hex">ADDR: 0x00A1</span>
+                <span id="term-status">[ STATUS: ACCESSIBLE ]</span>
+            </div>
+            <div class="term-chapter-idx" id="term-idx">CH_01</div>
+            <h2 class="term-title" id="term-title">THE CODE OF VOID</h2>
+            <div class="term-code-block" id="term-desc">
+                <span class="comment">// Reading soul signature...</span><br>
+                Before time was compiled, the void and the existence formed the primary logic.<br>
+                <span class="keyword">return</span> Consciousness.Awaken();
+            </div>
+            <div class="term-action">
+                <a href="novel_en.html?chap=1" id="term-link" class="exec-btn">
+                    EXECUTE_CHAPTER() &gt;
+                </a>
+                <span class="seal-code">VERIFIED</span>
+            </div>
+        </section>
+
+        <!-- 右側：代碼扇區清單 -->
+        <section class="sectors-container" id="sectors-container"></section>
+    </main>
+
+    <footer>
+        <div class="footer-terminal">
+            SYSTEM: <span>SOUL_KERNEL v4.2</span> // ALL SOULS ENCRYPTED UNDER HEAVEN
+        </div>
+    </footer>
+
+    <button id="mute-btn" class="mute-btn" title="Audio Stream">
+        <span class="icon" id="music-icon">🔇</span>
+    </button>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('mobile-menu-btn'), nav = document.getElementById('nav-menu');
+            if (btn && nav) btn.addEventListener('click', () => { btn.textContent = nav.classList.toggle('active') ? '✕' : '☰'; });
+            const canvas = document.getElementById('particle-canvas'), ctx = canvas.getContext('2d');
+            const resize = () => { canvas.width = innerWidth; canvas.height = innerHeight; };
+            addEventListener('resize', resize); resize();
+            const ps = Array.from({ length: 50 }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.3 + .4, vx: (Math.random() - .5) * .13, vy: -Math.random() * .2 - .04, a: Math.random() * .4 + .05 }));
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#35e0ee';
+                ps.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.y < 0) p.y = canvas.height; if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0; ctx.globalAlpha = p.a; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); });
+                if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(draw);
+            };
+            draw();
+            
+            /* 背景音樂：第一次按下才載入 YouTube */
+            let player, on = false; const mute = document.getElementById('mute-btn'), icon = document.getElementById('music-icon');
+            const set = v => { on = v; icon.textContent = v ? '🔊' : '🔇'; };
+            mute.addEventListener('click', () => {
+                if (player && player.playVideo) { on ? player.pauseVideo() : player.playVideo(); set(!on); return; }
+                if (player) return; player = {}; icon.textContent = '…';
+                window.onYouTubeIframeAPIReady = () => { player = new YT.Player('yt-player', { height: '0', width: '0', videoId: 'LtHVqGRbq8I', playerVars: { autoplay: 1, controls: 0, loop: 1, playlist: 'LtHVqGRbq8I' }, events: { onReady: e => { e.target.playVideo(); set(true); } } }); };
+                const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; t.onerror = () => { player = null; set(false); }; document.head.appendChild(t);
+            });
+        })();
+    </script>
+    <script src="js/reader-data.js"></script>
+    <script src="js/chapters-en.js"></script>
+</body>
+</html>

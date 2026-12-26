@@ -1,0 +1,95 @@
+{
+ "rev": 1,
+ "volumes": [
+  {
+   "id": 1,
+   "title": "GATE OF WORLDS"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 1,
+   "vol": 1,
+   "num": 1,
+   "title": "THE CODE OF VOID",
+   "hex": "0x00A1",
+   "desc": "// Reading soul signature...\nBefore time was compiled, the void and the existence formed the primary logic.\nreturn Consciousness.Awaken();",
+   "status": "teaser",
+   "words": 75,
+   "updated": "2026-12-25",
+   "tag": "EXECUTED"
+  },
+  {
+   "id": 2,
+   "vol": 1,
+   "num": 2,
+   "title": "DIVINE DATA CORPSE",
+   "hex": "0x00B2",
+   "desc": "// Ancient kernel remnants found in deep strata.\nA cosmic entity fallen from the upper dimension, transmitting encrypted bio-signals across millennia.",
+   "status": "teaser",
+   "words": 26,
+   "updated": "2026-12-25",
+   "tag": "ENCRYPTED"
+  },
+  {
+   "id": 3,
+   "vol": 1,
+   "num": 3,
+   "title": "THE EASTERN COMPILER",
+   "hex": "0x00C3",
+   "desc": "// Navigation route: Sector-9.\nTraversing the dark firewall of the Eastern Sea requires rewriting memory fragments into currency.",
+   "status": "teaser",
+   "words": 33,
+   "updated": "2026-12-25",
+   "tag": "STANDBY"
+  },
+  {
+   "id": 4,
+   "vol": 1,
+   "num": 4,
+   "title": "EYELESS ISLE PROTOCOL",
+   "hex": "0x00D4",
+   "desc": "// Bypassing orbital surveillance.\nAn uncharted network node capable of isolating soul frequency from the Celestial Eye.",
+   "status": "teaser",
+   "words": 21,
+   "updated": "2026-12-25",
+   "tag": "STANDBY"
+  },
+  {
+   "id": 5,
+   "vol": 1,
+   "num": 5,
+   "title": "SOUL LOCK RUNTIME",
+   "hex": "0x00E5",
+   "desc": "// Warning: Thread lock initialized.\nSeventy-two magnetic iron anchors pinning down the dragon-vein data stream to silence ancient anomalies.",
+   "status": "teaser",
+   "words": 17,
+   "updated": "2026-12-25",
+   "tag": "STANDBY"
+  },
+  {
+   "id": 6,
+   "vol": 1,
+   "num": 6,
+   "title": "FOUR MATRIX GAMBIT",
+   "hex": "0x00F6",
+   "desc": "// Quantum chessboard initiated.\nWith the celestial beasts configured as subroutines, fate calculates its inevitable termination.",
+   "status": "teaser",
+   "words": 25,
+   "updated": "2026-12-25",
+   "tag": "LOCKED"
+  },
+  {
+   "id": 7,
+   "vol": 1,
+   "num": 7,
+   "title": "SCATTERED CONSTELLATION",
+   "hex": "0x0107",
+   "desc": "// Recompiling astral charts.\nA cascading server fracture resets the biological destiny logs of all mortal entities.",
+   "status": "teaser",
+   "words": 22,
+   "updated": "2026-12-25",
+   "tag": "LOCKED"
+  }
+ ]
+}

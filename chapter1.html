@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="讀靈師 — 第一卷｜世界之門"
+    >
+
+    <meta
+        name="theme-color"
+        content="#050505"
+    >
+
+    <title>第一卷 - 讀靈師</title>
+
+    <link
+        rel="stylesheet"
+        href="chapter1_zh.css"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- 記錄目前頁面語系，不做自動跳頁 -->
+    <script>
+        try {
+            localStorage.setItem("soulReaderLang", "zh");
+        } catch (error) {}
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="第一卷｜讀靈師"><meta property="og:description" content="每一道門後，都藏著一段尚未被讀出的命運。"><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><style>header nav{gap:clamp(7px,.95vw,17px)!important}</style><style>.c1-btn{display:none}
+@media(max-width:1180px){.site-header{z-index:300!important}.c1-btn{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;background:none;border:0;color:#f2d588;font-size:1.4rem;cursor:pointer;position:relative;z-index:300}.site-header .main-nav{display:flex!important;position:fixed!important;inset:0 0 0 auto!important;width:min(280px,80vw)!important;height:100dvh;transform:translateX(100%)!important;visibility:hidden;flex-direction:column!important;justify-content:center;gap:22px!important;background:#07080b;border-left:1px solid rgba(220,179,99,.35);transition:transform .3s;z-index:250;margin:0!important;left:auto!important}.site-header .main-nav.active{pointer-events:auto;transform:none!important;visibility:visible}.site-header .main-nav .divider{display:none!important}.site-header .main-nav a{font-size:1.05rem!important;padding:6px 20px}.site-header{backdrop-filter:none!important}}</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/chapter1.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/chapter1.html">
+</head>
+
+<body class="content-protected">
+
+    <!-- ==========================================
+         背景
+    =========================================== -->
+    <div
+        class="bg-container"
+        aria-hidden="true"
+    >
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- 共用 script.js 會自動處理此畫布 -->
+    <canvas
+        id="particleCanvas"
+        aria-hidden="true"
+    ></canvas>
+
+    <!-- ==========================================
+         導覽列
+    =========================================== -->
+    <header class="site-header">
+
+        <!-- 左上角旋轉太極 Logo -->
+        <a
+            href="index.html"
+            class="top-left-logo"
+            aria-label="返回讀靈師首頁"
+        >
+            <span
+                class="logo-icon"
+                aria-hidden="true"
+            >
+                ☯
+            </span>
+
+            <span class="logo-copy">
+                <span class="logo-title">讀靈師</span>
+                <span class="logo-en">— SOUL READER —</span>
+            </span>
+        </a>
+
+        <!-- 主導覽 -->
+        <nav
+            class="main-nav"
+            aria-label="主要導覽"
+        >
+            <a href="enter_story.html">序章</a><span class="divider" aria-hidden="true">|</span><a href="chapter1.html" class="active" aria-current="page">首頁</a><span class="divider" aria-hidden="true">|</span><a href="about.html">關於</a><span class="divider" aria-hidden="true">|</span><a href="worldview.html">世界觀</a><span class="divider" aria-hidden="true">|</span><a href="characters.html">人物</a><span class="divider" aria-hidden="true">|</span><a href="paralleluniverse.html">平行時空</a><span class="divider" aria-hidden="true">|</span><a href="chapters.html">章節</a><span class="divider" aria-hidden="true">|</span><a href="cinematics.html">影像</a><span class="divider" aria-hidden="true">|</span><a href="studio.html">工作室</a><span class="divider" aria-hidden="true">|</span><a href="contact.html">聯絡</a>
+        </nav>
+
+        <!-- 語言 -->
+        <nav
+            class="lang-switch"
+            aria-label="語言切換"
+        >
+            <span
+                class="lang-btn active"
+                aria-current="page"
+                lang="zh-Hant"
+            >
+                繁中
+            </span>
+
+            <span
+                class="lang-divider"
+                aria-hidden="true"
+            >
+                |
+            </span>
+
+            <a
+                href="chapter1_en.html"
+                id="switch-en"
+                class="lang-btn"
+                hreflang="en"
+                lang="en"
+            >
+                EN
+            </a>
+        </nav>
+
+    <button class="c1-btn" id="c1-btn" type="button" aria-label="開啟導覽選單">☰</button></header>
+
+    <!-- ==========================================
+         主畫面
+    =========================================== -->
+    <main class="page-main">
+
+        <!-- 標題 -->
+        <section
+            class="title-area"
+            aria-labelledby="chapter-title"
+        >
+            <div class="title-line">
+                <h1 id="chapter-title">
+                    第一卷｜世界之門
+                </h1>
+            </div>
+
+            <p class="chapter-kicker">
+                CHOOSE YOUR PATH
+            </p>
+
+            <p class="chapter-intro">
+                每一道門後，都藏著一段尚未被讀出的命運。
+            </p>
+        </section>
+
+        <!-- 左右內容 -->
+        <section class="content-row">
+
+            <!-- 左側文案 -->
+            <div class="left-panel">
+                <div class="poetry poetry-1">
+                    <p>
+                        故事已經開始。<br>
+                        而每一道路，<br>
+                        都通往另一重人間。
+                    </p>
+                </div>
+
+                <div class="poetry poetry-2">
+                    <p>
+                        你所選擇的，<br>
+                        或許不只是故事的方向。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 右側入口 -->
+            <div class="right-panel">
+
+                <div class="menu-card-stage">
+                    <a
+                        href="studio.html"
+                        class="menu-card"
+                    >
+                        <span class="card-left">
+                            <span class="card-icon" aria-hidden="true">🕯</span>
+
+                            <span class="card-content">
+                                <strong>讀靈工作室</strong>
+                                <small>STUDIO</small>
+                            </span>
+                        </span>
+
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="menu-card-stage">
+                    <a
+                        href="https://liyiranarchive.blogspot.com/search/label/%E8%AE%80%E9%9D%88%E6%95%85%E4%BA%8B"
+                        class="menu-card"
+                    >
+                        <span class="card-left">
+                            <span class="card-icon" aria-hidden="true">📖</span>
+
+                            <span class="card-content">
+                                <strong>靈魂故事</strong>
+                                <small>STORIES</small>
+                            </span>
+                        </span>
+
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="menu-card-stage">
+                    <a
+                        href="shan_hai_anomalies.html"
+                        class="menu-card"
+                    >
+                        <span class="card-left">
+                            <span class="card-icon" aria-hidden="true">⛰</span>
+
+                            <span class="card-content">
+                                <strong>山海異聞</strong>
+                                <small>TALES OF THE EAST</small>
+                            </span>
+                        </span>
+
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="menu-card-stage">
+                    <a
+                        href="https://www.youtube.com/@ZiweiTaoSound"
+                        class="menu-card"
+                    >
+                        <span class="card-left">
+                            <span class="card-icon" aria-hidden="true">☯</span>
+
+                            <span class="card-content">
+                                <strong>道家玄學</strong>
+                                <small>TAOIST WISDOM</small>
+                            </span>
+                        </span>
+
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <div class="menu-card-stage">
+                    <a
+                        href="zangran_website/zangran.html"
+                        class="menu-card"
+                    >
+                        <span class="card-left">
+                            <span class="card-icon" aria-hidden="true">✺</span>
+
+                            <span class="card-content">
+                                <strong>讀靈服務</strong>
+                                <small>SOUL READINGS</small>
+                            </span>
+                        </span>
+
+                        <span class="arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 主線入口 -->
+        <div class="primary-btn-stage">
+            <a
+                href="chapters.html"
+                class="primary-btn"
+            >
+                <span>翻開篇章</span>
+                <span class="arrow" aria-hidden="true">→</span>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- ==========================================
+         防複製
+    =========================================== -->
+    <script>
+        (() => {
+            "use strict";
+
+            const isEditable = (target) => {
+                if (!(target instanceof Element)) {
+                    return false;
+                }
+
+                return Boolean(
+                    target.closest(
+                        'input, textarea, select, [contenteditable="true"], [contenteditable=""]'
+                    )
+                );
+            };
+
+            const blockIfProtected = (event) => {
+                if (!isEditable(event.target)) {
+                    event.preventDefault();
+                }
+            };
+
+            document.addEventListener("contextmenu", blockIfProtected, true);
+            document.addEventListener("selectstart", blockIfProtected, true);
+            document.addEventListener("copy", blockIfProtected, true);
+            document.addEventListener("cut", blockIfProtected, true);
+            document.addEventListener("dragstart", blockIfProtected, true);
+
+            document.addEventListener(
+                "keydown",
+                (event) => {
+                    if (isEditable(event.target)) return;
+
+                    const key = event.key.toLowerCase();
+                    const ctrlOrMeta = event.ctrlKey || event.metaKey;
+
+                    const normalBlocked =
+                        ctrlOrMeta &&
+                        ["a", "c", "s", "u", "p"].includes(key);
+
+                    const devToolsBlocked =
+                        event.ctrlKey &&
+                        event.shiftKey &&
+                        ["i", "j", "c"].includes(key);
+
+                    const f12Blocked =
+                        event.key === "F12";
+
+                    if (
+                        normalBlocked ||
+                        devToolsBlocked ||
+                        f12Blocked
+                    ) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                },
+                true
+            );
+        })();
+    </script>
+
+    <!-- 共用粒子 / 語言記錄 -->
+    <script
+        src="script.js"
+        defer
+    ></script>
+
+<script>(function(){const b=document.getElementById("c1-btn"),n=document.querySelector(".main-nav");b.onclick=()=>{b.textContent=n.classList.toggle("active")?"✕":"☰"}})()</script>
+</body>
+</html>

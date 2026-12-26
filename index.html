@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="讀靈師 — SOUL READER｜把現實寫進小說裡，你我皆是故事中人。"
+    >
+
+    <meta
+        name="theme-color"
+        content="#050505"
+    >
+
+    <title>讀靈師 - SOUL READER</title>
+    <meta name="claude:search" content="讀靈師 SOUL READER 小說宇宙網站：黑金東方奇幻風格的多頁網站，含星宿羅盤章節目錄、閱讀頁、世界觀、平行時空、影像篇章與讀靈工作室。">
+
+
+    <!-- ==========================================
+         中文版首頁 CSS
+    =========================================== -->
+
+    <link
+        rel="stylesheet"
+        href="index_zh.css"
+    >
+
+
+    <!-- ==========================================
+         Google Fonts
+    =========================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- ==========================================
+         記錄目前語言
+    =========================================== -->
+
+    <script>
+        try {
+
+            localStorage.setItem(
+                "soulReaderLang",
+                "zh"
+            );
+
+        } catch (error) {
+
+            /*
+                localStorage 被瀏覽器限制時，
+                不影響網站正常使用。
+            */
+
+        }
+    </script>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="讀靈師 SOUL READER"><meta property="og:description" content="讀靈師 SOUL READER｜把現實寫進小說裡，你我皆是故事中人。"><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Book", "name": "讀靈師", "alternateName": "Soul Reader", "inLanguage": "zh-Hant", "genre": "東方奇幻", "author": {"@type": "Person", "name": "黎一然"}}</script>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/">
+</head>
+
+
+<body class="content-protected">
+
+
+    <!-- ==========================================
+         首頁背景影片
+
+         bg_video.mp4：
+         1. 負責背景畫面
+         2. 本身包含首頁聲音
+
+         初始必須 muted，
+         使用者點擊喇叭後才解除靜音。
+    =========================================== -->
+
+    <div
+        class="bg-container"
+        aria-hidden="true"
+    >
+
+        <video
+            poster="images/poster-bg_video.webp"
+            id="bgVideo"
+            class="bg-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            disablepictureinpicture
+            controlslist="nodownload nofullscreen noremoteplayback"
+            draggable="false"
+        >
+
+            <source
+                src="bg_video.mp4"
+                type="video/mp4"
+            >
+
+        </video>
+
+
+        <div class="overlay"></div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         粒子特效
+    =========================================== -->
+
+    <canvas
+        id="particleCanvas"
+        aria-hidden="true"
+    ></canvas>
+
+
+
+    <!-- ==========================================
+         左上角 Logo
+    =========================================== -->
+
+    <a
+        class="top-left-logo"
+        href="index.html"
+        aria-label="讀靈師首頁"
+    >
+
+        <span
+            class="logo-icon"
+            aria-hidden="true"
+        >
+            ☯
+        </span>
+
+
+        <span class="logo-name">
+
+            讀靈師
+
+            <span class="logo-en">
+                — SOUL READER —
+            </span>
+
+        </span>
+
+    </a>
+
+
+
+    <!-- ==========================================
+         語言切換
+    =========================================== -->
+
+    <header class="site-header">
+
+        <nav
+            class="lang-switch"
+            aria-label="語言切換"
+        >
+
+            <span
+                class="lang-btn active"
+                aria-current="page"
+                lang="zh-Hant"
+            >
+                繁中
+            </span>
+
+
+            <span
+                class="lang-divider"
+                aria-hidden="true"
+            >
+                |
+            </span>
+
+
+            <a
+                href="index_en.html"
+                id="switch-en"
+                class="lang-btn"
+                hreflang="en"
+                lang="en"
+            >
+                EN
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         首頁主視覺
+    =========================================== -->
+
+    <main class="hero">
+
+
+        <div
+            class="halo"
+            aria-hidden="true"
+        ></div>
+
+
+
+        <!-- 左側直書 -->
+
+        <aside
+            class="vertical-group"
+            aria-label="讀靈師題句"
+        >
+
+            <p class="vertical-text">
+                把現實寫進小說裡，<br>
+                你我皆是故事中人。
+            </p>
+
+
+            <div
+                class="seal vertical-seal"
+                aria-label="黎一然印章"
+            >
+                黎一然
+            </div>
+
+        </aside>
+
+
+
+        <!-- 中央標題 -->
+
+        <section
+            class="title-group"
+            aria-labelledby="main-title"
+        >
+
+            <h1
+                id="main-title"
+                class="main-title"
+            >
+                讀靈師
+            </h1>
+
+
+            <div
+                class="seal main-seal"
+                aria-label="黎一然印章"
+            >
+                黎一然
+            </div>
+
+
+            <p
+                class="sub-title"
+                aria-label="Soul Reader"
+            >
+                — S O U L &nbsp; R E A D E R —
+            </p>
+
+
+            <div
+                class="diamond"
+                aria-hidden="true"
+            >
+                ❖
+            </div>
+
+
+            <p class="tagline">
+                當現實化作虛妄，你我皆成局中人。
+            </p>
+
+        </section>
+
+
+
+        <!-- 進入序章 -->
+
+        <a
+            href="enter_story.html"
+            class="enter-btn"
+            aria-label="進入讀靈師序章"
+        >
+
+            <span>
+                入卷見靈
+            </span>
+
+
+            <span
+                class="arrow"
+                aria-hidden="true"
+            >
+                →
+            </span>
+
+        </a>
+
+
+        <a class="read-first" id="read-first" href="novel.html?chap=1#chap-1">直接閱讀第一章</a>
+        <script>try{var n=parseInt(localStorage.getItem('soulReaderLastChapZh'),10);if(n>1){var a=document.getElementById('read-first');a.href='novel.html?chap='+n+'#chap-'+n;a.textContent='接續上次的章節'}}catch(e){}</script>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         首頁音效控制
+
+         注意：
+         此按鈕控制 bg_video.mp4 本身的聲音。
+
+         此頁：
+         不存在 bgMusic
+         不存在 music1.mp3
+    =========================================== -->
+
+    <button
+        id="muteBtn"
+        class="mute-btn"
+        type="button"
+        title="開啟背景音效"
+        aria-label="開啟背景音效"
+        aria-pressed="false"
+    >
+
+        <span
+            class="icon"
+            aria-hidden="true"
+        >
+            🔇
+        </span>
+
+    </button>
+
+
+
+    <!-- ==========================================
+         基本內容防護
+    =========================================== -->
+
+    <script>
+
+        (() => {
+
+            "use strict";
+
+
+            const isEditable =
+                (
+                    target
+                ) => {
+
+                    if (
+                        !(target instanceof Element)
+                    ) {
+
+                        return false;
+
+                    }
+
+
+                    return Boolean(
+
+                        target.closest(
+
+                            [
+                                "input",
+                                "textarea",
+                                "select",
+                                '[contenteditable="true"]',
+                                '[contenteditable=""]'
+                            ].join(",")
+
+                        )
+
+                    );
+
+                };
+
+
+
+            const blockIfProtected =
+                (
+                    event
+                ) => {
+
+                    if (
+                        !isEditable(
+                            event.target
+                        )
+                    ) {
+
+                        event.preventDefault();
+
+                    }
+
+                };
+
+
+
+            document.addEventListener(
+                "contextmenu",
+                blockIfProtected,
+                true
+            );
+
+
+            document.addEventListener(
+                "selectstart",
+                blockIfProtected,
+                true
+            );
+
+
+            document.addEventListener(
+                "copy",
+                blockIfProtected,
+                true
+            );
+
+
+            document.addEventListener(
+                "cut",
+                blockIfProtected,
+                true
+            );
+
+
+            document.addEventListener(
+                "dragstart",
+                blockIfProtected,
+                true
+            );
+
+
+
+            document.addEventListener(
+                "keydown",
+                (
+                    event
+                ) => {
+
+                    if (
+                        isEditable(
+                            event.target
+                        )
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    const key =
+                        event.key.toLowerCase();
+
+
+                    const ctrlOrMeta =
+                        event.ctrlKey ||
+                        event.metaKey;
+
+
+                    const normalBlocked =
+                        ctrlOrMeta &&
+                        [
+                            "a",
+                            "c",
+                            "s",
+                            "u",
+                            "p"
+                        ].includes(
+                            key
+                        );
+
+
+                    const devToolsBlocked =
+                        event.ctrlKey &&
+                        event.shiftKey &&
+                        [
+                            "i",
+                            "j",
+                            "c"
+                        ].includes(
+                            key
+                        );
+
+
+                    const f12Blocked =
+                        event.key ===
+                        "F12";
+
+
+                    if (
+                        normalBlocked ||
+                        devToolsBlocked ||
+                        f12Blocked
+                    ) {
+
+                        event.preventDefault();
+
+                        event.stopPropagation();
+
+                    }
+
+                },
+                true
+            );
+
+        })();
+
+    </script>
+
+
+
+    <!-- ==========================================
+         共用 JavaScript
+    =========================================== -->
+
+    <script
+        src="script.js"
+        defer
+    ></script>
+
+
+</body>
+</html>

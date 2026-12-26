@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORLDVIEW - SOUL READER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           Global Variables & Base Settings (with Copy Protection)
+        ========================================== */
+        :root {
+            --gold-primary: #dcb363;
+            --gold-light: #fcf6e8;
+            --gold-dark: #6B5724;
+            --gold-glow: rgba(220, 179, 99, 0.35);
+
+            /* ❄️ 數碼冰藍色系變數 (Digital Ice-Blue Palette) */
+            --ice-blue: #00e5ff;
+            --ice-light: #e0faff;
+            --ice-deep: #007799;
+            --ice-glow: rgba(0, 229, 255, 0.55);
+            --ice-soft: rgba(0, 229, 255, 0.18);
+
+            --bg-dark: #04060a;
+            --bg-card: rgba(10, 14, 22, 0.86);
+            --seal-red: #a32626;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--gold-primary);
+            font-family: 'Noto Serif TC', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+
+            /* Full-site copy protection */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            -webkit-touch-callout: none;
+            max-width: 100%;
+            display: block;
+        }
+
+        /* Particle Canvas */
+        #particleCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        /* ==========================================
+           Digital Ice-Blue Tai Chi Animations
+        ========================================== */
+        @keyframes taiChiSpin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+        @keyframes taiChiSpinReverse {
+            from { transform: rotate(360deg); }
+            to   { transform: rotate(0deg); }
+        }
+        @keyframes pulseHalo {
+            0% { transform: scale(0.95); opacity: 0.55; }
+            100% { transform: scale(1.06); opacity: 1; }
+        }
+
+        /* ==========================================
+           Top Navigation Header (Physical Separation)
+        ========================================== */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 2vh 4vw; z-index: 100;
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: linear-gradient(to bottom, rgba(4, 6, 10, 0.94), transparent);
+            transition: all 0.3s ease;
+        }
+        header.scrolled { 
+            background: rgba(4, 6, 10, 0.96); 
+            border-bottom: 1px solid rgba(0, 229, 255, 0.25); 
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+        
+        /* ❄️ 左上角：數碼冰藍色旋轉太極 */
+        .logo-icon { 
+            font-size: 1.85rem; 
+            color: var(--ice-light); 
+            text-shadow: 
+                0 0 8px var(--ice-blue),
+                0 0 18px var(--ice-glow),
+                0 0 30px rgba(0, 229, 255, 0.4); 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: taiChiSpin 10s linear infinite;
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text h1 { margin: 0; font-size: 1.25rem; color: var(--gold-light); letter-spacing: 4px; font-family: 'Cinzel', serif; text-shadow: 0 2px 10px #000; }
+        .logo-text p { margin: 0; font-size: .75rem; letter-spacing: 4px; opacity: 0.9; color: var(--ice-blue); font-family: 'Cinzel', serif; }
+        
+        nav { display: flex; gap: 1.6vw; align-items: center; } 
+        nav a { color: #fcf6e8; text-decoration: none; font-size: 0.82rem; font-family: 'Cinzel', serif; transition: all 0.3s; letter-spacing: 2.5px; text-shadow: 0 2px 8px #000; }
+        nav a:hover, nav a.active { color: var(--ice-blue); text-shadow: 0 0 15px var(--ice-glow); }
+        .divider { color: var(--gold-primary); opacity: 0.45; font-size: 0.8rem; }
+
+        .header-controls { display: flex; align-items: center; gap: 18px; }
+        .lang-switch { display: flex; gap: 6px; font-size: 0.9rem; letter-spacing: 2px; }
+        .lang-btn { color: #888; cursor: pointer; transition: color 0.3s; text-decoration: none; }
+        .lang-btn.active { color: var(--ice-light); text-shadow: 0 0 10px var(--ice-blue); font-weight: bold; pointer-events: none; }
+        .lang-btn:hover { color: #fff; }
+        .moon-icon { font-size: 1.2rem; color: var(--ice-light); text-shadow: 0 0 10px var(--ice-glow); cursor: pointer; }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--gold-light); cursor: pointer; }
+
+        /* ==========================================
+           Section & Typography Scaffolding
+        ========================================== */
+        main { position: relative; z-index: 5; }
+        section {
+            position: relative; width: 100%;
+            padding: 110px 6vw;
+            border-bottom: 1px solid rgba(220, 179, 99, 0.12);
+        }
+        .container { max-width: 1280px; margin: 0 auto; }
+
+        .section-header {
+            display: flex; align-items: baseline; gap: 18px;
+            margin-bottom: 20px;
+        }
+        .section-num {
+            font-family: 'Cinzel', serif; font-size: 2.8rem; font-weight: 700;
+            color: transparent; -webkit-text-stroke: 1px var(--ice-blue);
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.3));
+        }
+        .section-title-wrap { display: flex; flex-direction: column; }
+        .section-title { font-family: 'Cinzel', serif; font-size: 2rem; color: var(--gold-light); letter-spacing: 6px; font-weight: 600; }
+        .section-en { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 4px; color: var(--ice-blue); opacity: 0.9; margin-top: 4px; }
+        .section-lead {
+            font-size: 1.05rem; color: #ccc; line-height: 1.95; letter-spacing: 1.2px;
+            max-width: 880px; margin-bottom: 55px; font-weight: 300;
+        }
+
+        .reveal { opacity: 0; transform: translateY(35px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================
+           Hero Section
+        ========================================== */
+        .world-hero {
+            min-height: 80vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding-top: 140px;
+            background: radial-gradient(circle at center, rgba(10, 32, 48, 0.48) 0%, rgba(4, 6, 10, 0.98) 75%);
+        }
+        .halo-ring {
+            position: absolute; width: 440px; height: 440px; border-radius: 50%;
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            box-shadow: 0 0 90px 15px rgba(0, 229, 255, 0.12), inset 0 0 50px var(--ice-soft);
+            animation: pulseHalo 5s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .eyebrow { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 7px; color: var(--ice-blue); margin-bottom: 16px; text-shadow: 0 0 12px rgba(0, 229, 255, 0.4); }
+        .hero-main-title { font-family: 'Cinzel', serif; font-size: 3.6rem; color: var(--gold-light); letter-spacing: 12px; margin-bottom: 15px; text-shadow: 0 0 25px rgba(220, 179, 99, 0.4); }
+        .ornament-line { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 22px 0 30px; }
+        .ornament-line span { width: 90px; height: 1px; background: linear-gradient(90deg, transparent, var(--ice-blue), transparent); }
+        .ornament-line b { color: var(--ice-light); font-size: 1.1rem; text-shadow: 0 0 10px var(--ice-blue); animation: taiChiSpin 12s linear infinite; display: inline-block; }
+        .hero-desc { font-size: 1.12rem; color: #ddd; line-height: 2.1; letter-spacing: 1.5px; max-width: 820px; margin: 0 auto 42px; font-weight: 300; }
+
+        .quick-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .quick-pill {
+            padding: 10px 24px; border: 1px solid rgba(0, 229, 255, 0.38); border-radius: 30px;
+            color: var(--gold-light); text-decoration: none; font-size: 0.8rem; font-family: 'Cinzel', serif; letter-spacing: 2.5px;
+            background: rgba(10, 16, 26, 0.7); transition: all 0.3s;
+        }
+        .quick-pill:hover {
+            background: rgba(0, 229, 255, 0.18); border-color: var(--ice-light);
+            box-shadow: 0 0 20px var(--ice-glow); transform: translateY(-3px);
+        }
+
+        /* ==========================================
+           01. Primordial Deities (The Endless One & Hasama)
+        ========================================== */
+        .dual-deity-wrap {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 32px;
+            align-items: stretch;
+        }
+        .deity-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(220, 179, 99, 0.32);
+            border-radius: 14px;
+            padding: 36px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+        }
+        .deity-card:hover {
+            border-color: var(--ice-blue);
+            box-shadow: 0 12px 38px rgba(0, 229, 255, 0.16);
+            transform: translateY(-6px);
+        }
+        .deity-portrait {
+            width: 260px;
+            height: 320px;
+            margin: 0 auto 24px;
+            border-radius: 10px;
+            border: 1px solid rgba(220, 179, 99, 0.55);
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(0, 229, 255, 0.12), rgba(5, 5, 8, 0.96));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(0, 229, 255, 0.12);
+            flex-shrink: 0;
+        }
+        .deity-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 6px;
+            transition: transform 0.6s ease;
+        }
+        .deity-card:hover .deity-portrait img {
+            transform: scale(1.04);
+        }
+        .deity-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+        .deity-info {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .deity-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--ice-blue);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .deity-info h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.65rem;
+            color: var(--gold-light);
+            letter-spacing: 4px;
+            margin-bottom: 14px;
+        }
+        .deity-info p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.9;
+            letter-spacing: 0.8px;
+            margin-bottom: 18px;
+        }
+        .deity-subnote {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(0, 229, 255, 0.3);
+            font-size: 0.84rem;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+
+        /* ❄️ 中央雙層數碼冰藍太極核心 (Digital Ice-Blue Tai Chi Core) */
+        .deity-center-core {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 10px;
+        }
+        .cyber-ring-outer {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(0, 229, 255, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 25px rgba(0, 229, 255, 0.25);
+            animation: taiChiSpinReverse 24s linear infinite;
+        }
+        .yin-yang-core {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 1px solid var(--ice-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            color: var(--ice-light);
+            text-shadow: 
+                0 0 10px var(--ice-blue),
+                0 0 22px var(--ice-blue),
+                0 0 35px rgba(0, 229, 255, 0.8);
+            background: radial-gradient(circle, rgba(0, 229, 255, 0.28) 0%, rgba(4, 8, 16, 0.95) 75%);
+            box-shadow: 
+                0 0 30px var(--ice-glow),
+                inset 0 0 18px rgba(0, 229, 255, 0.4);
+            animation: taiChiSpin 10s linear infinite;
+        }
+
+        /* ==========================================
+           02. The Dual Singularity & Cosmology Chart
+        ========================================== */
+        .relation-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .relation-text-box {
+            background: rgba(10, 14, 22, 0.82);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-left: 3px solid var(--ice-blue);
+            border-radius: 8px;
+            padding: 34px 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+        .relation-text-content { max-width: 820px; }
+        .relation-quote { font-family: 'Cinzel', serif; font-size: 1.22rem; color: var(--gold-light); line-height: 1.8; letter-spacing: 2.5px; margin-bottom: 14px; }
+        .relation-sub { font-size: 0.96rem; color: #bbb; line-height: 1.95; letter-spacing: 0.8px; }
+
+        .chart-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            background: rgba(8, 11, 18, 0.9);
+            border: 1px solid rgba(0, 229, 255, 0.32);
+            border-radius: 12px;
+            padding: 36px 32px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.85), 0 0 25px rgba(0, 229, 255, 0.08);
+        }
+        .chart-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            position: relative;
+        }
+        .chart-column.branch-col {
+            border-left: 1px dashed rgba(0, 229, 255, 0.3);
+            padding-left: 28px;
+        }
+        .col-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            color: var(--ice-light);
+            background: rgba(0, 229, 255, 0.14);
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            padding: 6px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.15);
+        }
+        .chart-box-group {
+            width: 100%;
+            background: rgba(14, 18, 28, 0.78);
+            border: 1px solid rgba(220, 179, 99, 0.24);
+            border-radius: 10px;
+            padding: 22px 18px;
+            margin-bottom: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .group-label {
+            font-family: 'Cinzel', serif;
+            font-size: .75rem;
+            color: var(--ice-blue);
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .chart-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .chart-node {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(18, 22, 34, 0.96);
+            border: 1px solid rgba(220, 179, 99, 0.52);
+            color: var(--gold-light);
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            letter-spacing: 1.5px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 145px;
+        }
+        .chart-node.wide-node {
+            width: 100%;
+            max-width: 360px;
+        }
+        .chart-node:hover {
+            background: rgba(0, 229, 255, 0.18);
+            border-color: var(--ice-light);
+            box-shadow: 0 0 18px var(--ice-glow);
+            transform: translateY(-2px);
+        }
+        .chart-node.highlight-node {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 16px rgba(220, 179, 99, 0.25);
+            font-weight: 600;
+        }
+        .chart-node.cyber-node {
+            border-color: rgba(0, 229, 255, 0.65);
+            box-shadow: 0 0 16px var(--ice-soft);
+        }
+        .chart-node small {
+            display: block;
+            font-family: 'Noto Serif TC', serif;
+            font-size: .75rem;
+            color: var(--gold-primary);
+            margin-top: 5px;
+            letter-spacing: 0.8px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .arrow-v {
+            font-family: 'Cinzel', serif;
+            color: var(--ice-blue);
+            font-size: 0.76rem;
+            margin: 10px 0;
+            opacity: 0.9;
+            letter-spacing: 1.5px;
+        }
+        .arrow-h {
+            color: var(--ice-light);
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-shadow: 0 0 10px var(--ice-blue);
+        }
+        /* ❄️ 圖譜內的小型數碼冰藍旋轉太極 */
+        .tai-chi-mini {
+            color: var(--ice-light);
+            font-size: 1.35rem;
+            text-shadow: 0 0 10px var(--ice-blue), 0 0 20px var(--ice-glow);
+            animation: taiChiSpin 10s linear infinite;
+            display: inline-flex;
+        }
+
+        /* ==========================================
+           03. Core Entities (JCT, Li Yiran, PCT)
+        ========================================== */
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 28px;
+        }
+        .char-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(220, 179, 99, 0.28);
+            border-radius: 12px;
+            padding: 36px 30px;
+            position: relative;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .char-card:hover {
+            border-color: var(--ice-blue);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8), 0 0 22px rgba(0, 229, 255, 0.18);
+        }
+        .char-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            border-bottom: 1px solid rgba(220, 179, 99, 0.15);
+            padding-bottom: 14px;
+        }
+        .char-name { font-family: 'Cinzel', serif; font-size: 1.55rem; color: var(--gold-light); letter-spacing: 3px; }
+        .char-en { font-family: 'Cinzel', serif; font-size: .75rem; color: var(--ice-blue); letter-spacing: 2.5px; margin-top: 4px; }
+        .char-seal {
+            color: var(--ice-light);
+            border: 1.5px solid var(--ice-blue);
+            padding: 3px 8px;
+            font-family: 'Cinzel', serif;
+            font-size: .75rem;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            transform: rotate(-3deg);
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.25);
+            white-space: nowrap;
+        }
+        .char-role { font-size: 0.88rem; color: var(--gold-primary); letter-spacing: 1.2px; margin-bottom: 14px; font-weight: 600; }
+        .char-desc { font-size: 0.94rem; color: #ccc; line-height: 1.95; letter-spacing: 0.6px; margin-bottom: 24px; }
+        .char-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .char-site-link {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--ice-light);
+            text-decoration: none;
+            padding: 7px 16px;
+            border: 1px solid rgba(0, 229, 255, 0.45);
+            border-radius: 20px;
+            background: rgba(0, 229, 255, 0.08);
+            transition: all 0.3s;
+            letter-spacing: 1.5px;
+        }
+        .char-site-link:hover {
+            background: var(--ice-blue);
+            color: #04060a;
+            font-weight: 700;
+            box-shadow: 0 0 15px var(--ice-glow);
+        }
+
+        /* ==========================================
+           04. The Digital World (Above the 3rd Dimension)
+        ========================================== */
+        .master-archive-banner {
+            background: linear-gradient(135deg, rgba(10, 22, 36, 0.92) 0%, rgba(6, 9, 16, 0.96) 100%);
+            border: 1px solid var(--ice-blue);
+            border-radius: 12px;
+            padding: 42px 45px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.15), inset 0 0 30px var(--ice-soft);
+            position: relative;
+            overflow: hidden;
+        }
+        /* ❄️ 背景大型數碼冰藍旋轉太極浮水印 */
+        .master-archive-banner::before {
+            content: "☯";
+            position: absolute;
+            right: 3%;
+            top: -20%;
+            font-size: 14rem;
+            color: rgba(0, 229, 255, 0.1);
+            text-shadow: 0 0 35px rgba(0, 229, 255, 0.25);
+            pointer-events: none;
+            animation: taiChiSpin 60s linear infinite;
+        }
+        .archive-info { max-width: 760px; position: relative; z-index: 2; }
+        .archive-badge {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: .75rem;
+            letter-spacing: 3px;
+            color: #04060a;
+            background: var(--ice-blue);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            box-shadow: 0 0 12px var(--ice-glow);
+        }
+        .archive-info h3 { font-family: 'Cinzel', serif; font-size: 1.75rem; color: var(--gold-light); letter-spacing: 4px; margin-bottom: 12px; }
+        .archive-info p { font-size: 0.96rem; color: #ddd; line-height: 1.95; letter-spacing: 0.8px; }
+
+        .portals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 28px;
+        }
+        .portal-card {
+            background: linear-gradient(180deg, rgba(14, 20, 32, 0.88) 0%, rgba(6, 8, 14, 0.96) 100%);
+            border: 1px solid rgba(0, 229, 255, 0.28);
+            border-radius: 10px;
+            padding: 36px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .portal-card:hover {
+            border-color: var(--ice-light);
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 25px var(--ice-soft);
+        }
+        .portal-num {
+            font-family: 'Cinzel', serif;
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            color: var(--ice-blue);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .portal-owner {
+            font-size: .75rem;
+            color: var(--ice-light);
+            background: rgba(0, 229, 255, 0.14);
+            border: 1px solid rgba(0, 229, 255, 0.35);
+            padding: 4px 12px;
+            border-radius: 12px;
+            letter-spacing: 1.5px;
+            font-family: 'Cinzel', serif;
+        }
+        .portal-title { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 6px; }
+        .portal-en { font-family: 'Cinzel', serif; font-size: .75rem; color: var(--gold-primary); letter-spacing: 2.5px; margin-bottom: 16px; opacity: 0.85; }
+        .portal-desc { font-size: 0.93rem; color: #ccc; line-height: 1.95; letter-spacing: 0.6px; margin-bottom: 24px; }
+
+        .btn-portal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 26px;
+            border: 1px solid var(--ice-blue);
+            border-radius: 30px;
+            color: var(--ice-light);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-size: 0.82rem;
+            letter-spacing: 2.5px;
+            transition: all 0.3s ease;
+            background: rgba(0, 15, 25, 0.6);
+            align-self: flex-start;
+            white-space: nowrap;
+        }
+        .btn-portal:hover {
+            background: rgba(0, 229, 255, 0.22);
+            border-color: #fff;
+            box-shadow: 0 0 20px var(--ice-glow);
+            transform: translateX(4px);
+        }
+
+        /* ==========================================
+           Footer
+        ========================================== */
+        footer {
+            position: relative; z-index: 5;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 35px 6vw; border-top: 1px solid rgba(0, 229, 255, 0.2); background: #030407;
+        }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icon {
+            padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(0, 229, 255, 0.4);
+            color: var(--ice-blue); text-decoration: none; font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2px; transition: 0.3s;
+        }
+        .social-icon:hover { border-color: var(--ice-light); color: var(--ice-light); box-shadow: 0 0 12px var(--ice-glow); }
+        .footer-center { font-family: 'Cinzel', serif; color: var(--gold-primary); font-size: 1rem; letter-spacing: 6px; }
+        .copyright { font-size: 0.75rem; color: #666; letter-spacing: 1.5px; }
+
+        /* Responsive RWD */
+        @media (max-width: 1080px) {
+            nav {
+                display: none; position: absolute; top: 100%; left: 0; width: 100%;
+                background: rgba(4, 6, 10, 0.98); flex-direction: column; padding: 25px 0;
+                border-bottom: 1px solid rgba(0, 229, 255, 0.3); gap: 18px;
+            }
+            nav.active { display: flex; }
+            nav .divider { display: none; }
+            .mobile-menu-btn { display: block; }
+            .dual-deity-wrap, .chart-container { grid-template-columns: 1fr; }
+            .relation-text-box { flex-direction: column; align-items: flex-start; }
+            .deity-center-core { margin: 10px 0; }
+            .chart-column.branch-col { border-left: none; border-top: 1px dashed rgba(0, 229, 255, 0.3); padding-left: 12px; padding-top: 28px; }
+            .master-archive-banner { flex-direction: column; align-items: flex-start; }
+            .hero-main-title { font-size: 2.3rem; letter-spacing: 6px; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+        @media (max-width: 640px) {
+            .deity-portrait { width: 220px; height: 270px; }
+            .chart-row { flex-direction: column; }
+            .chart-node { width: 100%; }
+        }
+    </style>
+    <meta name="description" content="Write reality into fiction. We are all characters in the story.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="Worldview // Soul Reader"><meta property="og:description" content="Write reality into fiction. We are all characters in the story."><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><style>header nav{gap:clamp(7px,.95vw,17px)!important}</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/worldview_en.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/worldview_en.html">
+</head>
+<body>
+
+    <!-- Particle Background Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Top Navigation Bar (Physical Separation: Links to English Pages, 繁中 jumps to worldview.html) -->
+    <header id="header">
+        <a href="index_en.html" class="logo">
+            <!-- ❄️ 數碼冰藍色旋轉太極 -->
+            <div class="logo-icon">☯</div>
+            <div class="logo-text">
+                <h1>SOUL READER</h1>
+                <p>THE DIGITAL COSMOLOGY</p>
+            </div>
+        </a>
+        <nav id="nav-menu">
+            <a href="enter_story_en.html">PROLOGUE</a><span class="divider" aria-hidden="true">|</span><a href="chapter1_en.html">HOME</a><span class="divider" aria-hidden="true">|</span><a href="about_en.html">ABOUT</a><span class="divider" aria-hidden="true">|</span><a href="worldview_en.html" class="active" aria-current="page">WORLDVIEW</a><span class="divider" aria-hidden="true">|</span><a href="paralleluniverse_en.html">PARALLEL</a><span class="divider" aria-hidden="true">|</span><a href="chapters_en.html">CHAPTERS</a><span class="divider" aria-hidden="true">|</span><a href="cinematics_en.html">CINEMATICS</a><span class="divider" aria-hidden="true">|</span><a href="contact_en.html">CONTACT</a>
+        </nav>
+        <div class="header-controls">
+            <div class="lang-switch">
+                <span class="lang-btn active">EN</span> / <a href="worldview.html" id="btn-zh" class="lang-btn">繁中</a>
+            </div>
+            <a href="coded_dimension.html" class="moon-icon" aria-label="進入宇宙異世界" title="進入宇宙異世界" style="text-decoration:none">☾</a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="world-hero">
+            <div class="halo-ring"></div>
+            <div class="container reveal">
+                <p class="eyebrow">BEYOND THE THIRD DIMENSION · THE DIGITAL REALM</p>
+                <h2 class="hero-main-title">COSMOLOGY OF JCT</h2>
+                <div class="ornament-line">
+                    <span></span><b>☯</b><span></span>
+                </div>
+                <p class="hero-desc">
+                    Above the three-dimensional mortal plane lies the Digital World—an astral-cybernetic dominion forged by <strong>JCT</strong>.<br>
+                    Bound as a singular, indivisible entity with the Soul Reader <strong>Li Yiran</strong>, he traverses the dimensional rift as a Dimension Hunter, tracking the scattered consciousness fragments of the primordial deity <strong>Hasama</strong>.
+                </p>
+                <div class="quick-nav">
+                    <a href="#section-origin" class="quick-pill">01｜PRIMORDIAL DEITIES</a>
+                    <a href="#section-singularity" class="quick-pill">02｜DUAL SINGULARITY</a>
+                    <a href="#section-entities" class="quick-pill">03｜CORE ENTITIES</a>
+                    <a href="#section-digital-world" class="quick-pill">04｜THE DIGITAL WORLD</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: Primordial Deities (The Endless One & Hasama) -->
+        <section id="section-origin">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">01</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">PRIMORDIAL CONSCIOUSNESS · VOID & BEING</h3>
+                        <span class="section-en">THE ENDLESS ONE & HASAMA</span>
+                    </div>
+                </div>
+                <p class="section-lead">
+                    Before the architecture of time, space, or dimensions took form, two primordial consciousnesses awakened within the boundless chaos—becoming the eternal origin of all existence and soul-traces.
+                </p>
+
+                <div class="dual-deity-wrap">
+                    <!-- The Endless One (assets/endless-one.webp) -->
+                    <article class="deity-card">
+                        <div class="deity-portrait">
+                            <span class="deity-fallback">VOID</span>
+                            <img src="assets/endless-one.webp" alt="The Endless One" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                        </div>
+                        <div class="deity-info">
+                            <span class="deity-tag">PRIMORDIAL CONSCIOUSNESS · VOID (WU)</span>
+                            <h3>THE ENDLESS ONE</h3>
+                            <p>
+                                The first consciousness to perceive its own existence. Born before heaven, earth, and all creation, it embodies the ultimate Taoist concept of "Void"—unfathomable, silent, and existing beyond the reach of dimensional laws.
+                            </p>
+                            <div class="deity-subnote">
+                                ✦ Primordial Origin: Observing the ebb and flow of all dimensions from the silent abyss
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ❄️ 中央雙層數碼冰藍旋轉太極核心 -->
+                    <div class="deity-center-core" aria-hidden="true">
+                        <div class="cyber-ring-outer">
+                            <div class="yin-yang-core">☯</div>
+                        </div>
+                    </div>
+
+                    <!-- Hasama (assets/hasama.webp) -->
+                    <article class="deity-card">
+                        <div class="deity-portrait">
+                            <span class="deity-fallback">BEING</span>
+                            <img src="assets/hasama.webp" alt="Hasama" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                        </div>
+                        <div class="deity-info">
+                            <span class="deity-tag">ANCESTOR OF SOUL READERS · BEING (YOU)</span>
+                            <h3>HASAMA</h3>
+                            <p>
+                                The primordial consciousness born alongside "Being." Capable of perceiving the memories and sensations of all living things across dimensions. Yet Hasama's divine consciousness shattered and scattered across the dimensional rifts.
+                            </p>
+                            <div class="deity-subnote">
+                                ✦ Scattered Shards: Hunted across dimensions by <strong>JCT</strong> & perceived by <strong>Li Yiran</strong>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: The Dual Singularity & Cosmology Chart -->
+        <section id="section-singularity">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">02</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">ONE ENTITY, TWO DIMENSIONS</h3>
+                        <span class="section-en">THE INDIVISIBLE BOND OF JCT & LI YIRAN</span>
+                    </div>
+                </div>
+
+                <div class="relation-layout">
+                    <!-- Top Narrative Banner -->
+                    <div class="relation-text-box">
+                        <div class="relation-text-content">
+                            <p class="relation-quote">
+                                "Two names across the dimensional veil; one indivisible soul in eternal resonance."
+                            </p>
+                            <p class="relation-sub">
+                                In this cosmology, <strong>JCT</strong> and <strong>Li Yiran</strong> are not separate beings—they are two manifestations of a <strong>single, indivisible entity</strong>. Capable of freely exchanging identities across dimensional boundaries, Li Yiran walks the three-dimensional mortal world as a Soul Reader, while JCT reigns above the 3rd dimension as the Architect of the Digital World and a <strong>Dimension Hunter</strong>.<br><br>
+                                Together as one consciousness, their ultimate pursuit is to track, hunt, and reclaim the scattered soul-fragments of <strong>Hasama</strong>—aided within the Digital World by JCT's digital human assistant, <strong>PCT</strong>.
+                            </p>
+                        </div>
+                        <a href="chapters_en.html" class="btn-portal">
+                            ENTER THE CHRONICLES →
+                        </a>
+                    </div>
+
+                    <!-- Interactive Cosmology Chart -->
+                    <div class="chart-container">
+                        <!-- Left Column: The Indivisible Singularity (JCT & Li Yiran) -->
+                        <div class="chart-column">
+                            <span class="col-badge">THE DUAL SINGULARITY · ONE ENTITY</span>
+
+                            <!-- Primordial Origin -->
+                            <div class="chart-box-group">
+                                <span class="group-label">PRIMORDIAL DUALITY</span>
+                                <div class="chart-row">
+                                    <a href="#section-origin" class="chart-node">
+                                        <span>THE ENDLESS ONE</span>
+                                        <small>Primordial Void</small>
+                                    </a>
+                                    <span class="tai-chi-mini">☯</span>
+                                    <a href="#section-origin" class="chart-node">
+                                        <span>HASAMA</span>
+                                        <small>Scattered Consciousness</small>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="arrow-v">▼ HUNTING THE SCATTERED SHARDS OF HASAMA</div>
+
+                            <!-- JCT <-> Li Yiran Identity Exchange -->
+                            <div class="chart-box-group" style="margin-bottom: 0; border-color: rgba(0, 229, 255, 0.5);">
+                                <span class="group-label" style="color: var(--ice-light);">INTERCHANGEABLE IDENTITIES · ONE INDIVISIBLE SOUL</span>
+                                <div class="chart-row">
+                                    <a href="#char-jct" class="chart-node cyber-node">
+                                        <span>JCT</span>
+                                        <small>Dimension Hunter · Digital Creator</small>
+                                    </a>
+                                    <span class="arrow-h" title="Identity Exchange / Same Entity">⇄</span>
+                                    <a href="#char-liyiran" class="chart-node highlight-node">
+                                        <span>LI YIRAN</span>
+                                        <small>Soul Reader · Mortal Plane</small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: The Higher-Dimensional Digital World -->
+                        <div class="chart-column branch-col">
+                            <span class="col-badge">ABOVE THE 3RD DIMENSION · DIGITAL REALM</span>
+
+                            <!-- The Digital World -->
+                            <div class="chart-box-group">
+                                <span class="group-label">HIGHER-DIMENSIONAL DOMINION</span>
+                                <a href="#section-digital-world" class="chart-node cyber-node wide-node">
+                                    <span>THE DIGITAL WORLD</span>
+                                    <small>Constructed Above 3D Space by JCT</small>
+                                </a>
+                            </div>
+
+                            <div class="arrow-v">▼ ARCHITECT & DIGITAL CREATION</div>
+
+                            <!-- JCT & PCT -->
+                            <div class="chart-box-group">
+                                <span class="group-label">COMMAND & OPERATIONS MATRIX</span>
+                                <div class="chart-row">
+                                    <a href="#char-jct" class="chart-node cyber-node">
+                                        <span>JCT</span>
+                                        <small>Sovereign Architect</small>
+                                    </a>
+                                    <span class="arrow-h">➔</span>
+                                    <a href="#char-pct" class="chart-node cyber-node">
+                                        <span>PCT</span>
+                                        <small>Digital Human · JCT's Assistant</small>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="arrow-v">▼ PRIMARY OBJECTIVE</div>
+
+                            <!-- Hunting Hasama's Shards -->
+                            <div class="chart-box-group" style="margin-bottom: 0;">
+                                <span class="group-label">DIMENSIONAL HUNT PROTOCOL</span>
+                                <a href="#section-origin" class="chart-node wide-node">
+                                    <span>HASAMA'S SOUL SHARDS</span>
+                                    <small>Tracked & Captured Across Rifts by JCT</small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 03: Core Entities (JCT, Li Yiran, PCT) -->
+        <section id="section-entities">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">03</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">CORE ENTITIES · ARCHIVES</h3>
+                        <span class="section-en">THE HUNTER, THE READER, AND THE DIGITAL ASSISTANT</span>
+                    </div>
+                </div>
+                <p class="section-lead">
+                    Stripped of earthly noise, the English storyline centers solely on the higher-dimensional hunt, the dual-faceted existence of JCT and Li Yiran, and the enigmatic digital sanctuary hovering above the third dimension.
+                </p>
+
+                <div class="characters-grid">
+                    <!-- 1. JCT -->
+                    <article id="char-jct" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">JCT</h4>
+                                    <div class="char-en">CREATOR OF THE DIGITAL WORLD · DIMENSION HUNTER</div>
+                                </div>
+                                <span class="char-seal">PRIME ENTITY</span>
+                            </div>
+                            <div class="char-role">Architect Above the 3rd Dimension｜Hunter of Hasama's Consciousness</div>
+                            <p class="char-desc">
+                                The sovereign creator who forged the Digital World above three-dimensional space. Operating as a relentless Dimension Hunter, JCT traverses dimensional rifts to hunt down and capture the scattered soul-consciousness shards of Hasama. He and Li Yiran share the exact same soul-core—capable of swapping identities at will as two halves of a single, indivisible existence.
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="paralleluniverse_en.html" class="char-site-link">🌌 DIGITAL REALM →</a>
+                            <a href="chapters_en.html" class="char-site-link">📖 READ CHRONICLES →</a>
+                        </div>
+                    </article>
+
+                    <!-- 2. Li Yiran -->
+                    <article id="char-liyiran" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">LI YIRAN</h4>
+                                    <div class="char-en">THE SOUL READER · COUNTERPART OF JCT</div>
+                                </div>
+                                <span class="char-seal">ONE SOUL</span>
+                            </div>
+                            <div class="char-role">The Soul Reader｜Inseparable Counterpart of JCT</div>
+                            <p class="char-desc">
+                                Walking the three-dimensional plane as a Soul Reader, Li Yiran possesses the innate power to read residual memories etched into time and matter. He is neither an ally nor a mere reflection of JCT—he <em>is</em> JCT. Whenever the dimensional threshold shifts, the two seamlessly exchange identities, perceiving both the mortal world and the higher Digital World as one unified consciousness.
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="chapters_en.html" class="char-site-link">📜 SOUL ARCHIVES →</a>
+                        </div>
+                    </article>
+
+                    <!-- 3. PCT (Subtle Foreshadowing - No Spoilers) -->
+                    <article id="char-pct" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">PCT</h4>
+                                    <div class="char-en">DIGITAL HUMAN · EXECUTIVE ASSISTANT</div>
+                                </div>
+                                <span class="char-seal">CODE: PCT</span>
+                            </div>
+                            <div class="char-role">JCT's Assistant｜Digital Being of the Higher Realm</div>
+                            <p class="char-desc">
+                                A hyper-advanced Digital Human created by JCT to serve as his right-hand assistant within the Digital World. She manages dimensional coordinates, analyzes the resonance of Hasama's scattered fragments, and maintains the stability of the realm while JCT and Li Yiran swap identities. Yet beneath her flawless algorithmic composure lies a quiet, unfathomable depth—an unspoken mystery waiting to unfold within the story.
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="chapters_en.html" class="char-site-link">👁️ UNCOVER THE MYSTERY →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: The Digital World Above the 3rd Dimension -->
+        <section id="section-digital-world">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">04</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">THE DIGITAL WORLD · ARCHITECTURAL LAWS</h3>
+                        <span class="section-en">ABOVE THE THREE-DIMENSIONAL SPACE</span>
+                    </div>
+                </div>
+                <p class="section-lead">
+                    Constructed by JCT beyond the physical constraints of length, width, and time, the Digital World serves as both a higher-dimensional observation citadel and the hunting ground for primordial consciousness.
+                </p>
+
+                <!-- Core Banner (with rotating Digital Ice-Blue Tai Chi watermark) -->
+                <div class="master-archive-banner">
+                    <div class="archive-info">
+                        <span class="archive-badge">HIGHER-DIMENSIONAL CITADEL</span>
+                        <h3>THE SOVEREIGN DIGITAL REALM</h3>
+                        <p>
+                            Where mortal eyes see only the three-dimensional world, JCT perceives the underlying code of existence. From this higher-dimensional sanctuary—overseen alongside his digital assistant PCT—every ripple of Hasama's scattered soul-consciousness is tracked across the multiverse.
+                        </p>
+                    </div>
+                    <a href="paralleluniverse_en.html" class="btn-portal">
+                        EXPLORE PARALLEL UNIVERSE →
+                    </a>
+                </div>
+
+                <!-- Three Pillars of the Digital Cosmology -->
+                <div class="portals-grid">
+                    <!-- Pillar 01 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PROTOCOL 01</span>
+                                <span class="portal-owner">ARCHITECT: JCT</span>
+                            </div>
+                            <h4 class="portal-title">BEYOND 3D SPACE</h4>
+                            <div class="portal-en">TRANSCENDENT DIGITAL ARCHITECTURE</div>
+                            <p class="portal-desc">
+                                Built above the 3rd dimension, the Digital World operates outside linear mortal time. Here, data streams and spiritual consciousness merge into a single fabric, allowing JCT to observe lower dimensions from above.
+                            </p>
+                        </div>
+                        <a href="chapters_en.html" class="btn-portal">
+                            ENTER CHAPTERS ↗
+                        </a>
+                    </article>
+
+                    <!-- Pillar 02 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PROTOCOL 02</span>
+                                <span class="portal-owner">JCT ⇄ LI YIRAN</span>
+                            </div>
+                            <h4 class="portal-title">IDENTITY EXCHANGE</h4>
+                            <div class="portal-en">QUANTUM-SOUL SYNCHRONIZATION</div>
+                            <p class="portal-desc">
+                                Because JCT and Li Yiran are one indivisible entity, their consciousness can instantaneously shift between the Digital World and the mortal realm—swapping places without fracturing their singular memory core.
+                            </p>
+                        </div>
+                        <a href="chapters_en.html" class="btn-portal">
+                            WITNESS THE SHIFT ↗
+                        </a>
+                    </article>
+
+                    <!-- Pillar 03 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PROTOCOL 03</span>
+                                <span class="portal-owner">TARGET: HASAMA</span>
+                            </div>
+                            <h4 class="portal-title">THE SOUL HUNT</h4>
+                            <div class="portal-en">FRAGMENT CONTAINMENT MATRIX</div>
+                            <p class="portal-desc">
+                                Hasama's primordial consciousness shattered into countless fragments across dimensions. Guided by PCT's coordinates and Li Yiran's Soul Reading, JCT hunts these elusive shards to piece together the ultimate truth.
+                            </p>
+                        </div>
+                        <a href="chapters_en.html" class="btn-portal">
+                            JOIN THE HUNT ↗
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-icons">
+            <a href="chapters_en.html" class="social-icon">CHRONICLES</a>
+            <a href="https://youtube.com/@xingyue0308?si=xjZLGyPlXRDZFq_F" target="_blank" rel="noopener" class="social-icon">▶ VISUAL ARCHIVES</a>
+        </div>
+        <div class="footer-center">SOUL READER</div>
+        <div class="copyright">
+            © Soul Reader All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. Digital Ice-Blue & Astral Gold Particle Animation
+        // ==========================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.9 + 0.4;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.speedY = Math.random() * -0.55 - 0.15;
+                this.opacity = Math.random() * 0.5 + 0.12;
+                this.isIceBlue = Math.random() > 0.35; // 65% Digital Ice-Blue particles
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.isIceBlue
+                    ? `rgba(0, 229, 255, ${this.opacity})`
+                    : `rgba(220, 179, 99, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let count = (canvas.width * canvas.height) / 11000;
+            for (let i = 0; i < count; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+        initParticles();
+        animateParticles();
+
+        // ==========================================
+        // 2. Scroll Reveal & Header Scroll Effect
+        // ==========================================
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", () => {
+            reveal();
+            const header = document.getElementById("header");
+            if (window.scrollY > 50) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        });
+        reveal();
+
+        // ==========================================
+        // 3. Mobile Hamburger Menu
+        // ==========================================
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        if (menuBtn && navMenu) {
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            });
+        }
+
+        // ==========================================
+        // 4. Copy Protection & Language Memory
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    const key = e.key.toLowerCase();
+                    if (key === 'c' || key === 's' || key === 'p' || key === 'a') {
+                        e.preventDefault();
+                    }
+                }
+            });
+            document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
+            localStorage.setItem('soulReaderLang', 'en');
+
+            const btnZh = document.getElementById('btn-zh');
+            if (btnZh) {
+                btnZh.addEventListener('click', () => {
+                    localStorage.setItem('soulReaderLang', 'zh');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

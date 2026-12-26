@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOUL READER - The Story Begins Here</title>
+    <link rel="stylesheet" href="about_en.css">
+    
+    <!-- 引入高質感英文字體與中文思源宋體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400&family=Noto+Serif+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome (用於星芒與社群圖示) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           🌟 覆寫與統一標準版 Header 的 CSS
+        ========================================== */
+        #header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 2vh 4vw; z-index: 100;
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            transition: background 0.3s, backdrop-filter 0.3s, border-bottom 0.3s;
+            border-bottom: 1px solid transparent;
+            font-family: 'Noto Serif TC', 'Cinzel', serif;
+        }
+        #header.scrolled { 
+            background: rgba(8, 10, 15, 0.95); 
+            border-bottom: 1px solid rgba(201, 176, 143, 0.2); 
+            backdrop-filter: blur(10px); 
+        }
+        
+        #header .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; position: relative; z-index: 101;}
+        #header .logo-icon { font-size: 1.8rem; color: #c9b08f; text-shadow: 0 2px 15px #000; }
+        #header .logo-text { display: flex; flex-direction: column; }
+        #header .logo-text h1 { margin: 0; font-size: 1.3rem; color: #e4d8c6; letter-spacing: 4px; text-shadow: 0 2px 10px #000; font-family: 'Noto Serif TC', serif; text-transform: none; }
+        #header .logo-text p { margin: 0; font-size: .75rem; letter-spacing: 5px; opacity: 0.8; color: #c9b08f; font-family: 'Montserrat', sans-serif;}
+        
+        #nav-menu { display: flex; gap: 2vw; align-items: center; transition: all 0.4s ease; margin-right: 20px;} 
+        #nav-menu a { color: #9c9284; text-decoration: none; font-size: 0.85rem; transition: all 0.3s; letter-spacing: 2px; text-shadow: 0 2px 8px #000; font-family: 'Cinzel', serif; text-transform: uppercase;}
+        #nav-menu a.active, #nav-menu a:hover { color: #e4d8c6; text-shadow: 0 0 10px #c9b08f; }
+        #header .divider { color: #c9b08f; opacity: 0.8; font-size: 0.8rem; }
+        
+        #header .header-controls { display: flex; align-items: center; gap: 20px; position: relative; z-index: 101;}
+        #header .lang-switch { display: flex; gap: 6px; font-size: 0.85rem; letter-spacing: 2px; text-shadow: 0 2px 8px #000; font-family: 'Noto Serif TC', serif; }
+        #header .lang-btn { color: #9c9284; cursor: pointer; transition: color 0.3s; text-decoration: none; }
+        #header .lang-btn.active { color: #e4d8c6; font-weight: bold; pointer-events: none;}
+        #header .lang-btn:hover { color: #fff; }
+        #header .moon-icon { font-size: 1.2rem; color: #e4d8c6; cursor: pointer; }
+        #header .mobile-menu-btn { display: none; font-size: 1.5rem; color: #e4d8c6; cursor: pointer; transition: 0.3s; }
+
+        /* 手機版導覽列適配 */
+        @media (max-width: 1024px) {
+            #header .mobile-menu-btn { display: block; } 
+            #nav-menu {
+                position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+                background: rgba(8, 10, 15, 0.98); border-left: 1px solid rgba(201, 176, 143, 0.3);
+                flex-direction: column; justify-content: center; gap: 35px;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1); z-index: 100;
+            }
+            #nav-menu.active { right: 0; }
+            #nav-menu .divider { display: none; }
+            #nav-menu a { font-size: 1.2rem; }
+        }
+    </style>
+    <meta name="description" content="Write reality into fiction. We are all characters in the story.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="About // Soul Reader"><meta property="og:description" content="Write reality into fiction. We are all characters in the story."><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><style>header nav{gap:clamp(7px,.95vw,17px)!important}</style>
+<style>@media(max-width:600px){main h1,.hero h1,section h1{font-size:15vw!important;letter-spacing:.08em!important}}</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/about_en.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/about_en.html">
+</head>
+<body class="en-mode">
+    
+    <!-- 頂部導航列 (全站標準版) -->
+    <header id="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">☯</div>
+            <div class="logo-text">
+                <h1>讀靈師</h1>
+                <p>SOUL READER</p>
+            </div>
+        </a>
+        
+        <nav id="nav-menu">
+            <a href="enter_story_en.html">PROLOGUE</a><span class="divider" aria-hidden="true">|</span><a href="chapter1_en.html">HOME</a><span class="divider" aria-hidden="true">|</span><a href="about_en.html" class="active" aria-current="page">ABOUT</a><span class="divider" aria-hidden="true">|</span><a href="worldview_en.html">WORLDVIEW</a><span class="divider" aria-hidden="true">|</span><a href="paralleluniverse_en.html">PARALLEL</a><span class="divider" aria-hidden="true">|</span><a href="chapters_en.html">CHAPTERS</a><span class="divider" aria-hidden="true">|</span><a href="cinematics_en.html">CINEMATICS</a><span class="divider" aria-hidden="true">|</span><a href="contact_en.html">CONTACT</a>
+        </nav>
+
+        <div class="header-controls">
+            <div class="lang-switch">
+                <span class="lang-btn active">EN</span> / <a href="about.html" class="lang-btn">繁中</a>
+            </div>
+            <a href="coded_dimension.html" class="moon-icon" aria-label="進入宇宙異世界" title="進入宇宙異世界" style="text-decoration:none">☾</a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 首屏視覺區 -->
+        <section class="hero">
+            <div class="vertical-text left">THE STORY BEGINS HERE</div>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>SOUL<br>READER</h1>
+                    <p class="subtitle">Write reality into fiction.<br>We are all characters in the story.</p>
+                    
+                    <div class="separator-line"></div>
+                    
+                    <p class="quote">I do not write stories.<br>I read them.</p>
+                    <!-- 連結優化：連至第一章 -->
+                    <a href="chapter1_en.html" class="btn-enter">ENTER <i class="fa-solid fa-sparkles"></i></a>
+                </div>
+            </div>
+
+            <!-- 背景圖將由 CSS 處理 -->
+            <div class="hero-image"></div>
+            
+            <div class="vertical-text right">
+                <span class="dots">○ ○ ○</span> SCROLL TO BEGIN <i class="fa-solid fa-arrow-down"></i>
+            </div>
+        </section>
+
+        <!-- 分隔線與提問 -->
+        <div class="section-divider">
+            <i class="fa-solid fa-sparkles"></i>
+            <p>So, are the things you see, hear, and feel truly real—or imagined?</p>
+            <i class="fa-solid fa-sparkles"></i>
+        </div>
+
+        <!-- 三大世界觀卡片 -->
+        <section class="cards-section">
+            <div class="card card-1">
+                <div class="card-number">01</div>
+                <h2>REAL WORLD</h2>
+                <p>The world we live in.<br>Truth leaves traces.</p>
+            </div>
+            
+            <div class="card card-2">
+                <div class="card-number">02</div>
+                <h2>FICTIONAL WORLD</h2>
+                <p>A world born from stories.<br>Every character may carry a soul.</p>
+            </div>
+            
+            <div class="card card-3">
+                <div class="card-number">03</div>
+                <h2>PARALLEL TIME</h2>
+                <p>A dimension overlapping<br>our own.<br>Another form of reality.</p>
+            </div>
+        </section>
+
+        <!-- 資訊網格區 -->
+        <section class="info-grid">
+            <div class="info-col about-col">
+                <h3>ABOUT SOUL READER</h3>
+                <div class="small-separator"></div>
+                <p>Reality and fiction may not be opposites. They may simply exist in different dimensions. In Soul Reader, consciousness and spirit are not bound by time, space, or a single world.</p>
+                <!-- 連結優化：連至世界觀 -->
+                <a href="worldview_en.html" class="btn-outline">LEARN MORE &rarr;</a>
+            </div>
+            
+            <div class="info-col center-img-col">
+                <p class="overlay-text">Across different times<br>and dimensions,<br>we intersect and overlap.<br>Consciousness and spirit<br>are not confined.<br>They can cross time<br>and dimension.</p>
+            </div>
+            
+            <div class="info-col core-ideas-col">
+                <h3>CORE IDEAS</h3>
+                <ul class="ideas-list">
+                    <li><i class="fa-solid fa-compass"></i> Reality</li>
+                    <li><i class="fa-solid fa-book-open"></i> Fiction</li>
+                    <li><i class="fa-solid fa-hourglass-half"></i> Parallel Time</li>
+                    <li><i class="fa-solid fa-brain"></i> Consciousness</li>
+                    <li><i class="fa-solid fa-fire-flame-simple"></i> Spirit</li>
+                </ul>
+                <!-- 連結優化：連至世界觀 -->
+                <a href="worldview_en.html" class="link-text">EXPLORE DEEPER &rarr;</a>
+            </div>
+        </section>
+
+        <!-- 結語橫幅 -->
+        <section class="quote-banner">
+            <div class="quote-content">
+                <h2>And I only write down<br>what I have read.</h2>
+                <p class="author">&mdash; Soul Reader <i class="fa-solid fa-sparkles"></i></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p class="footer-title">FOLLOW THE JOURNEY</p>
+        <div class="social-links">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-solid fa-music"></i></a>
+            <a href="#"><i class="fa-solid fa-shield-halved"></i></a>
+        </div>
+        <div class="footer-bottom">
+            <i class="fa-solid fa-star-of-life"></i>
+            <p>&copy; SOUL READER. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- 加入導覽列互動與語系記憶腳本 -->
+    <script>
+        // ==========================================
+        // 1. 手機版導覽列切換邏輯
+        // ==========================================
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        if(menuBtn && navMenu) {
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            });
+            document.querySelectorAll('#nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    menuBtn.textContent = '☰';
+                });
+            });
+        }
+
+        // ==========================================
+        // 2. 頂部導航列滾動變色
+        // ==========================================
+        window.addEventListener("scroll", function() {
+            var header = document.getElementById("header");
+            if (header) {
+                if (window.scrollY > 50) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+            }
+        });
+
+        // ==========================================
+        // 3. 記憶語言狀態為英文
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            localStorage.setItem('soulReaderLang', 'en');
+        });
+    </script>
+</body>
+</html>

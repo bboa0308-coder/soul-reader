@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界觀 - 讀靈師 SOUL READER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           全域變數與基礎設定 (含全站防拷貝保護)
+        ========================================== */
+        :root {
+            --gold-primary: #dcb363;
+            --gold-light: #fcf6e8;
+            --gold-dark: #6B5724;
+            --gold-glow: rgba(220, 179, 99, 0.35);
+            --bg-dark: #050505;
+            --bg-card: rgba(14, 14, 18, 0.85);
+            --seal-red: #a32626;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--gold-primary);
+            font-family: 'Noto Serif TC', serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+
+            /* 全站防護設定：禁用文字選取 */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            -webkit-touch-callout: none;
+            max-width: 100%;
+            display: block;
+        }
+
+        /* 粒子背景畫布 */
+        #particleCanvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+
+        /* ==========================================
+           太極旋轉動畫設定
+        ========================================== */
+        @keyframes taiChiSpin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        /* ==========================================
+           頂部導航列 (全站統一物理隔離樣式)
+        ========================================== */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 2vh 4vw; z-index: 100;
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.92), transparent);
+            transition: all 0.3s ease;
+        }
+        header.scrolled { 
+            background: rgba(5, 5, 5, 0.95); 
+            border-bottom: 1px solid rgba(220, 180, 99, 0.2); 
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo { display: flex; align-items: center; gap: 12px; cursor: pointer; text-decoration: none; }
+        .logo-icon { 
+            font-size: 1.8rem; 
+            color: var(--gold-light); 
+            text-shadow: 0 2px 15px #000, 0 0 12px rgba(220, 179, 99, 0.5); 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            animation: taiChiSpin 12s linear infinite;
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-text h1 { margin: 0; font-size: 1.4rem; color: var(--gold-light); letter-spacing: 4px; text-shadow: 0 2px 10px #000; }
+        .logo-text p { margin: 0; font-size: .75rem; letter-spacing: 5px; opacity: 0.8; color: var(--gold-primary); font-family: 'Cinzel', serif; }
+        
+        nav { display: flex; gap: 1.8vw; align-items: center; } 
+        nav a { color: #fcf6e8; text-decoration: none; font-size: 0.95rem; transition: all 0.3s; letter-spacing: 2px; text-shadow: 0 2px 8px #000; }
+        nav a:hover, nav a.active { color: var(--gold-primary); text-shadow: 0 0 15px var(--gold-light); }
+        .divider { color: var(--gold-primary); opacity: 0.5; font-size: 0.8rem; }
+
+        .header-controls { display: flex; align-items: center; gap: 18px; }
+        .lang-switch { display: flex; gap: 6px; font-size: 0.9rem; letter-spacing: 2px; }
+        .lang-btn { color: #888; cursor: pointer; transition: color 0.3s; text-decoration: none; }
+        .lang-btn.active { color: var(--gold-light); font-weight: bold; pointer-events: none; }
+        .lang-btn:hover { color: #fff; }
+        .moon-icon { font-size: 1.2rem; color: var(--gold-light); cursor: pointer; }
+        .mobile-menu-btn { display: none; font-size: 1.5rem; color: var(--gold-light); cursor: pointer; }
+
+        /* ==========================================
+           共用區塊與標題樣式
+        ========================================== */
+        main { position: relative; z-index: 5; }
+        section {
+            position: relative; width: 100%;
+            padding: 110px 6vw;
+            border-bottom: 1px solid rgba(220, 179, 99, 0.12);
+        }
+        .container { max-width: 1280px; margin: 0 auto; }
+
+        .section-header {
+            display: flex; align-items: baseline; gap: 18px;
+            margin-bottom: 20px;
+        }
+        .section-num {
+            font-family: 'Cinzel', serif; font-size: 2.8rem; font-weight: 700;
+            color: transparent; -webkit-text-stroke: 1px var(--gold-primary);
+            opacity: 0.85;
+        }
+        .section-title-wrap { display: flex; flex-direction: column; }
+        .section-title { font-size: 2rem; color: var(--gold-light); letter-spacing: 8px; font-weight: 600; }
+        .section-en { font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 5px; color: var(--gold-primary); opacity: 0.8; margin-top: 4px; }
+        .section-lead {
+            font-size: 1.05rem; color: #ccc; line-height: 2; letter-spacing: 3px;
+            max-width: 860px; margin-bottom: 55px; font-weight: 300;
+        }
+
+        /* 滾動淡入特效 */
+        .reveal { opacity: 0; transform: translateY(35px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================
+           首屏 Hero 視覺
+        ========================================== */
+        .world-hero {
+            min-height: 78vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding-top: 140px;
+            background: radial-gradient(circle at center, rgba(35, 28, 15, 0.45) 0%, rgba(5, 5, 5, 0.98) 75%);
+        }
+        .halo-ring {
+            position: absolute; width: 420px; height: 420px; border-radius: 50%;
+            border: 1px solid rgba(220, 179, 99, 0.2);
+            box-shadow: 0 0 90px 15px rgba(220, 179, 99, 0.12);
+            animation: pulseHalo 5s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes pulseHalo {
+            0% { transform: scale(0.95); opacity: 0.6; }
+            100% { transform: scale(1.06); opacity: 1; }
+        }
+        .eyebrow { font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 8px; color: var(--gold-primary); margin-bottom: 16px; }
+        .hero-main-title { font-size: 4.2rem; color: var(--gold-light); letter-spacing: 20px; margin-bottom: 15px; text-shadow: 0 0 25px rgba(220, 179, 99, 0.4); }
+        .ornament-line { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 22px 0 30px; }
+        .ornament-line span { width: 80px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-primary), transparent); }
+        .ornament-line b { color: var(--gold-light); font-size: 0.9rem; }
+        .hero-desc { font-size: 1.15rem; color: #ddd; line-height: 2.3; letter-spacing: 4px; max-width: 780px; margin: 0 auto 40px; font-weight: 300; }
+
+        /* 快速錨點導覽膠囊 */
+        .quick-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+        .quick-pill {
+            padding: 10px 24px; border: 1px solid rgba(220, 179, 99, 0.4); border-radius: 30px;
+            color: var(--gold-light); text-decoration: none; font-size: 0.85rem; letter-spacing: 3px;
+            background: rgba(15, 15, 18, 0.6); transition: all 0.3s;
+        }
+        .quick-pill:hover {
+            background: rgba(220, 179, 99, 0.2); border-color: var(--gold-light);
+            box-shadow: 0 0 20px var(--gold-glow); transform: translateY(-3px);
+        }
+
+        /* ==========================================
+           01. 天地起源 (修正圖片完整顯示不裁切)
+        ========================================== */
+        .dual-deity-wrap {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 32px;
+            align-items: stretch;
+        }
+        .deity-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(220, 179, 99, 0.32);
+            border-radius: 14px;
+            padding: 36px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+        }
+        .deity-card:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 12px 38px rgba(220, 179, 99, 0.18);
+            transform: translateY(-6px);
+        }
+        /* 立繪畫框：改用 object-fit: contain 完整呈現原圖比例，絕不裁切頭部 */
+        .deity-portrait {
+            width: 260px;
+            height: 320px;
+            margin: 0 auto 24px;
+            border-radius: 10px;
+            border: 1px solid rgba(220, 179, 99, 0.55);
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(220, 179, 99, 0.16), rgba(5, 5, 5, 0.96));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85), 0 0 20px rgba(220, 179, 99, 0.12);
+            flex-shrink: 0;
+        }
+        .deity-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+            border-radius: 6px;
+            transition: transform 0.6s ease;
+        }
+        .deity-card:hover .deity-portrait img {
+            transform: scale(1.04);
+        }
+        .deity-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--gold-light);
+            text-shadow: 0 0 20px var(--gold-glow);
+        }
+        .deity-info {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .deity-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: var(--gold-primary);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .deity-info h3 {
+            font-size: 1.75rem;
+            color: var(--gold-light);
+            letter-spacing: 6px;
+            margin-bottom: 14px;
+        }
+        .deity-info p {
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 2;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+        .deity-subnote {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(220, 179, 99, 0.28);
+            font-size: 0.84rem;
+            color: var(--gold-light);
+            letter-spacing: 2px;
+        }
+
+        .deity-center-core {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .yin-yang-core {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 1px solid rgba(220, 179, 99, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--gold-light);
+            background: radial-gradient(circle, rgba(220,179,99,0.22), rgba(0,0,0,0.9));
+            box-shadow: 0 0 30px var(--gold-glow);
+            animation: taiChiSpin 18s linear infinite;
+        }
+
+        /* ==========================================
+           02. 人物關係圖譜 (修正節點邊框與寬度排版)
+        ========================================== */
+        .relation-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .relation-text-box {
+            background: rgba(12, 12, 15, 0.78);
+            border: 1px solid rgba(220, 179, 99, 0.28);
+            border-left: 3px solid var(--gold-primary);
+            border-radius: 8px;
+            padding: 34px 38px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+        }
+        .relation-text-content { max-width: 820px; }
+        .relation-quote { font-size: 1.25rem; color: var(--gold-light); line-height: 2; letter-spacing: 4px; margin-bottom: 14px; }
+        .relation-sub { font-size: 0.95rem; color: #bbb; line-height: 2.05; letter-spacing: 2px; }
+
+        .chart-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            background: rgba(10, 10, 14, 0.88);
+            border: 1px solid rgba(220, 179, 99, 0.35);
+            border-radius: 12px;
+            padding: 36px 32px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.85);
+        }
+        .chart-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            position: relative;
+        }
+        .chart-column.branch-col {
+            border-left: 1px dashed rgba(220, 179, 99, 0.3);
+            padding-left: 28px;
+        }
+        .col-badge {
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            background: rgba(220, 179, 99, 0.16);
+            border: 1px solid rgba(220, 179, 99, 0.45);
+            padding: 6px 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .chart-box-group {
+            width: 100%;
+            background: rgba(18, 18, 24, 0.7);
+            border: 1px solid rgba(220, 179, 99, 0.24);
+            border-radius: 10px;
+            padding: 20px 18px;
+            margin-bottom: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .group-label {
+            font-size: 0.78rem;
+            color: var(--gold-primary);
+            letter-spacing: 2.5px;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .chart-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+        }
+        /* 鐵三角專屬三欄同行，防止斷行 */
+        .chart-row.trio-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 8px;
+            align-items: stretch;
+            width: 100%;
+        }
+
+        /* 關鍵修正：設為 inline-flex 並垂直排列，徹底消除 <a> 包 <small> 的破框問題 */
+        .chart-node {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(22, 22, 28, 0.96);
+            border: 1px solid rgba(220, 179, 99, 0.52);
+            color: var(--gold-light);
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            letter-spacing: 2px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 120px;
+        }
+        .chart-node.wide-node {
+            width: 100%;
+            max-width: 340px;
+        }
+        .chart-row.trio-row .chart-node {
+            min-width: 0;
+            width: 100%;
+            padding: 10px 8px;
+        }
+        .chart-node:hover {
+            background: rgba(220, 179, 99, 0.22);
+            border-color: #fff;
+            box-shadow: 0 0 18px var(--gold-glow);
+            transform: translateY(-2px);
+        }
+        .chart-node.highlight-node {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 15px rgba(220, 179, 99, 0.2);
+            font-weight: 600;
+        }
+        .chart-node small {
+            display: block;
+            font-size: .75rem;
+            color: var(--gold-primary);
+            margin-top: 5px;
+            letter-spacing: 1px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .arrow-v {
+            color: var(--gold-primary);
+            font-size: 0.8rem;
+            margin: 10px 0;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+        .arrow-h {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ==========================================
+           03. 眾生列傳 (人物介紹卡片 - 8位核心角色)
+        ========================================== */
+        .characters-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 28px;
+        }
+        .char-card {
+            background: var(--bg-card); border: 1px solid rgba(220, 179, 99, 0.25);
+            border-radius: 10px; padding: 34px 28px; position: relative;
+            transition: all 0.4s ease; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .char-card:hover {
+            border-color: var(--gold-light); transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75), 0 0 22px rgba(220, 179, 99, 0.15);
+        }
+        .char-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; border-bottom: 1px solid rgba(220, 179, 99, 0.15); padding-bottom: 14px; }
+        .char-name { font-size: 1.55rem; color: var(--gold-light); letter-spacing: 5px; }
+        .char-en { font-family: 'Cinzel', serif; font-size: .75rem; color: var(--gold-primary); letter-spacing: 3px; margin-top: 4px; }
+        .char-seal {
+            color: var(--seal-red); border: 1.5px solid var(--seal-red);
+            padding: 2px 7px; font-size: .75rem; font-weight: bold; letter-spacing: 2px;
+            transform: rotate(-4deg); background: rgba(163, 38, 38, 0.08); white-space: nowrap;
+        }
+        .char-role { font-size: 0.85rem; color: var(--gold-primary); letter-spacing: 2.5px; margin-bottom: 14px; font-weight: 600; }
+        .char-desc { font-size: 0.92rem; color: #ccc; line-height: 1.95; letter-spacing: 2px; margin-bottom: 22px; }
+        .char-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+        .char-site-link {
+            font-size: 0.78rem; color: var(--gold-light); text-decoration: none;
+            padding: 6px 14px; border: 1px solid rgba(220, 179, 99, 0.45); border-radius: 20px;
+            background: rgba(220, 179, 99, 0.08); transition: all 0.3s; letter-spacing: 2px;
+        }
+        .char-site-link:hover {
+            background: var(--gold-primary); color: #050505; font-weight: 600;
+        }
+
+        /* ==========================================
+           04. 萬象人間・五境連綴 (網站介紹專區)
+        ========================================== */
+        .master-archive-banner {
+            background: linear-gradient(135deg, rgba(28, 22, 12, 0.92) 0%, rgba(10, 10, 14, 0.96) 100%);
+            border: 1px solid var(--gold-primary); border-radius: 12px;
+            padding: 40px 45px; margin-bottom: 40px;
+            display: flex; justify-content: space-between; align-items: center; gap: 30px;
+            box-shadow: 0 0 35px rgba(220, 179, 99, 0.15); position: relative; overflow: hidden;
+        }
+        .master-archive-banner::before {
+            content: "☯"; position: absolute; right: 3%; top: -20%; font-size: 14rem;
+            color: rgba(220, 179, 99, 0.06); pointer-events: none;
+            animation: taiChiSpin 60s linear infinite;
+        }
+        .archive-info { max-width: 760px; position: relative; z-index: 2; }
+        .archive-badge {
+            display: inline-block; font-size: 0.75rem; letter-spacing: 4px; color: #050505;
+            background: var(--gold-primary); padding: 4px 12px; border-radius: 4px;
+            font-weight: 700; margin-bottom: 12px;
+        }
+        .archive-info h3 { font-size: 1.8rem; color: var(--gold-light); letter-spacing: 6px; margin-bottom: 10px; }
+        .archive-info p { font-size: 0.95rem; color: #ddd; line-height: 1.95; letter-spacing: 2px; }
+
+        /* 五大網站網格 */
+        .portals-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px;
+        }
+        .portal-card {
+            background: linear-gradient(180deg, rgba(18, 18, 24, 0.85) 0%, rgba(8, 8, 10, 0.95) 100%);
+            border: 1px solid rgba(220, 179, 99, 0.3); border-radius: 10px;
+            padding: 38px 32px; position: relative; overflow: hidden;
+            transition: all 0.4s ease; display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .portal-card:hover {
+            border-color: var(--gold-light); transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 25px rgba(220, 179, 99, 0.2);
+        }
+        .portal-num {
+            font-family: 'Cinzel', serif; font-size: 0.85rem; letter-spacing: 4px;
+            color: var(--gold-primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        }
+        .portal-owner {
+            font-size: 0.76rem; color: var(--gold-light); background: rgba(220, 179, 99, 0.16);
+            padding: 4px 12px; border-radius: 12px; letter-spacing: 2px; font-family: 'Noto Serif TC', serif;
+        }
+        .portal-title { font-size: 1.55rem; color: var(--gold-light); letter-spacing: 5px; margin-bottom: 6px; }
+        .portal-en { font-family: 'Cinzel', serif; font-size: .75rem; color: var(--gold-primary); letter-spacing: 3px; margin-bottom: 18px; opacity: 0.85; }
+        .portal-desc { font-size: 0.92rem; color: #ccc; line-height: 1.95; letter-spacing: 2px; margin-bottom: 28px; }
+        
+        .btn-portal {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 12px 28px; border: 1px solid var(--gold-primary); border-radius: 30px;
+            color: var(--gold-light); text-decoration: none; font-size: 0.88rem; letter-spacing: 4px;
+            transition: all 0.3s ease; background: rgba(0,0,0,0.5); align-self: flex-start;
+            white-space: nowrap;
+        }
+        .btn-portal:hover {
+            background: rgba(220, 179, 99, 0.25); border-color: #fff;
+            box-shadow: 0 0 20px var(--gold-glow); transform: translateX(4px);
+        }
+
+        /* ==========================================
+           頁尾 (Footer)
+        ========================================== */
+        footer {
+            position: relative; z-index: 5;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 35px 6vw; border-top: 1px solid rgba(220, 179, 99, 0.2); background: #030303;
+        }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icon {
+            padding: 8px 16px; border-radius: 20px; border: 1px solid var(--gold-dark);
+            color: var(--gold-primary); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; transition: 0.3s;
+        }
+        .social-icon:hover { border-color: var(--gold-light); color: var(--gold-light); box-shadow: 0 0 12px var(--gold-glow); }
+        .footer-center { font-family: 'Cinzel', serif; color: var(--gold-primary); font-size: 1rem; letter-spacing: 6px; }
+        .copyright { font-size: 0.75rem; color: #666; letter-spacing: 2px; }
+
+        /* 響應式 RWD */
+        @media (max-width: 1180px) {
+            nav {
+                display: none; position: absolute; top: 100%; left: 0; width: 100%;
+                background: rgba(5, 5, 5, 0.98); flex-direction: column; padding: 25px 0;
+                border-bottom: 1px solid rgba(220, 179, 99, 0.3); gap: 18px;
+            }
+            nav.active { display: flex; }
+            nav .divider { display: none; }
+            .mobile-menu-btn { display: block; }
+            .dual-deity-wrap, .chart-container { grid-template-columns: 1fr; }
+            .relation-text-box { flex-direction: column; align-items: flex-start; }
+            .deity-center-core { margin: 10px 0; }
+            .chart-column.branch-col { border-left: none; border-top: 1px dashed rgba(220, 179, 99, 0.3); padding-left: 12px; padding-top: 28px; }
+            .master-archive-banner { flex-direction: column; align-items: flex-start; }
+            .hero-main-title { font-size: 2.6rem; letter-spacing: 10px; }
+            footer { flex-direction: column; gap: 20px; text-align: center; }
+        }
+        @media (max-width: 640px) {
+            .deity-portrait { width: 220px; height: 270px; }
+            .chart-row, .chart-row.trio-row { display: flex; flex-direction: column; }
+            .chart-node { width: 100%; }
+        }
+    </style>
+    <meta name="description" content="自太初「無」與「有」甦醒，萬靈意識便在無數維度與平行時空中交織。">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="讀靈師 SOUL READER">
+    <meta property="og:title" content="世界觀｜讀靈師"><meta property="og:description" content="自太初「無」與「有」甦醒，萬靈意識便在無數維度與平行時空中交織。"><meta property="og:image" content="https://bboa0308-coder.github.io/soul-reader/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="css/common.css"><style>header nav{gap:clamp(7px,.95vw,17px)!important}</style>
+<link rel="canonical" href="https://bboa0308-coder.github.io/soul-reader/worldview.html"><meta property="og:url" content="https://bboa0308-coder.github.io/soul-reader/worldview.html">
+</head>
+<body>
+
+    <!-- 金色靈氣粒子畫布 -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- 頂部導航列 (物理隔離：全部指向中文版頁面，EN 指向 worldview_en.html) -->
+    <header id="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">☯</div>
+            <div class="logo-text">
+                <h1>讀靈師</h1>
+                <p>SOUL READER</p>
+            </div>
+        </a>
+        <nav id="nav-menu">
+            <a href="enter_story.html">序章</a><span class="divider" aria-hidden="true">|</span><a href="chapter1.html">首頁</a><span class="divider" aria-hidden="true">|</span><a href="about.html">關於</a><span class="divider" aria-hidden="true">|</span><a href="worldview.html" class="active" aria-current="page">世界觀</a><span class="divider" aria-hidden="true">|</span><a href="characters.html">人物</a><span class="divider" aria-hidden="true">|</span><a href="paralleluniverse.html">平行時空</a><span class="divider" aria-hidden="true">|</span><a href="chapters.html">章節</a><span class="divider" aria-hidden="true">|</span><a href="cinematics.html">影像</a><span class="divider" aria-hidden="true">|</span><a href="studio.html">工作室</a><span class="divider" aria-hidden="true">|</span><a href="contact.html">聯絡</a>
+        </nav>
+        <div class="header-controls">
+            <div class="lang-switch">
+                <a href="worldview_en.html" id="btn-en" class="lang-btn">EN</a> / <span class="lang-btn active">繁中</span>
+            </div>
+            <a href="coded_dimension.html" class="moon-icon" aria-label="進入宇宙異世界" title="進入宇宙異世界" style="text-decoration:none">☾</a>
+            <div class="mobile-menu-btn" id="mobile-menu-btn">☰</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 首屏：世界觀總覽 -->
+        <section class="world-hero">
+            <div class="halo-ring"></div>
+            <div class="container reveal">
+                <p class="eyebrow">THE COSMOLOGY OF SOUL READER</p>
+                <h2 class="hero-main-title">萬象靈域・世界觀</h2>
+                <div class="ornament-line">
+                    <span></span><b>❖</b><span></span>
+                </div>
+                <p class="hero-desc">
+                    自太初「無」與「有」甦醒，萬靈意識便在無數維度與平行時空中交織。<br>
+                    把現實寫進小說裡，你我皆是故事中人；<br>
+                    把小說帶入現實裡，這五座人間據點與每一縷靈魂，皆在某處真實運轉。
+                </p>
+                <div class="quick-nav">
+                    <a href="#section-origin" class="quick-pill">01｜天地起源</a>
+                    <a href="#section-relations" class="quick-pill">02｜人物關係圖譜</a>
+                    <a href="#section-characters" class="quick-pill">03｜核心人物列傳</a>
+                    <a href="#section-portals" class="quick-pill">04｜五大時空據點網站</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: 天地起源 (無盡神 & 哈薩瑪 雙神立繪) -->
+        <section id="section-origin">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">01</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">天地起源・無與有</h3>
+                        <span class="section-en">PRIMORDIAL DEITIES · THE ENDLESS ONE & HASAMA</span>
+                    </div>
+                </div>
+                <p class="section-lead">
+                    道法自然，虛實相生。在時間與空間尚未定型之前，兩股太初意識於混沌中相繼甦醒，化為萬界靈魂與命軌的源頭。
+                </p>
+
+                <div class="dual-deity-wrap">
+                    <!-- 無盡神 (assets/endless-one.webp) -->
+                    <article class="deity-card">
+                        <div class="deity-portrait">
+                            <span class="deity-fallback">無</span>
+                            <img src="assets/endless-one.webp" alt="無盡神" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                        </div>
+                        <div class="deity-info">
+                            <span class="deity-tag">THE ENDLESS ONE · VOID</span>
+                            <h3>無盡神</h3>
+                            <p>
+                                最早感知自身存在的原初意識。祂誕生太早，早於天地與萬物，後世將其視為最接近道家之「無」的存在。
+                            </p>
+                            <div class="deity-subnote">
+                                ✦ 太初之「無」：早於天地萬物而生，靜觀宇宙萬象之流轉
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 中央旋轉陰陽太極 -->
+                    <div class="deity-center-core" aria-hidden="true">
+                        <div class="yin-yang-core">☯</div>
+                    </div>
+
+                    <!-- 哈薩瑪 (assets/hasama.webp) -->
+                    <article class="deity-card">
+                        <div class="deity-portrait">
+                            <span class="deity-fallback">有</span>
+                            <img src="assets/hasama.webp" alt="哈薩瑪" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';">
+                        </div>
+                        <div class="deity-info">
+                            <span class="deity-tag">ANCESTOR OF SOUL READERS · BEING</span>
+                            <h3>哈薩瑪</h3>
+                            <p>
+                                隨「有」而生的太初意識。能跨越多重維度、讀取萬靈的所見、所聞、所感，萬物因「有」而留痕跡，後世尊其為「讀靈始祖」。
+                            </p>
+                            <div class="deity-subnote">
+                                ✦ 讀靈傳承：<strong>黎一然</strong>（承襲讀靈之力，讀取萬靈記憶痕跡）
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: 人物關係圖譜 -->
+        <section id="section-relations">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">02</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">命軌交織・人物關係</h3>
+                        <span class="section-en">CHARACTER LINEAGE & SOUL CONNECTIONS</span>
+                    </div>
+                </div>
+
+                <div class="relation-layout">
+                    <!-- 頂部引言說明橫幅 -->
+                    <div class="relation-text-box">
+                        <div class="relation-text-content">
+                            <p class="relation-quote">
+                                「萬靈皆有痕跡，讀其所見，便是讀靈師的使命。」
+                            </p>
+                            <p class="relation-sub">
+                                在現世裡，<strong>黎一然、杏月與陸雲霄</strong>因志業與信念而並肩同行——<strong>杏月</strong>是黎一然最得力的萬能助理與好夥伴，<strong>陸雲霄</strong>則是黎一然肝膽相照的摯友與好夥伴。三人在漫長歲月中彼此扶持、互相砥礪、共同進步；然而在前世，他們三人與<strong>雲奫（雲長老）</strong>皆有著深不可測的宿世淵源。<br>
+                                而在現世的另一端，黎一然透過「讀靈」之力，自古物與寶石的靈識殘影中，窺見了陸雲霄的堂叔<strong>陸珩</strong>與古藝軒主人<strong>張宛真</strong>之間一段塵封的深刻羈絆，並將其親筆封存於《黎一然讀靈錄》之中，靜待展卷揭曉。
+                            </p>
+                        </div>
+                        <a href="https://liyiranarchive.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                            翻閱《黎一然讀靈錄》總卷宗 →
+                        </a>
+                    </div>
+
+                    <!-- 下方滿版雙欄互動關係圖譜 -->
+                    <div class="chart-container">
+                        <!-- 左欄：太初神識、黎家傳承與現世摯友鐵三角 -->
+                        <div class="chart-column">
+                            <span class="col-badge">本源傳承・現世知己情誼</span>
+
+                            <!-- 太初與讀靈傳承 -->
+                            <div class="chart-box-group">
+                                <span class="group-label">太初本源與讀靈傳承</span>
+                                <div class="chart-row">
+                                    <a href="#section-origin" class="chart-node">
+                                        <span>「無」無盡神</span>
+                                        <small>太初之無</small>
+                                    </a>
+                                    <span class="arrow-h">☯</span>
+                                    <a href="#section-origin" class="chart-node">
+                                        <span>「有」哈薩瑪</span>
+                                        <small>讀靈始祖</small>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- 黎家母子與平行維度 -->
+                            <div class="chart-box-group">
+                                <span class="group-label">黎氏血脈與平行時空</span>
+                                <div class="chart-row">
+                                    <a href="#char-lizongli" class="chart-node">
+                                        <span>黎總麗</span>
+                                        <small>母親・12歲時失蹤</small>
+                                    </a>
+                                    <span class="arrow-h">➔</span>
+                                    <a href="#char-liyiran" class="chart-node highlight-node">
+                                        <span>黎一然</span>
+                                        <small>讀靈師・繼承藥房</small>
+                                    </a>
+                                </div>
+                                <div class="arrow-v">↕ 平行時空另一身份</div>
+                                <a href="#char-jct" class="chart-node wide-node">
+                                    <span>JCT</span>
+                                    <small>維度獵人・數碼維度創世者</small>
+                                </a>
+                            </div>
+
+                            <!-- 現世鐵三角 (三欄同行不換行) -->
+                            <div class="chart-box-group" style="margin-bottom: 0;">
+                                <span class="group-label">現世鐵三角（互相扶持・共同進步的友情）</span>
+                                <div class="chart-row trio-row">
+                                    <a href="#char-liyiran" class="chart-node highlight-node">
+                                        <span>黎一然</span>
+                                        <small>讀靈師・玄衣集</small>
+                                    </a>
+                                    <span class="arrow-h">✦</span>
+                                    <a href="#char-xingyue" class="chart-node highlight-node">
+                                        <span>杏月</span>
+                                        <small>萬能助理・好夥伴</small>
+                                    </a>
+                                    <span class="arrow-h">✦</span>
+                                    <a href="#char-luyunxiao" class="chart-node highlight-node">
+                                        <span>陸雲霄</span>
+                                        <small>摯友・好夥伴</small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 右欄：前世伏筆 & 黎一然讀靈故事線 -->
+                        <div class="chart-column branch-col">
+                            <span class="col-badge">前世伏筆・讀靈故事支線</span>
+
+                            <!-- 前世伏筆 -->
+                            <div class="chart-box-group">
+                                <span class="group-label">前世淵源（小說核心伏筆）</span>
+                                <a href="#char-yunyun" class="chart-node wide-node">
+                                    <span>雲奫（雲長老）</span>
+                                    <small>與黎一然、杏月、陸雲霄前世皆有關聯</small>
+                                </a>
+                            </div>
+
+                            <div class="arrow-v">▼ 家族血親連繫</div>
+
+                            <!-- 堂叔侄關係 -->
+                            <div class="chart-box-group">
+                                <span class="group-label">陸氏家族</span>
+                                <div class="chart-row">
+                                    <a href="#char-luyunxiao" class="chart-node">
+                                        <span>陸雲霄</span>
+                                        <small>叔侄・黎的摯友</small>
+                                    </a>
+                                    <span class="arrow-h">◀ 堂叔侄 ▶</span>
+                                    <a href="#char-luheng" class="chart-node highlight-node">
+                                        <span>陸珩</span>
+                                        <small>堂叔・陸珩珠寶</small>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="arrow-v">▼ 黎一然「讀靈」撰寫之篇章</div>
+
+                            <!-- 讀靈故事伏筆：陸珩 & 張宛真 -->
+                            <div class="chart-box-group" style="margin-bottom: 0; border-color: rgba(220, 179, 99, 0.45);">
+                                <span class="group-label" style="color: var(--gold-light);">《讀靈錄》器靈舊憶・宿命羈絆（故事伏筆）</span>
+                                <div class="chart-row">
+                                    <a href="#char-luheng" class="chart-node highlight-node">
+                                        <span>陸珩</span>
+                                        <small>陸珩珠寶主理</small>
+                                    </a>
+                                    <span class="arrow-h">❖</span>
+                                    <a href="#char-zhangwanzhen" class="chart-node highlight-node">
+                                        <span>張宛真</span>
+                                        <small>古藝軒主人</small>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 03: 核心人物介紹 -->
+        <section id="section-characters">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">03</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">眾生列傳・人物介紹</h3>
+                        <span class="section-en">CHARACTER ARCHIVES</span>
+                    </div>
+                </div>
+                <p class="section-lead">
+                    在文字裡誕生的世界，每一個角色都擁有獨立的靈魂；而在與我們重疊的平行時空裡，他們各自經營著一方人間天地。
+                </p>
+
+                <p style="text-align:center;margin:0 0 36px"><a href="characters.html" class="btn-portal">進入人物圖鑑 →</a></p>
+                <div class="characters-grid">
+                    <!-- 1. 黎一然 -->
+                    <article id="char-liyiran" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">黎一然</h4>
+                                    <div class="char-en">LI YIRAN · THE SOUL READER</div>
+                                </div>
+                                <span class="char-seal">讀靈本源</span>
+                            </div>
+                            <div class="char-role">讀靈師｜《黎一然讀靈錄》執筆人・黎氏中藥房傳人</div>
+                            <p class="char-desc">
+                                承襲「讀靈」之力的觀測者，能讀取殘留在人、器物與土地中的記憶痕跡，並將窺見的命運軌跡（如陸珩與張宛真之間的塵封往事）親筆撰寫成《讀靈錄》。12歲那年母親黎總麗神祕失蹤後，他繼承了母親留下的「黎氏中藥房」，並與好夥伴杏月共同創辦新中式服飾店「玄衣集」。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="https://liyiranarchive.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">📜 黎一然讀靈錄 ↗</a>
+                            <a href="https://lishiherbal.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">🌿 黎氏中藥房 ↗</a>
+                            <a href="https://xuanyi-studio.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">👘 玄衣集新中式 ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- 2. 杏月 -->
+                    <article id="char-xingyue" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">杏月</h4>
+                                    <div class="char-en">XINGYUE · AESTHETICS CURATOR & PARTNER</div>
+                                </div>
+                                <span class="char-seal">萬能夥伴</span>
+                            </div>
+                            <div class="char-role">黎一然的萬能助理與好夥伴｜《杏月穿搭美妝誌》主理・玄衣集共同創辦人</div>
+                            <p class="char-desc">
+                                兼具古典清冷氣韻與現代時尚敏銳度的美學主理人，也是黎一然最不可或缺的萬能助理與好夥伴。她與黎一然共同創辦「玄衣集新中式」，並與陸雲霄形成默契無間的搭檔。三人在歲月磨礪中互相扶持、共同進步，以純粹而深厚的知己情誼並肩前行；前世更留有深遠的共同伏筆。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="https://xingyueedit.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">✨ 杏月穿搭美妝誌 ↗</a>
+                            <a href="https://xuanyi-studio.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">👘 玄衣集新中式 ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- 3. 陸雲霄 -->
+                    <article id="char-luyunxiao" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">陸雲霄</h4>
+                                    <div class="char-en">LU YUNXIAO · SWORN COMRADE</div>
+                                </div>
+                                <span class="char-seal">摯友夥伴</span>
+                            </div>
+                            <div class="char-role">黎一然的摯友與好夥伴｜陸珩的侄子</div>
+                            <p class="char-desc">
+                                陸珩的侄子，也是黎一然肝膽相照的摯友與好夥伴。重情重義、行動力極強，在現世與黎一然、杏月構成堅不可摧的鐵三角。三人以彼此照亮、互相促進的深厚友情並肩作戰，成為彼此最穩固的後盾。至於他們三人在前世究竟經歷了何種淵源，答案皆藏於小說之中。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="chapters.html" class="char-site-link">📖 入卷探索前世伏筆 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 4. 黎總麗 -->
+                    <article id="char-lizongli" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">黎總麗</h4>
+                                    <div class="char-en">LI ZONGLI · MISTRESS OF HERBAL</div>
+                                </div>
+                                <span class="char-seal">藥房之主</span>
+                            </div>
+                            <div class="char-role">黎氏中藥房原主人｜黎一然的母親</div>
+                            <p class="char-desc">
+                                黎一然的母親，亦是「黎氏中藥房」原本的主人，深諳百草醫理與古老家族祕辛。在黎一然 12 歲那年毫無預警地離奇失蹤，只留下滿室藥香的老藥櫃由黎一然繼承。她究竟去了哪裡、為何離開，在小說各卷的讀靈線索中埋有重要伏筆。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="https://lishiherbal.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">🌿 黎氏中藥房 ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- 5. 陸珩 -->
+                    <article id="char-luheng" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">陸珩</h4>
+                                    <div class="char-en">LU HENG · MASTER JEWELER</div>
+                                </div>
+                                <span class="char-seal">璀璨金工</span>
+                            </div>
+                            <div class="char-role">《陸珩珠寶》主理人｜陸雲霄之堂叔</div>
+                            <p class="char-desc">
+                                陸雲霄的堂叔，在陸雲霄印象中是個沉穩內斂的高級珠寶鑑定與設計名家。他將難以言說的深沉心緒，盡數傾注於歷經千萬年淬鍊的寶石與金工設計之中。在他親手雕琢的璀璨珠寶背後，隱藏著一段與古藝軒主人張宛真緊密交織的深刻過往——這段被歲月塵封的宿命軌跡，已被黎一然「讀靈」並收錄於卷宗之中。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="https://luhenghighjewelry.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">💎 陸珩珠寶 ↗</a>
+                            <a href="https://liyiranarchive.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">📜 讀靈錄卷宗 ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- 6. 張宛真 -->
+                    <article id="char-zhangwanzhen" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">張宛真</h4>
+                                    <div class="char-en">ZHANG WANZHEN · ANTIQUITIES KEEPER</div>
+                                </div>
+                                <span class="char-seal">古玩舊憶</span>
+                            </div>
+                            <div class="char-role">《古藝軒》古玩骨董店主人｜器物記憶守護者</div>
+                            <p class="char-desc">
+                                氣質溫婉而堅韌的古玩骨董店「古藝軒」主人。她在古藝軒中與舊瓷、古畫、歲月器物相伴，每一件殘留著時間痕跡的古董，似乎都與《陸珩珠寶》主理人陸珩有著千絲萬縷的靈識共鳴。兩人之間究竟經歷過何種銘心往事、最終走向何方，皆作為重要伏筆封存於《黎一然讀靈錄》之中。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="https://guyixuan.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">🏺 古藝軒 ↗</a>
+                            <a href="https://liyiranarchive.blogspot.com/" target="_blank" rel="noopener" class="char-site-link">📜 讀靈錄篇章 ↗</a>
+                        </div>
+                    </article>
+
+                    <!-- 7. 雲奫 (雲長老) -->
+                    <article id="char-yunyun" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">雲奫（雲長老）</h4>
+                                    <div class="char-en">ELDER YUN YUN · ANCIENT KARMA</div>
+                                </div>
+                                <span class="char-seal">前塵宿緣</span>
+                            </div>
+                            <div class="char-role">前世關鍵人物｜掌握宿命脈絡之長者</div>
+                            <p class="char-desc">
+                                貫穿前世記憶的關鍵人物。黎一然、杏月與陸雲霄三人在前世皆與雲長老有著密不可分的因果牽連，是一切宿命謎團與前塵淵源的重要源頭，其真正面貌與往事將於小說篇章中逐一揭開。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="chapters.html" class="char-site-link">📖 於小說中揭曉前世謎團 →</a>
+                        </div>
+                    </article>
+
+                    <!-- 8. JCT -->
+                    <article id="char-jct" class="char-card">
+                        <div>
+                            <div class="char-top">
+                                <div>
+                                    <h4 class="char-name">JCT</h4>
+                                    <div class="char-en">DIMENSION HUNTER · DIGITAL CREATOR</div>
+                                </div>
+                                <span class="char-seal">平行維度</span>
+                            </div>
+                            <div class="char-role">維度獵人｜黎一然平行時空的另一個身份・數碼維度創世者</div>
+                            <p class="char-desc">
+                                在超越古典靈域的另一個平行時空中，他是代號「JCT」的維度獵人，更是開闢「數碼維度」的創世者。當意識跨越代碼與靈識的邊界，他與讀靈師黎一然之間的維度共鳴將如何展開？請進入小說與平行時空篇章親自探索。
+                            </p>
+                        </div>
+                        <div class="char-links">
+                            <a href="paralleluniverse.html" class="char-site-link">🌌 探索平行時空 →</a>
+                            <a href="chapters.html" class="char-site-link">📖 閱讀小說篇章 →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: 五大時空據點網站與核心卷宗介紹 -->
+        <section id="section-portals">
+            <div class="container reveal">
+                <div class="section-header">
+                    <span class="section-num">04</span>
+                    <div class="section-title-wrap">
+                        <h3 class="section-title">萬象人間・五大時空據點</h3>
+                        <span class="section-en">INTERDIMENSIONAL SANCTUARIES · FIVE PORTALS</span>
+                    </div>
+                </div>
+                <p class="section-lead">
+                    當小說世界投射於現實維度，故事裡的靈魂與美學便化作一座座真實可觸的殿堂。以《黎一然讀靈錄》為總綱，五大主題網站分別承載著角色們在人間的衣飾、百草、新中式工坊、古玩骨董與珠寶工藝。
+                </p>
+                <p class="section-lead" style="font-size:.95rem;opacity:.85">黎氏中藥房、古藝軒與陸珩珠寶是小說裡的虛構品牌，不提供實際販售、診療或交易。玄衣集是籌備中的真實品牌，目前尚未開賣。</p>
+
+                <!-- 總卷宗：黎一然讀靈錄 -->
+                <div class="master-archive-banner">
+                    <div class="archive-info">
+                        <span class="archive-badge">黎一然個人部落格｜PERSONAL BLOG</span>
+                        <h3>黎一然讀靈錄</h3>
+                        <p>
+                            讀靈師黎一然的個人部落格。這裡記載著他跨越時間與器物所讀取到的記憶痕跡——包含陸珩與張宛真之間塵封於古物與寶石裡的未解宿緣，以及各卷讀靈手札的原貌，是進入《讀靈師》所有子世界的核心樞紐。
+                        </p>
+                    </div>
+                    <a href="https://liyiranarchive.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                        進入《黎一然讀靈錄》 →
+                    </a>
+                </div>
+
+                <!-- 五大主題網站介紹卡片 -->
+                <div class="portals-grid">
+                    <!-- 網站 01: 杏月穿搭美妝誌 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PORTAL 01</span>
+                                <span class="portal-owner">主理人：杏月</span>
+                            </div>
+                            <h4 class="portal-title">杏月穿搭美妝誌</h4>
+                            <div class="portal-en">XINGYUE EDIT · MODERN AESTHETICS</div>
+                            <p class="portal-desc">
+                                杏月主持的現代時尚與生活美學手札。以極簡知性、清冷高級的視覺語言，分享日常衣著剪裁、精品配件與女性風格。在《讀靈師》的虛實交錯中，展現杏月於現代城市裡的審美日常。
+                            </p>
+                        </div>
+                        <a href="https://xingyueedit.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                            造訪 杏月穿搭美妝誌 ↗
+                        </a>
+                    </article>
+
+                    <!-- 網站 02: 黎氏中藥房 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PORTAL 02</span>
+                                <span class="portal-owner">原主人：母親 黎總麗 ➔ 傳承：黎一然</span>
+                            </div>
+                            <h4 class="portal-title">黎氏中藥房</h4>
+                            <div class="portal-en">LISHI HERBAL · BOTANICAL HEALING</div>
+                            <p class="portal-desc">
+                                母親黎總麗留給他的百年中藥房。老藥櫃與溫潤藥香之間，不僅傳承著漢方茶飲、四季抓藥與五行養生智慧，更封存著黎家母子未解的過去與等待被讀取的線索。
+                            </p>
+                        </div>
+                        <a href="https://lishiherbal.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                            造訪 黎氏中藥房 ↗
+                        </a>
+                    </article>
+
+                    <!-- 網站 03: 玄衣集新中式 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PORTAL 03</span>
+                                <span class="portal-owner">共同創辦：黎一然 ＆ 杏月</span>
+                            </div>
+                            <h4 class="portal-title">玄衣集新中式</h4>
+                            <div class="portal-en">XUANYI STUDIO · NEO-CHINESE COUTURE</div>
+                            <p class="portal-desc">
+                                由黎一然與萬能助理兼好夥伴杏月共同創辦的新中式服裝店（摯友陸雲霄亦作為重要夥伴協力）。取東方水墨之深邃、絲綢宋錦之肌理與古典盤扣刺繡，將傳統風骨融入當代剪裁，化為現代亦可穿戴行走的風雅衣冠。
+                            </p>
+                        </div>
+                        <a href="https://xuanyi-studio.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                            造訪 玄衣集新中式 ↗
+                        </a>
+                    </article>
+
+                    <!-- 網站 04: 古藝軒 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PORTAL 04</span>
+                                <span class="portal-owner">店主人：張宛真</span>
+                            </div>
+                            <h4 class="portal-title">古藝軒</h4>
+                            <div class="portal-en">GUYIXUAN · ANCIENT ARTIFACTS & RELICS</div>
+                            <p class="portal-desc">
+                                張宛真所開的古玩骨董店。店內靜默陳列著古瓷、玉雕、古畫與舊銅器——每一件傳世古物都留存著時間的記憶與器靈，也悄然埋藏著她與陸珩之間那段被黎一然讀靈記錄的未解故事。
+                            </p>
+                        </div>
+                        <a href="https://guyixuan.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                            造訪 古藝軒 ↗
+                        </a>
+                    </article>
+
+                    <!-- 網站 05: 陸珩珠寶 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num">
+                                <span>PORTAL 05</span>
+                                <span class="portal-owner">主理人：陸珩（陸雲霄之堂叔）</span>
+                            </div>
+                            <h4 class="portal-title">陸珩珠寶</h4>
+                            <div class="portal-en">LUHENG HIGH JEWELRY · ETERNAL GEMS</div>
+                            <p class="portal-desc">
+                                陸珩主理的高級珠寶與金工設計品牌。玉石、珍稀彩寶與極致金工在此交匯，每一件作品背後皆凝結著不為人知的深沉心緒，與古藝軒中的舊物遙相呼應，靜待知音人探尋其中的祕密。
+                            </p>
+                        </div>
+                        <a href="https://luhenghighjewelry.blogspot.com/" target="_blank" rel="noopener" class="btn-portal">
+                            造訪 陸珩珠寶 ↗
+                        </a>
+                    </article>
+
+                    <!-- 紫微道音 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num"><span>SOUND</span><span class="portal-owner">讀靈宇宙・道音</span></div>
+                            <h4 class="portal-title">紫微道音</h4>
+                            <div class="portal-en">ZIWEI TAO SOUND · YOUTUBE</div>
+                            <p class="portal-desc">
+                                道教咒語唱誦、八音廟會與神明頌讚。閱讀之餘，在道音裡靜心、持誦、靜坐。
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/@ZiweiTaoSound" target="_blank" rel="noopener" class="btn-portal">聆聽 紫微道音 ↗</a>
+                    </article>
+
+                    <!-- 紫微蓮音 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num"><span>LOTUS</span><span class="portal-owner">讀靈宇宙・蓮音</span></div>
+                            <h4 class="portal-title">紫微蓮音</h4>
+                            <div class="portal-en">ZIWEI LOTUS MUSIC · YOUTUBE</div>
+                            <p class="portal-desc">
+                                佛菩薩音樂與祝福短片。在蓮花與梵音裡，把溫柔的祝福送給每一天。
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/@ziweilotusmusic" target="_blank" rel="noopener" class="btn-portal">聆聽 紫微蓮音 ↗</a>
+                    </article>
+
+                    <!-- 藏然說易 -->
+                    <article class="portal-card">
+                        <div>
+                            <div class="portal-num"><span>I CHING</span><span class="portal-owner">讀靈宇宙・說易</span></div>
+                            <h4 class="portal-title">藏然說易</h4>
+                            <div class="portal-en">ZANGRAN I CHING · YOUTUBE</div>
+                            <p class="portal-desc">
+                                易經八字與五行推演。由黎一然解說人人關心的疑問，以及玄學與靈學知識。
+                            </p>
+                        </div>
+                        <a href="https://www.youtube.com/@ichingwealthymelodies" target="_blank" rel="noopener" class="btn-portal">觀看 藏然說易 ↗</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="social-icons">
+            <a href="https://liyiranarchive.blogspot.com/" target="_blank" rel="noopener" class="social-icon">讀靈錄</a>
+            <a href="https://youtube.com/@xingyue0308?si=xjZLGyPlXRDZFq_F" target="_blank" rel="noopener" class="social-icon">▶ 影像篇章</a>
+        </div>
+        <div class="footer-center">SOUL READER</div>
+        <div class="copyright">
+            © 讀靈師 Soul Reader All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. 金色靈氣粒子背景動畫
+        // ==========================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particlesArray = [];
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.8 + 0.4;
+                this.speedX = Math.random() * 0.6 - 0.3;
+                this.speedY = Math.random() * -0.5 - 0.15;
+                this.opacity = Math.random() * 0.45 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(220, 179, 99, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            let count = (canvas.width * canvas.height) / 11000;
+            for (let i = 0; i < count; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        });
+        initParticles();
+        animateParticles();
+
+        // ==========================================
+        // 2. 滾動淡入特效 (Scroll Reveal) 與頂部導覽列變色
+        // ==========================================
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 80) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", () => {
+            reveal();
+            const header = document.getElementById("header");
+            if (window.scrollY > 50) {
+                header.classList.add("scrolled");
+            } else {
+                header.classList.remove("scrolled");
+            }
+        });
+        reveal();
+
+        // ==========================================
+        // 3. 手機版漢堡選單切換
+        // ==========================================
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        if (menuBtn && navMenu) {
+            menuBtn.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            });
+        }
+
+        // ==========================================
+        // 4. 全站防拷貝保護 & 獨立語系記憶 (物理隔離)
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    const key = e.key.toLowerCase();
+                    if (key === 'c' || key === 's' || key === 'p' || key === 'a') {
+                        e.preventDefault();
+                    }
+                }
+            });
+            document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+
+            localStorage.setItem('soulReaderLang', 'zh');
+
+            const btnEn = document.getElementById('btn-en');
+            if (btnEn) {
+                btnEn.addEventListener('click', () => {
+                    localStorage.setItem('soulReaderLang', 'en');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

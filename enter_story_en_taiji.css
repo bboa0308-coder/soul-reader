@@ -1,0 +1,323 @@
+/* =========================================================
+   SOUL READER — ICE-BLUE DIGITAL TAIJI
+   enter_story_en_taiji.css
+
+   IMPORTANT:
+   All selectors are scoped under .digital-taiji so that
+   other pages/styles using ".taiji-core" cannot override it.
+========================================================= */
+
+
+/* =========================================================
+   SHELL
+========================================================= */
+
+.digital-taiji-shell {
+    position: relative;
+
+    width: 70px;
+    height: 70px;
+
+    display: block;
+
+    flex: 0 0 auto;
+
+    isolation: isolate;
+
+    filter:
+        drop-shadow(
+            0 0 5px
+            rgba(112, 225, 255, 0.40)
+        )
+        drop-shadow(
+            0 0 15px
+            rgba(53, 184, 225, 0.17)
+        );
+}
+
+
+.digital-taiji {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   FIX: SVG ROTATION ORIGIN
+   ---------------------------------------------------------
+   transform-box + explicit 60px / 60px origin keeps SVG <g>
+   rotation stable in Chromium, Safari and Firefox.
+========================================================= */
+
+.digital-taiji .taiji-core,
+.digital-taiji .taiji-data-ring {
+    transform-box: view-box !important;
+
+    transform-origin:
+        60px
+        60px !important;
+
+    -webkit-transform-origin:
+        60px
+        60px !important;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   MAIN TAIJI ROTATION
+========================================================= */
+
+.digital-taiji .taiji-core {
+    animation:
+        srTaijiCoreSpin
+        15s
+        linear
+        infinite !important;
+
+    -webkit-animation:
+        srTaijiCoreSpin
+        15s
+        linear
+        infinite !important;
+}
+
+
+@keyframes srTaijiCoreSpin {
+
+    0% {
+        transform:
+            rotate(0deg);
+    }
+
+    100% {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
+
+@-webkit-keyframes srTaijiCoreSpin {
+
+    0% {
+        -webkit-transform:
+            rotate(0deg);
+    }
+
+    100% {
+        -webkit-transform:
+            rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   COUNTER-ROTATING DATA RINGS
+========================================================= */
+
+.digital-taiji .taiji-data-ring {
+    animation:
+        srTaijiDataRingSpin
+        24s
+        linear
+        infinite !important;
+
+    -webkit-animation:
+        srTaijiDataRingSpin
+        24s
+        linear
+        infinite !important;
+}
+
+
+@keyframes srTaijiDataRingSpin {
+
+    0% {
+        transform:
+            rotate(360deg);
+    }
+
+    100% {
+        transform:
+            rotate(0deg);
+    }
+
+}
+
+
+@-webkit-keyframes srTaijiDataRingSpin {
+
+    0% {
+        -webkit-transform:
+            rotate(360deg);
+    }
+
+    100% {
+        -webkit-transform:
+            rotate(0deg);
+    }
+
+}
+
+
+/* =========================================================
+   LOCATOR + SCAN DETAILS
+========================================================= */
+
+.digital-taiji .taiji-locator {
+    opacity: 0.78;
+
+    animation:
+        srTaijiLocatorPulse
+        3.6s
+        ease-in-out
+        infinite;
+}
+
+
+.digital-taiji .taiji-scan-code {
+    opacity: 0.64;
+
+    animation:
+        srTaijiCodeBlink
+        2.8s
+        steps(2, end)
+        infinite;
+}
+
+
+@keyframes srTaijiLocatorPulse {
+
+    0%,
+    100% {
+        opacity: 0.42;
+    }
+
+    50% {
+        opacity: 0.94;
+    }
+
+}
+
+
+@keyframes srTaijiCodeBlink {
+
+    0%,
+    100% {
+        opacity: 0.30;
+    }
+
+    50% {
+        opacity: 0.86;
+    }
+
+}
+
+
+/* =========================================================
+   SUBTLE OUTER ENERGY HALO
+========================================================= */
+
+.digital-taiji-shell::before,
+.digital-taiji-shell::after {
+    content: "";
+
+    position: absolute;
+
+    pointer-events: none;
+
+    border-radius: 50%;
+}
+
+
+.digital-taiji-shell::before {
+    inset: 8px;
+
+    z-index: -1;
+
+    border:
+        1px solid
+        rgba(129, 231, 255, 0.12);
+
+    box-shadow:
+        0 0 18px
+        rgba(80, 211, 247, 0.10);
+
+    animation:
+        srTaijiHaloPulse
+        4.6s
+        ease-in-out
+        infinite;
+}
+
+
+.digital-taiji-shell::after {
+    inset: -3px;
+
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(96, 223, 255, 0.07) 0%,
+            transparent 67%
+        );
+}
+
+
+@keyframes srTaijiHaloPulse {
+
+    0%,
+    100% {
+        transform: scale(0.95);
+
+        opacity: 0.38;
+    }
+
+    50% {
+        transform: scale(1.06);
+
+        opacity: 0.88;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .digital-taiji-shell {
+        width: 61px;
+        height: 61px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .digital-taiji-shell {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   Do NOT disable the rotation for prefers-reduced-motion.
+   The user explicitly wants this decorative Taiji rotating.
+========================================================= */
