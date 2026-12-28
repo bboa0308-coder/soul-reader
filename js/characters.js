@@ -13,6 +13,6 @@ window.SR_CHARS = (function () {
     { id: 'yunyun', name: '雲奫', en: 'ELDER YUN YUN', group: '前世與平行時空', seal: '奫', role: '雲長老・前世關鍵人物', text: '貫穿前世記憶的長者。黎一然、杏月與陸雲霄三人的前世，皆與雲長老有著密不可分的因果。', rel: [['liyiran', '前世淵源'], ['xingyue', '前世淵源'], ['luyunxiao', '前世淵源']], go: [], lock: '雲長老的真正面貌' },
     { id: 'jct', name: 'JCT', en: 'DIMENSION HUNTER', group: '前世與平行時空', seal: 'J', role: '維度獵人・數碼維度創世者', img: 'jct_dimension_bg.webp', text: '黎一然在平行時空的另一個身份，開闢了「數碼維度」。', rel: [['liyiran', '另一個自己']], go: [B.code, B.file], lock: '兩個自己如何產生共鳴' },
     { id: 'endless', name: '無盡神', en: 'THE ENDLESS ONE', group: '太初', seal: '無', role: '太初之「無」', img: 'assets/endless-one.webp', text: '最早感知自身存在的原初意識，早於天地萬物而生，靜觀宇宙萬象之流轉。', rel: [['hasama', '相繼甦醒']], go: [B.origin], lock: '' },
-    { id: 'hasama', name: '哈薩瑪', en: 'HASAMA', group: '太初', seal: '有', role: '太初之「有」・讀靈始祖', img: 'assets/hasama.webp', text: '隨「有」而生的太初意識，能跨越維度、讀取萬靈的所見、所聞、所感。', rel: [['endless', '相繼甦醒'], ['liyiran', '讀靈傳承']], go: [B.origin], lock: '' }
+    { id: 'hasama', name: '哈薩瑪', en: 'HASAMA', group: '太初', seal: '有', role: '太初之「有」・讀靈始祖', pics: [['images/hasama-cosmos.webp', '端坐浮石之上的哈薩瑪'], ['images/hasama-study.webp', '執卷而立的哈薩瑪']], text: '隨「有」而生的太初意識，能跨越維度、讀取萬靈的所見、所聞、所感，後世尊其為「讀靈始祖」。', rel: [['endless', '相繼甦醒'], ['liyiran', '讀靈傳承']], go: [B.origin], lock: '他與黎一然之間的關係' }
   ];
 })();

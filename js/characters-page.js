@@ -4,8 +4,8 @@
   const link = g => { const out = g[1].startsWith('https'); return `<a href="${e(g[1])}"${out ? ' target="_blank" rel="noopener"' : ''}>${e(g[0])}${out ? ' ↗' : ' →'}</a>`; };
   const groups = [...new Set(C.map(c => c.group))];
   box.innerHTML = groups.map(g => `<section class="era"><h2>${e(g)}</h2>` + C.filter(c => c.group === g).map(c => `
-    <article class="person" id="${c.id}">
-      <div class="face${c.img ? '' : ' glyph'}${c.img && c.img.startsWith('assets/') ? ' cut' : ''}">${c.img ? `<img src="${e(c.img)}" alt="${e(c.name)}" loading="lazy">` : `<span aria-hidden="true">${e(c.seal)}</span>`}</div>
+    <article class="person${c.pics ? ' has-duo' : ''}" id="${c.id}">
+      ${c.pics ? `<div class="duo">${c.pics.map(p => `<a href="${e(p[0])}" target="_blank" aria-label="看大圖：${e(p[1])}"><img src="${e(p[0])}" alt="${e(p[1])}" width="941" height="1672" loading="lazy"></a>`).join('')}</div>` : `<div class="face${c.img ? '' : ' glyph'}${c.img && c.img.startsWith('assets/') ? ' cut' : ''}">${c.img ? `<img src="${e(c.img)}" alt="${e(c.name)}" loading="lazy">` : `<span aria-hidden="true">${e(c.seal)}</span>`}</div>`}
       <div><h3>${e(c.name)}</h3><p class="role">${e(c.role)}</p><p>${e(c.text)}</p>
         <p class="rel">${c.rel.map(r => `<a href="#${r[0]}"><small>${e(r[1])}</small>${e(by[r[0]].name)}</a>`).join('')}</p>
         ${c.go.length ? `<p class="go">${c.go.map(link).join('')}</p>` : ''}
