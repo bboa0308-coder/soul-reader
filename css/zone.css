@@ -1,0 +1,15 @@
+/* 避風港影音專區：深夜海港、檯燈、藍寶石 */
+body{--bg:#060a16;--ink:#e9e6df;--mute:#a7aabb;--gold:#e0ae6c;--hi:#f0c98f;--line:rgba(142,163,224,.28);background:var(--bg)}
+.zh{position:relative;display:grid;grid-template-columns:1fr 1fr;height:min(92vh,860px);min-height:560px;overflow:hidden;background:#060a16}
+.zh img{width:100%;height:100%;object-fit:cover;display:block}.zh img:first-child{object-position:50% 22%}.zh img:nth-child(2){object-position:50% 22%}
+.zh::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 28%,rgba(6,10,22,.8) 46%,rgba(6,10,22,.96) 50%,rgba(6,10,22,.8) 54%,transparent 72%),linear-gradient(180deg,rgba(6,10,22,.6),transparent 26%,transparent 70%,var(--bg))}
+.zh div{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:22px;padding-top:70px}
+.zh h1{margin:0;writing-mode:vertical-rl;font-size:clamp(3.6rem,8.4vw,7rem);line-height:1;font-weight:600;letter-spacing:.22em;color:#fff;text-shadow:0 0 40px rgba(120,150,255,.55)}
+.zh p{margin:0;color:var(--ink)}
+.zs{padding:72px 0 0}.zs:last-of-type{padding-bottom:96px}.zs h2{margin:0 0 22px}.zs .soon{margin:0;padding:22px 0;border-block:1px solid var(--line);color:var(--mute)}
+.zi{margin:0}.zi iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}.zi img{display:block;width:100%;height:auto}
+.zi figcaption{padding:14px 0 0}.zi b{display:block;font-weight:600;font-size:1.12rem}.zi span{color:var(--mute)}
+.zg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:36px 28px}.zp{columns:3 280px;column-gap:20px}.zp>*{break-inside:avoid;margin:0 0 26px}
+.zl{display:grid;place-content:center;text-align:center;aspect-ratio:16/9;border:1px dashed rgba(142,163,224,.5);color:var(--mute)}.zl b{font-weight:500;color:#b9c7ff}.zl:hover{border-style:solid;color:var(--ink)}
+.zb{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:64px;padding-bottom:96px}.zb a{color:var(--hi);border-bottom:1px solid currentColor}
+@media(max-width:760px){.zh{height:78vh;min-height:480px}.zh img:first-child{object-position:70% 20%}.zh img:nth-child(2){object-position:24% 20%}.zh::before{background:linear-gradient(90deg,transparent 14%,rgba(6,10,22,.68) 42%,rgba(6,10,22,.92) 50%,rgba(6,10,22,.68) 58%,transparent 86%),linear-gradient(180deg,rgba(6,10,22,.6),transparent 30%,transparent 66%,var(--bg))}}

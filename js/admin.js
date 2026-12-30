@@ -4,7 +4,8 @@
   const $ = id => document.getElementById(id), DK = 'srDrafts', CK = 'srConn';
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + SR.pad(d.getMonth() + 1) + '-' + SR.pad(d.getDate()); };
   const stamp = () => today() + '-' + Date.now().toString(36);
-  const NAME = { zh: '讀靈世界', en: '數碼世界' };
+  const NAME = { zh: '讀靈世界', en: '數碼世界', li: '黎一然的小說' }, LS = ['zh', 'en', 'li'];
+  const vn = v => lang === 'zh' ? SR.volName(v) : lang === 'li' ? '《' + v.title + '》' : 'Vol. ' + v.id + ' · ' + v.title;
   let lang = 'zh', cur = null, idx = {}, texts = {};
   let drafts = {}; try { drafts = JSON.parse(localStorage.getItem(DK)) || {}; } catch (e) { drafts = {}; }
   let conn = {}; try { conn = JSON.parse(sessionStorage.getItem(CK) || localStorage.getItem(CK)) || {}; } catch (e) { conn = {}; }
@@ -58,9 +59,9 @@
     const box = $('list'); box.replaceChildren();
     const all = merged(lang);
     vols(lang).forEach(v => {
-      const h = document.createElement('h3'); h.textContent = lang === 'zh' ? SR.volName(v) : 'Vol. ' + v.id + ' · ' + v.title; box.append(h);
+      const h = document.createElement('h3'); h.textContent = vn(v); box.append(h);
       const cs = all.filter(c => c.vol === v.id);
-      if (!cs.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = '這一卷還沒有章節'; box.append(p); }
+      if (!cs.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = lang === 'li' ? '這本小說還沒有章節' : '這一卷還沒有章節'; box.append(p); }
       cs.forEach(c => {
         const b = document.createElement('button'); b.className = 'it' + (c._d && c._d.del ? ' del' : ''); b.setAttribute('aria-current', c.id === cur);
         [['i', SR.pad(c.num)], ['b', c.title || '（未命名）'], ['em', c._d ? (c._d.del ? '待刪除' : '未發布') : c.status === 'published' ? '已開卷' : '預告']].forEach(([t, x]) => { const n = document.createElement(t); n.textContent = x; if (t === 'em' && c._d) n.className = 'chg'; b.append(n); });
@@ -70,7 +71,7 @@
     const n = count(); $('pub').disabled = !n; $('pub').textContent = n ? '發布變更（' + n + '）' : '發布變更';
     $('conn').className = connected() ? 'ok' : 'no'; $('conn').textContent = connected() ? '已連線 ' + conn.owner + '/' + conn.repo : '尚未連線，草稿會先存在這台裝置';
   }
-  const count = () => ['zh', 'en'].reduce((s, l) => s + Object.keys(D(l).ch).length, 0);
+  const count = () => LS.reduce((s, l) => s + Object.keys(D(l).ch).length, 0);
   let opening = 0;
   async function open(id) {
     const t = ++opening, c = merged(lang).find(x => x.id === id); if (!c) return close();
@@ -78,29 +79,30 @@
     $('empty').hidden = false; $('empty').textContent = '讀取中……'; $('ed').hidden = true;
     let body; try { body = await textOf(lang, id); } catch (e) { if (t === opening) $('empty').textContent = '讀取失敗：' + e.message; return; }
     if (t !== opening) return;
-    $('e-vol').replaceChildren(...vols(lang).map(v => new Option(lang === 'zh' ? SR.volName(v) : v.id + '. ' + v.title, v.id)));
+    $('e-vol').replaceChildren(...vols(lang).map(v => new Option(vn(v), v.id)));
     $('e-vol').value = c.vol; $('e-num').value = c.num; $('e-title').value = c.title; $('e-hex').value = c.hex || ''; $('e-desc').value = c.desc || ''; $('e-status').value = c.status; $('body').value = body;
-    $('cast-f').hidden = lang !== 'zh';
+    $('cast-f').hidden = lang === 'en';
     $('e-cast').querySelectorAll('input').forEach(i => { i.checked = (c.cast || []).includes(i.value); });
-    extra(c, t);
+    extra(c, t); $('gf').replaceChildren(); $('gf-msg').textContent = ''; (c.gift || []).forEach(g => gift(g, ((D(lang).ch[id] || {}).files || {})[g.src]));
     $('jct-note').hidden = lang !== 'en';
-    $('l-hex').textContent = lang === 'zh' ? '卦象／副標' : '位址（如 0x00A1）';
+    $('l-hex').textContent = lang === 'zh' ? '卦象／副標' : lang === 'li' ? '副標（可不填）' : '位址（如 0x00A1）';
     $('empty').hidden = true; $('ed').hidden = false; $('saved').textContent = ''; preview(); buttons();
   }
   function close() { cur = null; $('ed').hidden = true; $('empty').hidden = false; $('empty').textContent = '選一章開始編輯，或按「新增章節」。'; list(); }
   const HAN = /[\u3400-\u9fff]/; /* 含中文就算字數，純英文算單字 */
-  const words = t => lang === 'zh' || HAN.test(t) ? t.replace(/\s/g, '').length : (t.match(/\S+/g) || []).length;
+  const words = t => lang !== 'en' || HAN.test(t) ? t.replace(/\s/g, '').length : (t.match(/\S+/g) || []).length;
   function preview() { const t = $('body').value; $('pv').innerHTML = SR.render(t); $('cnt').textContent = words(t).toLocaleString() + ' 字'; }
   function buttons() { const d = D(lang).ch[cur]; $('undo').disabled = !d; $('del').textContent = d && d.del ? '取消刪除' : '刪除此章'; }
   function edit() {
     if (cur == null) return;
     const old = idx[lang].chapters.find(c => c.id === cur), d = D(lang).ch[cur] || { base: old ? old.updated : null, isNew: !old };
     const { _d, ...m } = merged(lang).find(c => c.id === cur);
-    Object.assign(m, { vol: Number($('e-vol').value), num: Math.max(1, parseInt($('e-num').value, 10) || 1), title: $('e-title').value.trim(), hex: $('e-hex').value.trim(), desc: $('e-desc').value.trim(), status: $('e-status').value, words: words($('body').value) });
-    if (lang === 'zh') m.cast = [...$('e-cast').querySelectorAll('input:checked')].map(i => i.value);
+    Object.assign(m, { vol: Number($('e-vol').value), num: Math.max(0, isNaN(parseInt($('e-num').value, 10)) ? 1 : parseInt($('e-num').value, 10)), title: $('e-title').value.trim(), hex: $('e-hex').value.trim(), desc: $('e-desc').value.trim(), status: $('e-status').value, words: words($('body').value) });
+    if (lang !== 'en') m.cast = [...$('e-cast').querySelectorAll('input:checked')].map(i => i.value);
     if (!$('e-rift').disabled) { const r = Number($('e-rift').value); if (r) m.rift = r; else delete m.rift; }
     const rv = {}; $('rv').querySelectorAll('textarea').forEach(x => { rv[x.dataset.c] = x.value.trim(); });
     if (Object.keys(rv).length) m.reveal = rv; else delete m.reveal;
+    const g = gather(d); if (g.length) m.gift = g; else delete m.gift;
     d.meta = m; d.body = $('body').value; d.del = false; D(lang).ch[cur] = d;
     if (keep()) $('saved').textContent = '草稿已存在這台裝置';
     list(); buttons();
@@ -110,20 +112,20 @@
 
   /* 裂隙與伏筆 */
   function row(id, text) {
-    const x = SR_CHARS.find(k => k.id === id); if (!x) return;
+    const x = SR_LOCKS.find(k => k.id === id); if (!x) return;
     const w = document.createElement('div'), b = document.createElement('b'), del = document.createElement('button'), ta = document.createElement('textarea');
     b.textContent = x.name + '｜' + x.lock; del.type = 'button'; del.textContent = '移除'; ta.rows = 2; ta.dataset.c = id; ta.value = text; ta.placeholder = '寫下讀者解封後會看到的答案'; ta.setAttribute('aria-label', b.textContent);
     ta.addEventListener('input', edit); del.onclick = () => { w.remove(); pick(); edit(); }; w.append(b, del, ta); $('rv').append(w);
   }
   function pick() {
     const used = [...$('rv').querySelectorAll('textarea')].map(x => x.dataset.c);
-    $('rv-add').replaceChildren(new Option('＋ 加入一個伏筆', ''), ...SR_CHARS.filter(x => x.lock && !used.includes(x.id)).map(x => new Option(x.name + '｜' + x.lock, x.id)));
+    $('rv-add').replaceChildren(new Option('＋ 加入一個伏筆', ''), ...SR_LOCKS.filter(x => !used.includes(x.id)).map(x => new Option(x.name + '｜' + x.lock, x.id)));
   }
   $('rv-add').onchange = () => { const id = $('rv-add').value; if (id) { row(id, ''); pick(); edit(); $('rv').lastElementChild.querySelector('textarea').focus(); } };
   $('e-rift').addEventListener('change', edit);
   async function extra(c, t) {
     $('rv').replaceChildren(); Object.entries(c.reveal || {}).forEach(([k, v]) => row(k, v)); pick();
-    const o = lang === 'zh' ? 'en' : 'zh', s = $('e-rift'); s.disabled = true; s.replaceChildren(new Option('讀取中……', '')); $('rift-back').hidden = true;
+    const o = lang === 'zh' ? 'en' : 'zh', s = $('e-rift'); s.disabled = true; $('rift-f').hidden = lang === 'li'; s.replaceChildren(new Option('讀取中……', '')); $('rift-back').hidden = true; if (lang === 'li') return;
     try { if (!idx[o]) await load(o); } catch (e) { s.replaceChildren(new Option('讀不到另一個世界的章節', '')); return; }
     if (t !== opening) return;
     const cs = merged(o), back = cs.find(k => k.rift === c.id);
@@ -131,6 +133,28 @@
     const now = merged(lang).find(k => k.id === c.id); s.value = (now && now.rift) || ''; s.disabled = false;
     if (back) { $('rift-back').textContent = '另一個世界的「' + back.title + '」已經連到這一章，這裡不必再設定。'; $('rift-back').hidden = false; }
   }
+  /* 讀完解鎖的圖片或影片。圖片先縮小存在草稿裡，發布時和章節一起上傳 */
+  function gift(g, data) {
+    const v = !g.src.startsWith('images/'), w = document.createElement('div'), im = document.createElement(v ? 'b' : 'img'), u = document.createElement('div'), cap = document.createElement('input'), del = document.createElement('button');
+    w.dataset.src = g.src; if (data) w._data = data;
+    if (v) { im.textContent = '影片'; const s = document.createElement('input'); s.className = 'src'; s.value = g.src; s.placeholder = '貼上 YouTube 網址'; s.setAttribute('aria-label', 'YouTube 網址'); s.addEventListener('input', () => { w.dataset.src = s.value.trim(); edit(); }); u.append(s); } else { im.src = data || g.src; im.alt = ''; }
+    cap.className = 'cap'; cap.value = g.cap || ''; cap.placeholder = '說明文字（可不填）'; cap.setAttribute('aria-label', '說明文字'); cap.addEventListener('input', edit); u.className = 'u'; u.append(cap);
+    del.type = 'button'; del.textContent = '移除'; del.onclick = () => { w.remove(); edit(); }; w.append(im, u, del); $('gf').append(w); return w;
+  }
+  function gather(d) {
+    const f = {}, o = [...$('gf').children].map(w => { if (w._data) f[w.dataset.src] = w._data; return { src: w.dataset.src, cap: w.querySelector('.cap').value.trim() }; });
+    if (Object.keys(f).length) d.files = f; else delete d.files; return o;
+  }
+  const shrink = f => new Promise((ok, no) => { const rd = new FileReader(); rd.onerror = no; rd.onload = () => { const m = new Image(); m.onerror = no; m.onload = () => { const k = Math.min(1, 1600 / Math.max(m.naturalWidth, m.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(m.naturalWidth * k); c.height = Math.round(m.naturalHeight * k); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(m, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .84)); }; m.src = rd.result; }; rd.readAsDataURL(f); });
+  $('gf-yt').onclick = () => { gift({ src: '' }).querySelector('.src').focus(); edit(); };
+  $('gf-img').onclick = () => $('gf-file').click();
+  $('gf-file').onchange = async e => {
+    const f = e.target.files[0], at = cur, l = lang; e.target.value = ''; if (!f) return; $('gf-msg').textContent = '圖片處理中……';
+    try {
+      const data = await shrink(f);
+      if (cur !== at || lang !== l) return; $('gf-msg').textContent = ''; const w = gift({ src: 'images/unlock/' + l + '-' + Date.now().toString(36) + '.jpg' }, data); edit(); w.querySelector('.cap').focus();
+    } catch (x) { $('gf-msg').textContent = '這張圖讀不到，請換 JPG 或 PNG。'; }
+  };
   $('e-cast').append(...SR_CHARS.map(x => { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.value = x.id; l.append(i, x.name); return l; }));
   $('e-cast').addEventListener('change', edit);
 
@@ -156,7 +180,7 @@
     const d = $('d-ask'); d.returnValue = ''; d.showModal();
     return new Promise(r => d.addEventListener('close', () => r(d.returnValue === 'yes' ? (input ? $('a-i').value.trim() : true) : null), { once: true }));
   }
-  $('vol').onclick = async () => { const t = await ask('新增一卷', '新卷會排在最後，之後新增的章節預設放進這一卷。', true); if (t) { D(lang).vol.push({ id: Math.max(...vols(lang).map(v => v.id)) + 1, title: t }); keep(); cur == null ? list() : open(cur); } };
+  $('vol').onclick = async () => { const t = await (lang === 'li' ? ask('新增一本小說', '輸入書名。它會有自己的封面和目錄，之後新增的章節預設放進這一本。', true) : ask('新增一卷', '新卷會排在最後，之後新增的章節預設放進這一卷。', true)); if (t) { D(lang).vol.push({ id: Math.max(...vols(lang).map(v => v.id)) + 1, title: t }); keep(); cur == null ? list() : open(cur); } };
   $('undo').onclick = async () => { const isNew = D(lang).ch[cur].isNew; if (await ask('放棄修改？', isNew ? '這一章尚未發布，放棄後內文無法找回。' : '會回到網站上目前的版本。', false, '放棄修改')) { delete D(lang).ch[cur]; keep(); isNew ? close() : open(cur); } };
   $('del').onclick = async () => {
     const d = D(lang).ch[cur];
@@ -174,7 +198,7 @@
     b.disabled = false;
   };
   document.querySelectorAll('[data-lang]').forEach(b => b.onclick = async () => {
-    lang = b.dataset.lang; document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    lang = b.dataset.lang; $('vol').textContent = lang === 'li' ? '新增一本' : '新增一卷'; $('seesite').href = lang === 'li' ? 'haven.html' : 'chapters.html'; if (window.SRG) SRG.hide(); if (window.SRZ) SRZ.hide(); document.querySelectorAll('[data-lang]').forEach(x => x.setAttribute('aria-pressed', x === b));
     try { if (!idx[lang]) await load(lang); close(); } catch (e) { fail(e); }
   });
   const fail = e => { $('list').textContent = ''; $('empty').hidden = false; $('ed').hidden = true; $('empty').textContent = '章節清單讀取失敗：' + e.message; };
@@ -203,20 +227,21 @@
   const say = (t, c) => { $('msg').textContent = t; $('msg').className = c || ''; };
   $('pub').onclick = () => {
     if (!connected()) return $('set').onclick();
-    $('p-list').replaceChildren(...['zh', 'en'].flatMap(l => Object.values(D(l).ch).map(d => {
+    $('p-list').replaceChildren(...LS.flatMap(l => Object.values(D(l).ch).map(d => {
       const w = document.createElement('label'); w.className = 'chk'; const i = document.createElement('input'); i.type = 'checkbox'; i.checked = true; i.dataset.k = l + ':' + d.meta.id;
       const e = document.createElement('em'); e.textContent = NAME[l] + '・' + (d.del ? '刪除' : d.isNew ? '新章' : '修改') + (d.del ? '' : d.meta.status === 'published' ? '・開卷' : '・預告');
-      w.append(i, (l === 'zh' ? '第 ' + d.meta.num + ' 章　' : 'CH ' + d.meta.num + '　') + (d.meta.title || '（未命名）'), e); return w;
+      w.append(i, (l !== 'en' ? '第 ' + d.meta.num + ' 章　' : 'CH ' + d.meta.num + '　') + (d.meta.title || '（未命名）'), e); return w;
     })));
     say(''); $('p-ok').disabled = false; $('d-pub').showModal();
   };
   async function commit(picked, force) {
     const at = await snapshot(), tree = [], done = [], rev = Date.now(), next = {};
-    for (const l of ['zh', 'en']) {
+    for (const l of LS) {
       const ds = picked.filter(p => p.l === l); if (!ds.length) continue;
       const j = await readAt(l, at.sha), clash = ds.filter(p => !p.d.isNew && (j.chapters.find(c => c.id === p.id) || {}).updated !== p.d.base);
       if (clash.length && !force) { const e = new Error('clash'); e.clash = clash.map(p => p.d.meta.title); throw e; }
       D(l).vol.forEach(v => { if (!j.volumes.some(x => x.id === v.id)) j.volumes.push(v); });
+      for (const { d } of ds) if (!d.del && d.files) for (const [path, u] of Object.entries(d.files)) { const b = await gh('/git/blobs', { method: 'POST', body: { content: u.split(',')[1], encoding: 'base64' } }); tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); }
       ds.forEach(({ id, d }) => {
         let nid = id;
         if (d.isNew && j.chapters.some(c => c.id === id)) nid = Math.max(...j.chapters.map(c => c.id), ...ds.map(x => x.id)) + 1;
@@ -242,6 +267,10 @@
     const same = picked.find(p => !p.d.del && merged(p.l).some(c => c.id !== p.id && !(c._d && c._d.del) && c.vol === p.d.meta.vol && c.num === p.d.meta.num));
     const blank = picked.find(p => !p.d.del && Object.values(p.d.meta.reveal || {}).some(v => !v));
     if (blank) return say('「' + blank.d.meta.title + '」有伏筆還沒寫答案，請填寫或移除。', 'bad');
+    const early = picked.find(p => !p.d.del && p.d.meta.status !== 'published' && (p.d.meta.gift || []).length);
+    if (early) return say('「' + early.d.meta.title + '」還是預告，解鎖的圖片或影片會提前曝光。請改成正式開卷，或先移除。', 'bad');
+    const link = picked.find(p => !p.d.del && (p.d.meta.gift || []).length !== SR.gifts(p.d.meta).length);
+    if (link) return say('「' + link.d.meta.title + '」的影片網址不對，請貼 YouTube 的影片網址。', 'bad');
     if (same) return say('同一卷裡有兩個第 ' + same.d.meta.num + ' 章，請先改章號。', 'bad');
     $('p-ok').disabled = true; say('上傳中……');
     const frozen = picked.map(p => ({ ...p, d: JSON.parse(JSON.stringify(p.d)) }));
@@ -267,6 +296,7 @@
     say('已上傳成功，網站更新比平常久，稍後重新整理即可看到。', 'ok');
   };
 
+  window.SRA = { shrink, gh, snapshot, connected, ask, branch: () => conn.branch, setup: () => $('set').onclick() };
   window.addEventListener('beforeunload', () => { if (cur != null) keep(); });
   load('zh').then(close).catch(e => { if (conn.token) { const m = e.message; conn = {}; SR.loadIndex('zh').then(j => { idx.zh = j; close(); $('conn').textContent = m; }).catch(fail); } else fail(e); });
 })();

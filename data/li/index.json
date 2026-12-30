@@ -1,0 +1,159 @@
+{
+ "rev": 1,
+ "volumes": [
+  {
+   "id": 1,
+   "title": "古藝軒",
+   "desc": "我本來只是想找件東西，結果先看見了一段根本不該存在的歷史。"
+  },
+  {
+   "id": 2,
+   "title": "避風港",
+   "desc": "一個設計珠寶的人，和一個守著古董的人。我讀到了，就寫下來。"
+  }
+ ],
+ "chapters": [
+  {
+   "id": 9,
+   "vol": 1,
+   "num": 1,
+   "title": "古藝軒",
+   "hex": "單篇",
+   "desc": "",
+   "status": "published",
+   "words": 2675,
+   "updated": "2026-12-29",
+   "cast": [
+    "liyiran",
+    "zhangwanzhen",
+    "luheng",
+    "endless"
+   ]
+  },
+  {
+   "id": 1,
+   "vol": 2,
+   "num": 0,
+   "title": "序章・讀靈",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 423,
+   "updated": "2026-12-29",
+   "cast": [
+    "liyiran",
+    "xingyue"
+   ]
+  },
+  {
+   "id": 2,
+   "vol": 2,
+   "num": 1,
+   "title": "四正桃花撞上四墓庫",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 977,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen"
+   ]
+  },
+  {
+   "id": 3,
+   "vol": 2,
+   "num": 2,
+   "title": "剝落的孔雀羽與破門而入的巨影",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 1494,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen"
+   ]
+  },
+  {
+   "id": 4,
+   "vol": 2,
+   "num": 3,
+   "title": "古藝軒的日常與《避風港》的誕生",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 1009,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen"
+   ],
+   "reveal": {
+    "luheng-haven": "他設計珠寶，而她，成為他的避風港。"
+   }
+  },
+  {
+   "id": 5,
+   "vol": 2,
+   "num": 4,
+   "title": "以退為進的剜心之計",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 1061,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen"
+   ]
+  },
+  {
+   "id": 6,
+   "vol": 2,
+   "num": 5,
+   "title": "遺產展的暴動與五年修羅路",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 1312,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen"
+   ]
+  },
+  {
+   "id": 7,
+   "vol": 2,
+   "num": 6,
+   "title": "萬人演唱會與靈魂祝福",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 644,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen"
+   ]
+  },
+  {
+   "id": 8,
+   "vol": 2,
+   "num": 7,
+   "title": "尾聲・海風裡的重逢與硃砂渡口",
+   "hex": "",
+   "desc": "",
+   "status": "published",
+   "words": 1018,
+   "updated": "2026-12-29",
+   "cast": [
+    "luheng",
+    "zhangwanzhen",
+    "liyiran",
+    "xingyue"
+   ]
+  }
+ ]
+}

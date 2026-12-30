@@ -1,14 +1,15 @@
 /* 閱讀頁（中英共用）：<body data-lang="zh|en"> */
 (function () {
-  const lang = document.body.dataset.lang, zh = lang === 'zh', $ = id => document.getElementById(id);
-  const page = zh ? 'novel.html' : 'novel_en.html', sel = $('chapter-select');
+  const lang = document.body.dataset.lang, zh = lang !== 'en', li = lang === 'li', $ = id => document.getElementById(id);
+  const page = li ? 'haven_read.html' : zh ? 'novel.html' : 'novel_en.html', LAST = 'soulReaderLastChap' + (li ? 'Li' : zh ? 'Zh' : 'En'), sel = $('chapter-select');
   let book, token = 0;
 
-  const label = c => zh ? `第 ${SR.pad(c.num)} 章｜${c.title}` : `CH_${SR.pad(c.num)} // ${c.title}`;
+  const label = c => zh && SR.solo(c) ? c.title : zh ? `第 ${SR.pad(c.num)} 章｜${c.title}` : `CH_${SR.pad(c.num)} // ${c.title}`;
   const want = () => book.chapters.find(c => c.id === parseInt(new URLSearchParams(location.search).get('chap') || (location.hash.match(/^#chap-(\d+)/) || [])[1], 10)) || book.chapters[0];
 
   function meta(c) {
     if (!zh) return `SECTOR_${SR.pad(c.num)} // ADDR: ${c.hex || '----'} // STATUS: ${c.status === 'published' ? 'ACCESSIBLE' : c.tag || 'LOCKED'}`;
+    if (li) return '《' + (book.volumes.find(v => v.id === c.vol) || {}).title + '》' + (SR.solo(c) ? '' : ' ｜ ' + SR.pad(c.num));
     const h = (c.hex || '').split(' · ')[0];
     return [SR.volName(book.volumes.find(v => v.id === c.vol)), (h ? h + ' · ' : '') + SR.pad(c.num)].filter(Boolean).join(' ｜ ');
   }
@@ -18,13 +19,15 @@
     el.classList.toggle('disabled', !c);
   }
   async function show(c, scroll) {
-    const t = ++token, i = book.chapters.indexOf(c), box = $('novel-content');
+    const t = ++token, cs = li ? book.chapters.filter(x => x.vol === c.vol) : book.chapters, i = cs.indexOf(c), box = $('novel-content');
     document.title = zh ? `${c.title}｜讀靈師 SOUL READER` : `${c.title} // SOUL READER`;
     $('chap-meta').textContent = meta(c);
     $('chap-title').textContent = c.title;
     sel.value = c.id;
-    btn($('prev-btn'), book.chapters[i - 1], x => zh ? '← 上一章：' + x.title : '< PREV: CH_' + SR.pad(x.num), zh ? '已是第一章' : 'START_OF_ARCHIVE');
-    btn($('next-btn'), book.chapters[i + 1], x => zh ? '下一章：' + x.title + ' →' : 'NEXT: CH_' + SR.pad(x.num) + ' >', zh ? '待續 · 敬請期待' : 'END_OF_BUFFER');
+    btn($('prev-btn'), cs[i - 1], x => zh ? '← 上一章：' + x.title : '< PREV: CH_' + SR.pad(x.num), zh ? li ? '這是第一篇' : '已是第一章' : 'START_OF_ARCHIVE');
+    const vs = book.volumes, more = li && !cs[i + 1] && book.chapters.find(x => x.vol === (vs[vs.findIndex(v => v.id === c.vol) + 1] || {}).id);
+    if (more) btn($('next-btn'), more, x => '下一本：《' + vs.find(v => v.id === x.vol).title + '》 →');
+    else btn($('next-btn'), cs[i + 1], x => zh ? '下一章：' + x.title + ' →' : 'NEXT: CH_' + SR.pad(x.num) + ' >', zh ? (li && /^尾聲/.test(c.title) ? '全文完' : '待續 · 敬請期待') : 'END_OF_BUFFER');
     box.innerHTML = zh ? '<p>卷軸展開中……</p>' : '<p>Decoding...</p>';
     let html;
     try { html = SR.render(await SR.loadText(lang, c)); }
@@ -34,14 +37,14 @@
       ? '<div class="nv-sealed"><b>此卷尚未開啟</b><span>以上為預告片段，全文敬請期待。</span></div>'
       : '<div class="nv-sealed"><b>SECTOR SEALED</b><span>Preview only. The full record has not been decoded yet.</span></div>';
     box.innerHTML = html; after(c); extras(c); rift(c); finish(c);
-    SR.store.set(zh ? 'soulReaderLastChapZh' : 'soulReaderLastChapEn', c.id);
+    SR.store.set(LAST, c.id);
     if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     progress();
   }
   /* 時空裂隙：任一邊在寫作台設定對應章節，兩邊都會出現 */
   const other = zh ? 'en' : 'zh'; let far = null;
   async function rift(c) {
-    const box = $('rift'), t = token; box.hidden = true; box.classList.remove('open');
+    const box = $('rift'), t = token; box.hidden = true; box.classList.remove('open'); if (li) return;
     far = far || SR.loadIndex(other).catch(() => null); const j = await far; if (!j || t !== token) return;
     const x = j.chapters.find(k => k.id === c.rift) || j.chapters.find(k => k.rift === c.id); if (!x) return;
     const name = zh ? 'CH_' + SR.pad(x.num) + ' // ' + x.title : '第 ' + SR.pad(x.num) + ' 章｜' + x.title;
@@ -56,9 +59,11 @@
       if (!es.some(e => e.isIntersecting)) return;
       io.disconnect(); $('rift').classList.add('open');
       if (c.status !== 'published') return;
-      const fresh = SR.read.add(lang, c.id), r = Object.entries(c.reveal || {}).filter(([k]) => (window.SR_CHARS || []).some(x => x.id === k));
-      if (!r.length) return;
-      box.innerHTML = `<h2>${zh ? (fresh ? '伏筆解封' : '本章解封的伏筆') : 'Unsealed'}</h2>` + r.map(([k, v]) => { const x = SR_CHARS.find(y => y.id === k); return `<p><b>${SR.esc(x.name)}｜${SR.esc(x.lock)}</b>${SR.esc(v)}</p>`; }).join('') + `<a href="characters.html">${zh ? '到人物圖鑑查看' : 'Open the character archive'} →</a>`;
+      const fresh = SR.read.add(lang, c.id), r = Object.entries(c.reveal || {}).filter(([k]) => (window.SR_LOCKS || []).some(x => x.id === k));
+      const gs = SR.gifts(c); if (!r.length && !gs.length) return;
+      box.innerHTML = '';
+      if (r.length) box.innerHTML = `<h2>${zh ? (fresh ? '伏筆解封' : '本章解封的伏筆') : 'Unsealed'}</h2>` + r.map(([k, v]) => { const x = SR_LOCKS.find(y => y.id === k); return `<p><b>${SR.esc(x.name)}｜${SR.esc(x.lock)}</b>${SR.esc(v)}</p>${x.form ? `<img src="${SR.esc(x.form.img)}" alt="${SR.esc(x.form.alt)}" style="display:block;width:min(100%,320px);height:auto;margin:18px auto" onerror="this.remove()">` : ''}`; }).join('') + `<a href="characters.html">${zh ? '到人物圖鑑查看' : 'Open the character archive'} →</a>`;
+      if (gs.length) box.innerHTML += `<h2>${zh ? (gs.every(g => SR.yt(g.src)) ? '解鎖影片' : '解鎖畫面') : 'Unlocked'}</h2>` + gs.map(SR.gift).join('');
       box.hidden = false;
     }, { rootMargin: '0px 0px -12% 0px' });
     requestAnimationFrame(() => requestAnimationFrame(() => io.observe($('end-mark'))));
@@ -107,7 +112,7 @@
     j.volumes.forEach(v => {
       const cs = j.chapters.filter(c => c.vol === v.id); if (!cs.length) return;
       const g = document.createElement('optgroup');
-      g.label = zh ? SR.volName(v) : 'VOLUME ' + SR.pad(v.id) + ' // ' + v.title;
+      g.label = li ? '《' + v.title + '》' : zh ? SR.volName(v) : 'VOLUME ' + SR.pad(v.id) + ' // ' + v.title;
       cs.forEach(c => { const o = new Option(label(c), c.id); g.appendChild(o); });
       sel.appendChild(g);
     });

@@ -413,7 +413,7 @@
 @media(max-width:1180px){#mobile-menu-btn{display:block;position:relative;z-index:30}#nav-menu{position:fixed;inset:0 0 0 auto;width:min(300px,82vw);flex-direction:column;justify-content:center;gap:6px;padding:30px;background:#0d0d12;visibility:hidden;transform:translateX(100%);transition:.3s}#nav-menu.active{visibility:visible;transform:none}#nav-menu a{padding:10px}}
 @media(max-width:760px){.feeds{grid-template-columns:1fr}}
 .kind{float:right;letter-spacing:.06em;font-size:13px;color:#cfc8cf;border:1px solid #5a5560;padding:1px 10px}.kind.real{color:#14110a;background:#d9bd87;border-color:#d9bd87}.legend{margin:0 0 26px;color:#cfc8cf}</style>
-<link rel="canonical" href="https://dulingshi.com/studio.html"><meta property="og:url" content="https://dulingshi.com/studio.html">
+<link rel="stylesheet" href="css/gates.css"><link rel="canonical" href="https://dulingshi.com/studio.html"><meta property="og:url" content="https://dulingshi.com/studio.html">
 </head>
 
 <body>
@@ -465,7 +465,7 @@
   </header>
 
 
-  <main>
+  <main><div class="gx" data-gate="studio" style="padding-bottom:0"></div>
 
     <section id="world">
 
@@ -802,5 +802,5 @@
 
 <script>(function(){const b=document.getElementById('mobile-menu-btn'),n=document.getElementById('nav-menu');b.onclick=()=>{b.textContent=n.classList.toggle('active')?'✕':'☰'}})()</script>
 <script src="js/feeds.js"></script>
-</body>
+<script src="js/characters.js"></script><script src="js/gates.js"></script></body>
 </html>

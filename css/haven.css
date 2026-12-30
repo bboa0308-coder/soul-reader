@@ -1,0 +1,16 @@
+/* 黎一然的小說：封面是一張直書稿紙 */
+.hv{width:min(1080px,100% - 40px);margin:0 auto;padding:130px 0 90px;font-family:'Noto Serif TC','PingFang TC','Microsoft JhengHei',serif;color:#ece4d4;line-height:1.9}
+.bk{scroll-margin-top:100px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:start;margin-bottom:96px}
+.ms{--c:clamp(40px,5vw,54px);--l:#b98a76;position:relative;background:#f3ecdb;padding:26px 22px;display:flex;flex-direction:row-reverse;gap:9px;box-shadow:0 24px 60px rgba(0,0,0,.6);transform:rotate(-1.2deg)}
+.ms ol{list-style:none;margin:0;padding:0;border:1px solid var(--l);border-bottom:0}.ms li{width:var(--c);height:var(--c);border-bottom:1px solid var(--l);display:grid;place-items:center;color:#2b2119;font-size:calc(var(--c)*.68);line-height:1}
+.ms ol.t li{font-weight:600}.ms ol.a li{font-size:calc(var(--c)*.46);color:#5b4636}
+.bk h1,.bk h2.n{margin:0 0 4px;font-size:clamp(2rem,4.4vw,3rem);font-weight:600;letter-spacing:.14em;color:#f4ead6}
+.bk .by{margin:0 0 22px;color:#b9ad99}.bk .ds{margin:0 0 30px;font-size:1.12rem;max-width:30em}
+.bk h3{margin:0 0 4px;font-size:1rem;font-weight:500;letter-spacing:.2em;color:#dcb363}
+.bk .toc-l{list-style:none;margin:0;padding:0;border-top:1px solid rgba(220,179,99,.28)}.toc-l a{display:flex;gap:18px;align-items:baseline;padding:15px 2px;border-bottom:1px solid rgba(220,179,99,.28);color:#ece4d4;text-decoration:none}.toc-l a:hover b{color:#f2d588}.toc-l i{font-style:normal;color:#dcb363}.toc-l b{flex:1;font-weight:500;letter-spacing:.06em;font-size:1.1rem}.toc-l em{font-style:normal;font-size:.85rem;color:#b9ad99}
+.bk .none{margin:0;padding:18px 0;border-block:1px solid rgba(220,179,99,.28);color:#cfc4b0}
+.bk .go{display:inline-block;margin-top:26px;padding:12px 28px;border:1px solid #f2d588;color:#f2d588;text-decoration:none}.bk .go:hover{background:#f2d588;color:#111}
+.hv-end{color:#b9ad99;margin:0}.hv-end a{color:#f2d588}
+@media(max-width:760px){.hv{padding-top:110px}.bk{grid-template-columns:1fr;justify-items:start;gap:40px}.bk>div:last-child{width:100%}.ms{margin:0 auto}}
+.shots{grid-column:1/-1;width:100%}.shots>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:14px;align-items:start}.shut{display:grid;place-content:center;text-align:center;aspect-ratio:16/10;border:1px dashed rgba(220,179,99,.5);color:#cfc4b0;text-decoration:none}.shut b{font-weight:500;color:#f2d588}.shut:hover{border-style:solid}
+.bk .go.zone{margin-left:14px;border-color:#8ea3e0;color:#b9c7ff}.bk .go.zone:hover{background:#b9c7ff;color:#0a1024}@media(max-width:480px){.bk .go.zone{margin-left:0}}

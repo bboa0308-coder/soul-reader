@@ -37,6 +37,7 @@
       return '<p>' + inline(l) + '</p>';
     }).join('');
   }
+  const solo = c => c.hex === '單篇' || /^(序章|楔子|尾聲|番外|後記)/.test(c.title); /* 不算章號的篇章 */
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 無痕模式 */ } }
@@ -47,8 +48,16 @@
     list(l) { try { const a = JSON.parse(store.get(this.key(l))); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
     has(l, id) { return this.list(l).includes(id); },
     add(l, id) { const a = this.list(l); if (a.includes(id)) return false; a.push(id); store.set(this.key(l), JSON.stringify(a)); return true; },
-    clear() { store.set(this.key('zh'), '[]'); store.set(this.key('en'), '[]'); }
+    clear() { store.set(this.key('zh'), '[]'); store.set(this.key('en'), '[]'); store.set(this.key('li'), '[]'); }
   };
   const volName = v => v ? '第' + cnNum(v.id) + '卷 · ' + v.title : '';
-  window.SR = { esc, cnNum, pad, file, sort, loadIndex, loadText, render, store, read, volName };
+  /* 讀完解鎖的圖片或影片：{ src: 'images/….jpg' 或 YouTube 網址, cap } */
+  const yt = u => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/) || [])[1];
+  const pic = u => /^images\/[\w./-]+\.(jpe?g|png|webp)$/i.test(u || '') && !u.includes('..');
+  const gifts = c => (c.gift || []).filter(g => yt(g.src) || pic(g.src));
+  function gift(g) {
+    const v = yt(g.src), cap = g.cap ? '<figcaption>' + esc(g.cap) + '</figcaption>' : '';
+    return '<figure class="gift">' + (v ? '<iframe src="https://www.youtube-nocookie.com/embed/' + v + '?rel=0&playsinline=1" title="' + esc(g.cap || '解鎖的影片') + '" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' : '<a href="' + esc(g.src) + '" target="_blank"><img src="' + esc(g.src) + '" alt="' + esc(g.cap || '解鎖的圖片') + '"></a>') + cap + '</figure>';
+  }
+  window.SR = { solo, yt, gifts, gift, esc, cnNum, pad, file, sort, loadIndex, loadText, render, store, read, volName };
 })();

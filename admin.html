@@ -36,6 +36,8 @@ dialog{width:min(620px,94vw);background:var(--panel);color:var(--ink);border:1px
 #msg{min-height:1.7em;white-space:pre-line}#msg.bad{color:var(--bad)}#msg.ok{color:var(--ok)}
 fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0 0;padding:6px 14px 10px}legend{font-size:.9rem;color:var(--mute);padding:0 6px}#e-cast{display:flex;flex-wrap:wrap;gap:4px 18px}#e-cast label{display:flex;gap:7px;align-items:center;color:var(--ink);font-size:1rem;min-height:36px}#e-cast input{width:18px;min-height:18px;margin:0}
 #rv>div{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:8px 0 14px}#rv b{font-weight:500;align-self:center}#rv textarea{grid-column:1/-1}
+#gf>div{display:grid;grid-template-columns:120px 1fr auto;gap:10px 14px;align-items:center;margin:10px 0 14px}#gf img{width:120px;max-height:120px;object-fit:cover}#gf .u{display:grid;gap:8px}
+.gi{border:1px solid var(--line);border-radius:6px;padding:14px;margin:14px 0}.gi .bar{margin:10px 0 0}.gi .bar button{min-height:38px;padding:4px 14px}.gi textarea{line-height:1.8}
 .empty{padding:14vh 0;text-align:center;color:var(--mute)}
 @media(max-width:1000px){.two{grid-template-columns:1fr}#pv{max-height:none}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line)}#list{max-height:34vh;overflow:auto}.f>*{grid-column:1/-1}.f .h{grid-column:span 6}}
@@ -44,9 +46,9 @@ fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0 0;padding:
 <body>
 <div class="top">
   <h1>讀靈寫作台</h1>
-  <div class="tabs" role="group" aria-label="世界"><button data-lang="zh" aria-pressed="true">黎一然讀靈世界</button><button data-lang="en" aria-pressed="false">JCT 數碼世界</button></div>
+  <div class="tabs" role="group" aria-label="世界"><button data-lang="zh" aria-pressed="true">黎一然讀靈世界</button><button data-lang="en" aria-pressed="false">JCT 數碼世界</button><button data-lang="li" aria-pressed="false">黎一然的小說</button><button id="t-zone" aria-pressed="false">避風港專區</button><button id="t-gates" aria-pressed="false">九門欄位</button></div>
   <span id="conn" class="no">尚未連線</span><span class="sp"></span>
-  <a href="chapters.html">看網站</a><button id="set">連線設定</button><button id="pub" class="go" disabled>發布變更</button>
+  <a id="seesite" href="chapters.html">看網站</a><button id="set">連線設定</button><button id="pub" class="go" disabled>發布變更</button>
 </div>
 <div class="grid">
   <div class="side">
@@ -59,21 +61,37 @@ fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0 0;padding:
     <div id="ed" hidden>
       <div class="f">
         <label class="c3 h">卷<select id="e-vol"></select></label>
-        <label class="c2 h">第幾章<input id="e-num" type="number" min="1" inputmode="numeric"></label>
+        <label class="c2 h">第幾章<input id="e-num" type="number" min="0" inputmode="numeric"></label>
         <label class="c4">章名<input id="e-title" maxlength="60"></label>
         <label class="c3"><span id="l-hex">卦象／副標</span><input id="e-hex" maxlength="60" list="hexes"></label>
         <label class="c5" style="grid-column:span 9">章節簡介（顯示在羅盤旁）<textarea id="e-desc" rows="2"></textarea></label>
         <label class="c3">狀態<select id="e-status"><option value="published">正式開卷（全文）</option><option value="teaser">預告片段</option></select></label>
       </div>
       <fieldset id="cast-f"><legend>登場人物（會顯示在章末，並出現在人物圖鑑的登場章節）</legend><div id="e-cast"></div></fieldset>
-      <div class="f" style="margin-top:14px"><label class="c12"><span>時空裂隙：這一章對應另一個世界的哪一章（章末會出現入口，兩邊只要設定一邊）</span><select id="e-rift"></select></label></div>
+      <div class="f" id="rift-f" style="margin-top:14px"><label class="c12"><span>時空裂隙：這一章對應另一個世界的哪一章（章末會出現入口，兩邊只要設定一邊）</span><select id="e-rift"></select></label></div>
       <p class="note" id="rift-back" hidden></p>
       <fieldset><legend>本章解開的伏筆（讀者讀完這章，人物圖鑑才會顯示答案）</legend><div id="rv"></div><select id="rv-add" aria-label="加入要解開的伏筆"></select></fieldset>
+      <fieldset><legend>讀完這章解鎖的圖片或影片</legend><div id="gf"></div><div class="bar" style="margin:8px 0 0"><button type="button" id="gf-img">＋ 放圖片</button><button type="button" id="gf-yt">＋ 放 YouTube 影片</button><span id="gf-msg"></span></div><input type="file" id="gf-file" accept="image/*" hidden></fieldset>
       <p class="note" id="jct-note" hidden>這一章會出現在 JCT 數碼世界。頁面介面是英文，內文用中文或英文寫都可以。</p>
       <div class="bar"><span id="cnt"></span><span id="saved"></span><span class="sp"></span><button id="undo">放棄修改</button><button id="del" class="danger">刪除此章</button></div>
       <div class="two"><textarea id="body" aria-label="小說內文" placeholder="把整章內文貼在這裡，按 Enter 換行就是新的段落。"></textarea><div id="pv" aria-label="預覽"></div></div>
       <p class="note">換行＝新段落　---＝分隔線　## 小標題　&gt; 引文　**粗體**。段落縮排網站會自動處理。</p>
     </div>
+  </div>
+</div>
+<div class="grid" id="zv" hidden style="grid-template-columns:1fr"><div class="main">
+  <h2 style="margin:0 0 6px;font-size:1.3rem">避風港專區</h2><p class="note" style="margin:0">放主題曲 MV、動畫和圖片。影片請先傳到 YouTube，再貼網址。每一項都可以設定讀到哪一章才看得到。</p>
+  <div class="bar"><button id="z-song">＋ 主題曲 MV</button><button id="z-anim">＋ 動畫</button><button id="z-pic">＋ 圖片（可一次選多張）</button><span id="z-saved"></span><span class="sp"></span><button id="z-undo">放棄修改</button><button id="z-pub" class="go">發布專區變更</button></div>
+  <p id="z-msg" style="white-space:pre-line;margin:0"></p><input type="file" id="z-file" accept="image/*" multiple hidden><div id="z-items"></div></div></div>
+<div class="grid" id="gv" hidden>
+  <div class="side"><div id="g-list"></div></div>
+  <div class="main">
+    <h2 id="g-name" style="margin:0 0 4px;font-size:1.4rem;font-weight:600"></h2>
+    <p class="note">填了網址或短文的項目，讀者可以點開。兩個都空白的，會列在頁面下方的「整理中」。</p>
+    <div class="f"><label class="c4">主要按鈕文字<input id="g-ct" maxlength="30"></label><label class="c5" style="grid-column:span 8">主要按鈕網址<input id="g-cu" inputmode="url" placeholder="https://"></label></div>
+    <div id="g-items"></div>
+    <div class="bar"><button id="g-add">＋ 新增項目</button><span id="g-saved"></span><span class="sp"></span><button id="g-undo">放棄修改</button><button id="g-pub" class="go">發布九門變更</button></div>
+    <p id="g-msg" class="note" role="status" style="white-space:pre-line"></p>
   </div>
 </div>
 <datalist id="hexes"><option>乾為天</option><option>坤為地</option><option>坎為水</option><option>離為火</option><option>震為雷</option><option>艮為山</option><option>巽為風</option><option>兌為澤</option><option>水雷屯</option><option>山水蒙</option><option>地天泰</option><option>天地否</option><option>水火既濟</option><option>火水未濟</option></datalist>
@@ -93,5 +111,7 @@ fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0 0;padding:
 <script src="js/reader-data.js"></script>
 <script src="js/characters.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/admin-gates.js"></script>
+<script src="js/admin-zone.js"></script>
 </body>
 </html>

@@ -1,0 +1,482 @@
+{
+ "rev": 1,
+ "gates": [
+  {
+   "id": "studio",
+   "page": "studio.html",
+   "vol": "入境",
+   "zh": "讀靈工作室",
+   "en": "THE STUDIO",
+   "line": "一切因果的起點。",
+   "guide": "",
+   "cta": [
+    "",
+    ""
+   ],
+   "items": [
+    {
+     "name": "人物誌",
+     "note": "認識黎一然與他的夥伴。",
+     "url": "characters.html",
+     "body": ""
+    },
+    {
+     "name": "人物關係圖",
+     "note": "命軌如何交織。",
+     "url": "worldview.html#section-relations",
+     "body": ""
+    },
+    {
+     "name": "世界觀設定",
+     "note": "從太初的「無」與「有」說起。",
+     "url": "worldview.html",
+     "body": ""
+    },
+    {
+     "name": "平行時空",
+     "note": "另一條時間線裡，黎一然有另一個名字。",
+     "url": "paralleluniverse.html",
+     "body": ""
+    },
+    {
+     "name": "黎氏中藥房",
+     "note": "母親失蹤後，黎一然守著的老藥櫃。",
+     "url": "https://lishiherbal.blogspot.com/",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "stories",
+   "page": "stories.html",
+   "vol": "入境",
+   "zh": "靈魂故事",
+   "en": "SOUL STORIES",
+   "line": "每一個靈魂，都有未說完的故事。",
+   "guide": "",
+   "cta": [
+    "開始讀正傳",
+    "chapters.html"
+   ],
+   "items": [
+    {
+     "name": "讀靈師正傳",
+     "note": "從第一章讀起。",
+     "url": "chapters.html",
+     "body": ""
+    },
+    {
+     "name": "黎一然的小說",
+     "note": "〈古藝軒〉與〈避風港〉。他讀到之後，自己寫下來的故事。",
+     "url": "haven.html",
+     "body": ""
+    },
+    {
+     "name": "黎一然讀靈錄",
+     "note": "黎一然親筆記下的讀靈故事。",
+     "url": "https://liyiranarchive.blogspot.com/search/label/%E8%AE%80%E9%9D%88%E6%95%85%E4%BA%8B",
+     "body": ""
+    },
+    {
+     "name": "平行時空篇",
+     "note": "JCT 數碼世界，另一條獨立的故事線。",
+     "url": "chapters_en.html",
+     "body": ""
+    },
+    {
+     "name": "影音劇場",
+     "note": "以影像展開的篇章。",
+     "url": "cinematics.html",
+     "body": ""
+    },
+    {
+     "name": "前世篇",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "人物番外",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "tales",
+   "page": "shan_hai_anomalies.html",
+   "vol": "入境",
+   "zh": "山海異聞",
+   "en": "MYTHIC REALMS",
+   "line": "那些被歲月遺忘的上古傳說。",
+   "guide": "luyunxiao",
+   "cta": [
+    "到紫微道音看山海經影片",
+    "https://www.youtube.com/@ZiweiTaoSound"
+   ],
+   "items": [
+    {
+     "name": "神靈見聞",
+     "note": "收錄於《黎一然讀靈錄》。",
+     "url": "https://liyiranarchive.blogspot.com/p/blog-page_674.html",
+     "body": ""
+    },
+    {
+     "name": "上古神獸",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "上古神祇",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "東方妖異",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "秘境傳說",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "taoist",
+   "page": "taoist.html",
+   "vol": "問道",
+   "zh": "紫微道音",
+   "en": "TAOIST ECHOES",
+   "line": "大道無形，萬物有靈。",
+   "guide": "",
+   "cta": [
+    "前往 YouTube 頻道",
+    "https://www.youtube.com/@ZiweiTaoSound"
+   ],
+   "items": [
+    {
+     "name": "山海經",
+     "note": "從精衛飛過的海，到九尾狐棲身的青丘。",
+     "url": "shan_hai_anomalies.html",
+     "body": ""
+    },
+    {
+     "name": "一分鐘認識神明",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "道教神明故事",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "靈修與修行",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "道家經典",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "民間信仰",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "道教音樂",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "不存在的道教神殿",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "lotus",
+   "page": "lotus.html",
+   "vol": "問道",
+   "zh": "紫微蓮音",
+   "en": "LOTUS ECHOES",
+   "line": "一首渡一劫，一念一蓮開。",
+   "guide": "",
+   "cta": [
+    "前往 YouTube 頻道",
+    "https://www.youtube.com/@ziweilotusmusic"
+   ],
+   "items": [
+    {
+     "name": "佛菩薩故事",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "佛經智慧",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "佛教典故",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "佛菩薩心咒",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "靜心佛樂",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "十二生肖守護佛",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "yi",
+   "page": "yi.html",
+   "vol": "問道",
+   "zh": "藏然說易",
+   "en": "THE BOOK OF CHANGES",
+   "line": "觀天地之變，解人間之惑。",
+   "guide": "liyiran",
+   "cta": [
+    "前往 YouTube 頻道",
+    "https://www.youtube.com/@ichingwealthymelodies"
+   ],
+   "items": [
+    {
+     "name": "易經六十四卦",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "易經四千零九十六卦變",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "八字命理",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "紫微斗數",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "塔羅占卜",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "陰陽五行",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "命理小學堂",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "atelier",
+   "page": "atelier.html",
+   "vol": "入世",
+   "zh": "玄衣集",
+   "en": "THE ATELIER",
+   "line": "以衣載道，以美入世。",
+   "guide": "xingyue",
+   "cta": [
+    "進入玄衣集",
+    "https://xuanyi-studio.blogspot.com/"
+   ],
+   "items": [
+    {
+     "name": "玄衣集品牌故事",
+     "note": "小說裡，它由黎一然與杏月共同創辦。走進人間，它是籌備中的真實品牌，目前尚未開賣。",
+     "url": "https://xuanyi-studio.blogspot.com/",
+     "body": ""
+    },
+    {
+     "name": "杏月穿搭美妝誌",
+     "note": "杏月的穿搭、妝容與日常審美。",
+     "url": "https://xingyueedit.blogspot.com/",
+     "body": ""
+    },
+    {
+     "name": "東方服飾",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "原創包款",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "五行飾品",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "卦象文創",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "限量典藏",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "service",
+   "page": "service.html",
+   "vol": "入世",
+   "zh": "讀靈服務",
+   "en": "SOUL READINGS",
+   "line": "有些答案，藏在自己的靈魂深處。",
+   "guide": "",
+   "cta": [
+    "認識藏然塔羅命理工作室",
+    "zangran_website/zangran.html"
+   ],
+   "items": [
+    {
+     "name": "塔羅占卜",
+     "note": "",
+     "url": "zangran_website/zangran.html",
+     "body": ""
+    },
+    {
+     "name": "八字命理",
+     "note": "",
+     "url": "zangran_website/zangran.html",
+     "body": ""
+    },
+    {
+     "name": "易經問事",
+     "note": "",
+     "url": "zangran_website/zangran.html",
+     "body": ""
+    },
+    {
+     "name": "LINE 預約",
+     "note": "加入藏然塔羅命理工作室好友 @095pndsj。",
+     "url": "https://line.me/R/ti/p/@095pndsj",
+     "body": ""
+    },
+    {
+     "name": "服務與收費",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "預約須知",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  },
+  {
+   "id": "locations",
+   "page": "locations.html",
+   "vol": "入世",
+   "zh": "人間據點",
+   "en": "OUR LOCATIONS",
+   "line": "從故事走入現實。",
+   "guide": "",
+   "cta": [
+    "用 LINE 詢問",
+    "https://line.me/R/ti/p/@095pndsj"
+   ],
+   "items": [
+    {
+     "name": "藏然塔羅命理工作室",
+     "note": "現實中的塔羅與命理諮詢。來訪前請先用 LINE 聯繫。",
+     "url": "zangran_website/zangran.html",
+     "body": ""
+    },
+    {
+     "name": "玄衣集實體工作室",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "藝術手作空間",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "課程與活動",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "營業時間",
+     "note": "",
+     "url": "",
+     "body": ""
+    },
+    {
+     "name": "交通位置",
+     "note": "",
+     "url": "",
+     "body": ""
+    }
+   ]
+  }
+ ]
+}
