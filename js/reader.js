@@ -116,6 +116,7 @@
       cs.forEach(c => { const o = new Option(label(c), c.id); g.appendChild(o); });
       sel.appendChild(g);
     });
+    if (li && !book.chapters.length) return location.replace('haven.html');
     if (!j.chapters.length) { $('novel-content').textContent = zh ? '尚無章節' : 'No records yet.'; return; }
     show(want());
   }).catch(() => { $('novel-content').textContent = zh ? '章節資料讀取失敗，請重新整理。' : 'Failed to load the archive. Please reload.'; });
