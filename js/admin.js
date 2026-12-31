@@ -166,7 +166,17 @@
   }
   $('new').onclick = () => { open(add()).then(() => $('e-title').focus()); };
   $('imp').onclick = () => $('file').click();
+  /* 匯入整本草稿（備份檔）：全部放進這台裝置，不會發布 */
+  async function book(o) {
+    const l = LS.includes(o.lang) ? o.lang : 'li', t = D(l), dup = o.chapters.filter(c => t.ch[c.id]).length, site = await SR.loadIndex(l).catch(() => ({ chapters: [] }));
+    if (!await ask('匯入 ' + o.chapters.length + ' 篇草稿？', '會放進「' + NAME[l] + '」，只存在這台裝置，不會發布。' + (dup ? '這台裝置上有 ' + dup + ' 篇同樣的草稿，會被蓋掉。' : ''), false, '匯入')) return;
+    for (const { body, seal, ...m } of o.chapters) { const on = site.chapters.find(c => c.id === m.id); t.ch[m.id] = { isNew: !on, base: on ? on.updated : null, body: body || '', meta: { ...m, words: words(body || ''), updated: '' }, ...(seal ? { seal } : {}) }; }
+    const b = document.querySelector('[data-lang="' + l + '"]'), saved = keep(); await b.onclick(); await open(o.chapters[0].id);
+    if (!saved) await ask('草稿存不下', '這個瀏覽器的空間不夠，關掉頁面草稿會不見。', false);
+  }
   $('file').onchange = async e => {
+    const jf = [...e.target.files].find(f => /\.json$/i.test(f.name));
+    if (jf) { let o; try { o = JSON.parse(await jf.text()); if (!Array.isArray(o.chapters) || !o.chapters.length) throw 0; } catch (x) { o = null; } e.target.value = ''; if (!o) return void ask('讀不到這個檔案', '請選寫作台的備份檔（.json）或文字檔（.txt）。', false); return book(o); }
     const fs = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant', { numeric: true })); let id;
     for (const f of fs) {
       const buf = await f.arrayBuffer(); let t;
@@ -228,9 +238,9 @@
   $('pub').onclick = () => {
     if (!connected()) return $('set').onclick();
     $('p-list').replaceChildren(...LS.flatMap(l => Object.values(D(l).ch).map(d => {
-      const w = document.createElement('label'); w.className = 'chk'; const i = document.createElement('input'); i.type = 'checkbox'; i.checked = true; i.dataset.k = l + ':' + d.meta.id;
+      const w = document.createElement('label'); w.className = 'chk'; const i = document.createElement('input'); i.type = 'checkbox'; i.checked = l === lang && d.meta.id === cur; i.dataset.k = l + ':' + d.meta.id;
       const e = document.createElement('em'); e.textContent = NAME[l] + '・' + (d.del ? '刪除' : d.isNew ? '新章' : '修改') + (d.del ? '' : d.meta.status === 'published' ? '・開卷' : '・預告');
-      w.append(i, (l !== 'en' ? '第 ' + d.meta.num + ' 章　' : 'CH ' + d.meta.num + '　') + (d.meta.title || '（未命名）'), e); return w;
+      w.append(i, (l !== 'en' ? (SR.solo(d.meta) ? '' : '第 ' + d.meta.num + ' 章　') : 'CH ' + d.meta.num + '　') + (d.meta.title || '（未命名）'), e); return w;
     })));
     say(''); $('p-ok').disabled = false; $('d-pub').showModal();
   };
@@ -241,7 +251,7 @@
       const j = await readAt(l, at.sha), clash = ds.filter(p => !p.d.isNew && (j.chapters.find(c => c.id === p.id) || {}).updated !== p.d.base);
       if (clash.length && !force) { const e = new Error('clash'); e.clash = clash.map(p => p.d.meta.title); throw e; }
       D(l).vol.forEach(v => { if (!j.volumes.some(x => x.id === v.id)) j.volumes.push(v); });
-      for (const { d } of ds) if (!d.del && d.files) for (const [path, u] of Object.entries(d.files)) { const b = await gh('/git/blobs', { method: 'POST', body: { content: u.split(',')[1], encoding: 'base64' } }); tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); }
+      for (const { d } of ds) if (!d.del) for (const [path, u] of Object.entries({ ...d.files, ...d.seal })) { const b = await gh('/git/blobs', { method: 'POST', body: { content: u.split(',')[1], encoding: 'base64' } }); tree.push({ path, mode: '100644', type: 'blob', sha: b.sha }); }
       ds.forEach(({ id, d }) => {
         let nid = id;
         if (d.isNew && j.chapters.some(c => c.id === id)) nid = Math.max(...j.chapters.map(c => c.id), ...ds.map(x => x.id)) + 1;

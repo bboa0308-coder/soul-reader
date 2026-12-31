@@ -52,8 +52,8 @@ fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0 0;padding:
 </div>
 <div class="grid">
   <div class="side">
-    <div class="row"><button id="new" class="go">新增章節</button><button id="imp">匯入 .txt</button><button id="vol">新增一卷</button><button id="bak">備份</button></div>
-    <input type="file" id="file" accept=".txt,.md,text/plain" multiple hidden>
+    <div class="row"><button id="new" class="go">新增章節</button><button id="imp">匯入</button><button id="vol">新增一卷</button><button id="bak">備份</button></div>
+    <input type="file" id="file" accept=".txt,.md,.json,text/plain,application/json" multiple hidden>
     <div id="list"></div>
   </div>
   <div class="main">
@@ -106,7 +106,7 @@ fieldset{border:1px solid var(--line);border-radius:6px;margin:14px 0 0;padding:
   <p id="s-msg" class="note"></p>
   <div class="bar"><button id="s-out" type="button" class="danger">清除鑰匙</button><span class="sp"></span><button value="x">關閉</button><button id="s-ok" type="button" class="go">測試並儲存</button></div>
 </form></dialog>
-<dialog id="d-pub"><form method="dialog"><h2>發布變更</h2><p class="note">勾選的章節會一次上傳，只觸發一次網站更新。沒勾的仍留在這台裝置當草稿。</p><div id="p-list"></div><p id="msg" role="status"></p><div class="bar"><span class="sp"></span><button value="x">關閉</button><button id="p-ok" type="button" class="go">確認發布</button></div></form></dialog>
+<dialog id="d-pub"><form method="dialog"><h2>發布變更</h2><p class="note">只會發布有勾選的章節，已經先幫你勾好正在編輯的這一章。沒勾的留在這台裝置當草稿，讀者看不到。</p><div id="p-list"></div><p id="msg" role="status"></p><div class="bar"><span class="sp"></span><button value="x">關閉</button><button id="p-ok" type="button" class="go">確認發布</button></div></form></dialog>
 <dialog id="d-ask"><form method="dialog"><h2 id="a-t"></h2><p id="a-p"></p><label id="a-l">卷名<input id="a-i" maxlength="40"></label><div class="bar"><span class="sp"></span><button value="no">取消</button><button value="yes" class="go" id="a-y">確定</button></div></form></dialog>
 <script src="js/reader-data.js"></script>
 <script src="js/characters.js"></script>
